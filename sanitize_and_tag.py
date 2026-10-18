@@ -5,6 +5,9 @@ import urllib.parse
 import colorsys
 from PIL import Image, ImageFilter, ImageStat
 
+# Security: Enforce safe upper threshold to prevent image decompression bomb DoS attacks
+Image.MAX_IMAGE_PIXELS = 150_000_000
+
 USER_METADATA_LIST = [
   {
     "id": 1,
@@ -603,12 +606,18 @@ def analyze_image_properties(img):
     return hex_color, color_family, hue_deg, s, v, edge_std
 
 def sanitize_filename(filename):
-    name, ext = os.path.splitext(filename)
-    clean = name.replace('#', '').replace(' ', '_').replace('-', '_')
+    # Security: Enforce basename and strip path traversal characters (\x00, slashes, backslashes)
+    base = os.path.basename(filename)
+    base = re.sub(r'[\x00-\x1f\x7f/\\]', '', base)
+    name, ext = os.path.splitext(base)
+    clean = re.sub(r'[^a-zA-Z0-9_]', '_', name.replace('#', ''))
     clean = re.sub(r'__+', '_', clean).strip('_')
     if not clean:
         clean = "wallpaper"
-    return clean.lower() + ext.lower()
+    ext = ext.lower()
+    if ext not in ['.jpg', '.jpeg', '.png', '.webp', '.gif']:
+        ext = '.jpg'
+    return f"{clean.lower()}{ext}"
 
 KEYWORD_MAP = {
     'vishnu': 1, 'sheshanaga': 1, 'narayana': 1,
@@ -807,7 +816,7 @@ def generate_natural_title(filename, primary_genre, color_family, index, matched
     return f"{color_prefix} {genre_suffix} #{index}"
 
 def run_sanitization_and_tagging():
-    pictures_dir = os.path.join(os.path.dirname(__file__), 'Pictures')
+    pictures_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), 'Pictures'))
     if not os.path.exists(pictures_dir):
         print(f"Pictures directory missing at {pictures_dir}")
         return
@@ -817,7 +826,12 @@ def run_sanitization_and_tagging():
     id_counter = 1
 
     for f in files:
-        fp = os.path.join(pictures_dir, f)
+        fp = os.path.abspath(os.path.join(pictures_dir, f))
+        # Security: Prevent directory traversal escape
+        if os.path.commonpath([pictures_dir, fp]) != pictures_dir:
+            print(f"Security Alert: Skipped path outside Pictures: {f}")
+            continue
+
         if not os.path.isfile(fp):
             continue
 
@@ -828,13 +842,14 @@ def run_sanitization_and_tagging():
         # Sanitize filename if needed
         clean_f = sanitize_filename(f)
         if clean_f != f.lower() and not os.path.exists(os.path.join(pictures_dir, clean_f)):
-            new_fp = os.path.join(pictures_dir, clean_f)
-            try:
-                os.rename(fp, new_fp)
-                fp = new_fp
-                f = clean_f
-            except Exception as e:
-                pass
+            new_fp = os.path.abspath(os.path.join(pictures_dir, clean_f))
+            if os.path.commonpath([pictures_dir, new_fp]) == pictures_dir:
+                try:
+                    os.rename(fp, new_fp)
+                    fp = new_fp
+                    f = clean_f
+                except Exception as e:
+                    pass
 
         size_bytes = os.path.getsize(fp)
 
@@ -843,6 +858,9 @@ def run_sanitization_and_tagging():
                 w, h = img.size
                 ratio = round(w / h, 2)
                 hex_color, color_family, hue, sat, val, edge_std = analyze_image_properties(img)
+        except Image.DecompressionBombError as dbe:
+            print(f"Security Alert: Decompression bomb detected in {f}: {dbe}")
+            continue
         except Exception as e:
             w, h = 1080, 1920
             ratio = 0.56
@@ -899,23 +917,27 @@ def run_sanitization_and_tagging():
         encoded_path = f'Pictures/{urllib.parse.quote(f)}'
 
         # Generate low-quality optimized preview thumbnail for ultra-fast page loading
-        thumb_dir = os.path.join(os.path.dirname(__file__), 'Thumbnails')
+        thumb_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), 'Thumbnails'))
         os.makedirs(thumb_dir, exist_ok=True)
         base_name, _ = os.path.splitext(f)
         safe_base = re.sub(r'[^a-zA-Z0-9_-]', '_', base_name)
         thumb_filename = f"thumb_{id_counter}_{safe_base}.jpg"
-        thumb_fp = os.path.join(thumb_dir, thumb_filename)
+        thumb_fp = os.path.abspath(os.path.join(thumb_dir, thumb_filename))
 
-        if not os.path.exists(thumb_fp) or (os.path.exists(fp) and os.path.getmtime(fp) > os.path.getmtime(thumb_fp)):
-            try:
-                with Image.open(fp) as img_thumb:
-                    img_copy = img_thumb.copy()
-                    if img_copy.mode in ('RGBA', 'LA', 'P'):
-                        img_copy = img_copy.convert('RGB')
-                    img_copy.thumbnail((450, 450), Image.Resampling.LANCZOS)
-                    img_copy.save(thumb_fp, 'JPEG', quality=65, optimize=True)
-            except Exception as thumb_err:
-                print(f"Warning: Failed to thumbnail {f}: {thumb_err}")
+        # Security: Verify thumbnail destination path containment
+        if os.path.commonpath([thumb_dir, thumb_fp]) == thumb_dir:
+            if not os.path.exists(thumb_fp) or (os.path.exists(fp) and os.path.getmtime(fp) > os.path.getmtime(thumb_fp)):
+                try:
+                    with Image.open(fp) as img_thumb:
+                        img_copy = img_thumb.copy()
+                        if img_copy.mode in ('RGBA', 'LA', 'P'):
+                            img_copy = img_copy.convert('RGB')
+                        img_copy.thumbnail((450, 450), Image.Resampling.LANCZOS)
+                        img_copy.save(thumb_fp, 'JPEG', quality=65, optimize=True)
+                except Image.DecompressionBombError as dbe:
+                    print(f"Security Alert: Decompression bomb during thumbnailing {f}: {dbe}")
+                except Exception as thumb_err:
+                    print(f"Warning: Failed to thumbnail {f}: {thumb_err}")
 
         rel_thumb = f'Thumbnails/{thumb_filename}'
         encoded_thumb = f'Thumbnails/{urllib.parse.quote(thumb_filename)}'
