@@ -3,10 +3,27 @@ import re
 import json
 import urllib.parse
 import colorsys
-from PIL import Image, ImageFilter, ImageStat
+from PIL import Image, ImageFilter, ImageStat, ImageOps
 
 # Security: Enforce safe upper threshold to prevent image decompression bomb DoS attacks
-Image.MAX_IMAGE_PIXELS = 150_000_000
+Image.MAX_IMAGE_PIXELS = 100_000_000
+MAX_FILE_SIZE = 50 * 1024 * 1024  # 50 MB
+
+def is_valid_image_file(filepath):
+    try:
+        with open(filepath, 'rb') as f:
+            header = f.read(16)
+            if header.startswith(b'\xff\xd8\xff'):
+                return True
+            if header.startswith(b'\x89PNG\r\n\x1a\n'):
+                return True
+            if header.startswith(b'GIF87a') or header.startswith(b'GIF89a'):
+                return True
+            if header.startswith(b'RIFF') and b'WEBP' in header[:16]:
+                return True
+    except Exception:
+        pass
+    return False
 
 USER_METADATA_LIST = [
   {
@@ -554,12 +571,16 @@ def rgb_to_hex(r, g, b):
     return f"#{r:02x}{g:02x}{b:02x}"
 
 def analyze_image_properties(img):
-    img_rgb = img.convert('RGB')
-    small_img = img_rgb.resize((60, 60))
+    img_copy = img.copy()
+    if img_copy.mode != 'RGB':
+        img_copy = img_copy.convert('RGB')
+    small_img = img_copy.resize((60, 60))
     colors = small_img.getcolors(3600)
     
     if not colors:
-        return "#6366f1", "blue", 128, 0.5, 0.5, 50.0
+        img_copy.close()
+        small_img.close()
+        return "#6366f1", "blue", 128.0, 0.5, 0.5, 50.0
 
     colors.sort(key=lambda x: x[0], reverse=True)
     
@@ -603,7 +624,18 @@ def analyze_image_properties(img):
     stat = ImageStat.Stat(edges)
     edge_std = stat.stddev[0]
 
+    img_copy.close()
+    small_img.close()
+    gray.close()
+    edges.close()
+
     return hex_color, color_family, hue_deg, s, v, edge_std
+
+WINDOWS_RESERVED = {
+    'CON', 'PRN', 'AUX', 'NUL',
+    'COM1', 'COM2', 'COM3', 'COM4', 'COM5', 'COM6', 'COM7', 'COM8', 'COM9',
+    'LPT1', 'LPT2', 'LPT3', 'LPT4', 'LPT5', 'LPT6', 'LPT7', 'LPT8', 'LPT9'
+}
 
 def sanitize_filename(filename):
     # Security: Enforce basename and strip path traversal characters (\x00, slashes, backslashes)
@@ -614,6 +646,8 @@ def sanitize_filename(filename):
     clean = re.sub(r'__+', '_', clean).strip('_')
     if not clean:
         clean = "wallpaper"
+    if clean.upper() in WINDOWS_RESERVED:
+        clean = f"wp_{clean}"
     ext = ext.lower()
     if ext not in ['.jpg', '.jpeg', '.png', '.webp', '.gif']:
         ext = '.jpg'
@@ -682,10 +716,6 @@ def match_metadata(filename, index):
     for kw, meta_id in KEYWORD_MAP.items():
         if kw in lower_f:
             return USER_METADATA_LIST[meta_id - 1]
-
-    # Index fallback if 1 <= index <= len(USER_METADATA_LIST)
-    if 1 <= index <= len(USER_METADATA_LIST):
-        return USER_METADATA_LIST[index - 1]
 
     return None
 
@@ -815,19 +845,31 @@ def generate_natural_title(filename, primary_genre, color_family, index, matched
 
     return f"{color_prefix} {genre_suffix} #{index}"
 
+def atomic_write(filepath, content, is_json=False):
+    temp_fp = filepath + '.tmp'
+    with open(temp_fp, 'w', encoding='utf-8') as f:
+        if is_json:
+            json.dump(content, f, indent=2)
+        else:
+            f.write(content)
+    os.replace(temp_fp, filepath)
+
 def run_sanitization_and_tagging():
-    pictures_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), 'Pictures'))
+    pictures_dir = os.path.realpath(os.path.join(os.path.dirname(__file__), 'Pictures'))
     if not os.path.exists(pictures_dir):
         print(f"Pictures directory missing at {pictures_dir}")
         return
+
+    thumb_dir = os.path.realpath(os.path.join(os.path.dirname(__file__), 'Thumbnails'))
+    os.makedirs(thumb_dir, exist_ok=True)
 
     files = sorted(os.listdir(pictures_dir))
     wallpapers = []
     id_counter = 1
 
     for f in files:
-        fp = os.path.abspath(os.path.join(pictures_dir, f))
-        # Security: Prevent directory traversal escape
+        fp = os.path.realpath(os.path.join(pictures_dir, f))
+        # Security: Prevent directory traversal and symlink escape
         if os.path.commonpath([pictures_dir, fp]) != pictures_dir:
             print(f"Security Alert: Skipped path outside Pictures: {f}")
             continue
@@ -842,7 +884,7 @@ def run_sanitization_and_tagging():
         # Sanitize filename if needed
         clean_f = sanitize_filename(f)
         if clean_f != f.lower() and not os.path.exists(os.path.join(pictures_dir, clean_f)):
-            new_fp = os.path.abspath(os.path.join(pictures_dir, clean_f))
+            new_fp = os.path.realpath(os.path.join(pictures_dir, clean_f))
             if os.path.commonpath([pictures_dir, new_fp]) == pictures_dir:
                 try:
                     os.rename(fp, new_fp)
@@ -852,19 +894,51 @@ def run_sanitization_and_tagging():
                     pass
 
         size_bytes = os.path.getsize(fp)
+        if size_bytes > MAX_FILE_SIZE:
+            print(f"Security Alert: Skipped file exceeding 50MB limit: {f}")
+            continue
+
+        if not is_valid_image_file(fp):
+            print(f"Security Alert: Skipped invalid image magic bytes: {f}")
+            continue
+
+        base_name, _ = os.path.splitext(f)
+        safe_base = re.sub(r'[^a-zA-Z0-9_-]', '_', base_name)
+        thumb_filename = f"thumb_{id_counter}_{safe_base}.jpg"
+        thumb_fp = os.path.realpath(os.path.join(thumb_dir, thumb_filename))
 
         try:
-            with Image.open(fp) as img:
+            with Image.open(fp) as raw_img:
+                try:
+                    img = ImageOps.exif_transpose(raw_img)
+                except Exception:
+                    img = raw_img
+
                 w, h = img.size
-                ratio = round(w / h, 2)
+                ratio = round(w / max(h, 1), 2)
                 hex_color, color_family, hue, sat, val, edge_std = analyze_image_properties(img)
+
+                # Generate thumbnail directly from the open image instance
+                if os.path.commonpath([thumb_dir, thumb_fp]) == thumb_dir:
+                    if not os.path.exists(thumb_fp) or (os.path.exists(fp) and os.path.getmtime(fp) > os.path.getmtime(thumb_fp)):
+                        try:
+                            img_thumb = img.copy()
+                            if img_thumb.mode in ('RGBA', 'LA', 'P'):
+                                img_thumb = img_thumb.convert('RGB')
+                            img_thumb.thumbnail((450, 450), Image.Resampling.LANCZOS)
+                            img_thumb.save(thumb_fp, 'JPEG', quality=65, optimize=True)
+                            img_thumb.close()
+                        except Image.DecompressionBombError as dbe:
+                            print(f"Security Alert: Decompression bomb during thumbnailing {f}: {dbe}")
+                        except Exception as thumb_err:
+                            print(f"Warning: Failed to thumbnail {f}: {thumb_err}")
         except Image.DecompressionBombError as dbe:
             print(f"Security Alert: Decompression bomb detected in {f}: {dbe}")
             continue
         except Exception as e:
             w, h = 1080, 1920
             ratio = 0.56
-            hex_color, color_family, sat, val, edge_std = "#6366f1", "blue", 0.5, 0.5, 30.0
+            hex_color, color_family, hue, sat, val, edge_std = "#6366f1", "blue", 180.0, 0.5, 0.5, 30.0
 
         if ratio >= 1.25:
             category = 'desktop'
@@ -916,31 +990,13 @@ def run_sanitization_and_tagging():
         rel_path = f'Pictures/{f}'
         encoded_path = f'Pictures/{urllib.parse.quote(f)}'
 
-        # Generate low-quality optimized preview thumbnail for ultra-fast page loading
-        thumb_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), 'Thumbnails'))
-        os.makedirs(thumb_dir, exist_ok=True)
-        base_name, _ = os.path.splitext(f)
-        safe_base = re.sub(r'[^a-zA-Z0-9_-]', '_', base_name)
-        thumb_filename = f"thumb_{id_counter}_{safe_base}.jpg"
-        thumb_fp = os.path.abspath(os.path.join(thumb_dir, thumb_filename))
-
-        # Security: Verify thumbnail destination path containment
-        if os.path.commonpath([thumb_dir, thumb_fp]) == thumb_dir:
-            if not os.path.exists(thumb_fp) or (os.path.exists(fp) and os.path.getmtime(fp) > os.path.getmtime(thumb_fp)):
-                try:
-                    with Image.open(fp) as img_thumb:
-                        img_copy = img_thumb.copy()
-                        if img_copy.mode in ('RGBA', 'LA', 'P'):
-                            img_copy = img_copy.convert('RGB')
-                        img_copy.thumbnail((450, 450), Image.Resampling.LANCZOS)
-                        img_copy.save(thumb_fp, 'JPEG', quality=65, optimize=True)
-                except Image.DecompressionBombError as dbe:
-                    print(f"Security Alert: Decompression bomb during thumbnailing {f}: {dbe}")
-                except Exception as thumb_err:
-                    print(f"Warning: Failed to thumbnail {f}: {thumb_err}")
-
-        rel_thumb = f'Thumbnails/{thumb_filename}'
-        encoded_thumb = f'Thumbnails/{urllib.parse.quote(thumb_filename)}'
+        # Only reference Thumbnails if thumbnail exists on disk, otherwise fallback to full image
+        if os.path.exists(thumb_fp):
+            rel_thumb = f'Thumbnails/{thumb_filename}'
+            encoded_thumb = f'Thumbnails/{urllib.parse.quote(thumb_filename)}'
+        else:
+            rel_thumb = rel_path
+            encoded_thumb = encoded_path
 
         wallpapers.append({
             'id': id_counter,
@@ -965,12 +1021,13 @@ def run_sanitization_and_tagging():
         id_counter += 1
 
     json_path = os.path.join(os.path.dirname(__file__), 'wallpapers.json')
-    with open(json_path, 'w', encoding='utf-8') as out_f:
-        json.dump(wallpapers, out_f, indent=2)
-
     js_path = os.path.join(os.path.dirname(__file__), 'wallpapers.js')
-    with open(js_path, 'w', encoding='utf-8') as out_f:
-        out_f.write('window.WALLPAPERS_DATA = ' + json.dumps(wallpapers, indent=2) + ';')
+
+    # Atomic writes and context-encoding to prevent script payload breakout
+    atomic_write(json_path, wallpapers, is_json=True)
+
+    escaped_json = json.dumps(wallpapers, indent=2).replace('</', r'<\u002f').replace('\u2028', r'\u2028').replace('\u2029', r'\u2029')
+    atomic_write(js_path, f'window.WALLPAPERS_DATA = {escaped_json};\n')
 
     print(f"Successfully generated wallpapers.json and wallpapers.js ({len(wallpapers)} items with rich metadata)")
 

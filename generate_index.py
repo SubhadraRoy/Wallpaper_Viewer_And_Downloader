@@ -4,6 +4,17 @@ import urllib.parse
 import struct
 import re
 
+MAX_FILE_SIZE = 50 * 1024 * 1024  # 50 MB
+
+def atomic_write(filepath, content, is_json=False):
+    temp_fp = filepath + '.tmp'
+    with open(temp_fp, 'w', encoding='utf-8') as f:
+        if is_json:
+            json.dump(content, f, indent=2)
+        else:
+            f.write(content)
+    os.replace(temp_fp, filepath)
+
 def get_image_size(filepath):
     """Extract image width and height from PNG or JPEG headers without external dependencies."""
     try:
@@ -13,9 +24,9 @@ def get_image_size(filepath):
             if data.startswith(b'\x89PNG\r\n\x1a\n'):
                 w, h = struct.unpack('>II', data[16:24])
                 return w, h
-            # Check JPEG
+            # Check JPEG with bounded 64KB read
             f.seek(0)
-            buf = f.read()
+            buf = f.read(65536)
             if buf.startswith(b'\xff\xd8'):
                 idx = 2
                 while idx < len(buf) - 8:
@@ -33,28 +44,37 @@ def get_image_size(filepath):
     return None
 
 def build_index():
-    pictures_dir = os.path.join(os.path.dirname(__file__), 'Pictures')
+    pictures_dir = os.path.realpath(os.path.join(os.path.dirname(__file__), 'Pictures'))
     if not os.path.exists(pictures_dir):
         print(f"Directory not found: {pictures_dir}")
         return
 
-    files = os.listdir(pictures_dir)
+    files = sorted(os.listdir(pictures_dir))
     wallpapers = []
     id_counter = 1
 
-    for f in sorted(files):
-        fp = os.path.join(pictures_dir, f)
+    for f in files:
+        fp = os.path.realpath(os.path.join(pictures_dir, f))
+        # Security: Prevent symlink and directory traversal escape
+        if os.path.commonpath([pictures_dir, fp]) != pictures_dir:
+            print(f"Security Alert: Skipped path outside Pictures: {f}")
+            continue
+
         if os.path.isfile(fp):
             ext = os.path.splitext(f)[1].lower()
             if ext not in ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp']:
                 continue
 
             size_bytes = os.path.getsize(fp)
+            if size_bytes > MAX_FILE_SIZE:
+                print(f"Security Alert: Skipped file exceeding 50MB limit: {f}")
+                continue
+
             dimensions = get_image_size(fp)
 
             w = dimensions[0] if dimensions else 1080
             h = dimensions[1] if dimensions else 1920
-            ratio = round(w / h, 2)
+            ratio = round(w / max(h, 1), 2)
 
             if ratio >= 1.2:
                 category = 'desktop'
@@ -99,10 +119,13 @@ def build_index():
             id_counter += 1
 
     out_path = os.path.join(os.path.dirname(__file__), 'wallpapers.json')
-    with open(out_path, 'w', encoding='utf-8') as out_f:
-        json.dump(wallpapers, out_f, indent=2)
+    js_path = os.path.join(os.path.dirname(__file__), 'wallpapers.js')
 
-    print(f"Successfully indexed {len(wallpapers)} wallpapers into {out_path}")
+    atomic_write(out_path, wallpapers, is_json=True)
+    escaped_json = json.dumps(wallpapers, indent=2).replace('</', r'<\u002f').replace('\u2028', r'\u2028').replace('\u2029', r'\u2029')
+    atomic_write(js_path, f'window.WALLPAPERS_DATA = {escaped_json};\n')
+
+    print(f"Successfully indexed {len(wallpapers)} wallpapers into {out_path} and {js_path}")
 
 if __name__ == '__main__':
     build_index()

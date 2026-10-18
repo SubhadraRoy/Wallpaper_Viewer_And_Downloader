@@ -38,12 +38,13 @@
     </script>
     
     <!-- Security & Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: file: *; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com/lucide@0.441.0/ https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: file:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self';">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS CDN (Pinned with SRI Integrity) -->
+    <script src="https://cdn.tailwindcss.com/3.4.17" integrity="sha384-igm5BeiBt36UU4gqwWS7imYmelpTsZlQ45FZf+XBn9MuJbn4nQr7yx1yFydocC/K" crossorigin="anonymous"></script>
     <script>
-        tailwind.config = {
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -67,6 +68,12 @@
                     }
                 }
             }
+        };
+
+        function handleImgError(img) {
+            if (!img) return;
+            img.onerror = null;
+            img.src = 'background.jpg';
         }
     </script>
     
@@ -141,8 +148,8 @@
                 position: fixed;
                 pointer-events: none;
                 z-index: 9999;
-                transition: transform 0.08s ease-out;
                 transform: translate(-50%, -50%);
+                will-change: transform;
             }
 
             .cursor-ring {
@@ -153,8 +160,9 @@
                 position: fixed;
                 pointer-events: none;
                 z-index: 9998;
-                transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), width 0.2s, height 0.2s;
                 transform: translate(-50%, -50%);
+                transition: width 0.2s, height 0.2s, border-color 0.2s;
+                will-change: transform;
             }
         }
 
@@ -206,6 +214,8 @@
         .masonry-item {
             break-inside: avoid;
             margin-bottom: 1.25rem;
+            content-visibility: auto;
+            contain-intrinsic-size: 0 420px;
         }
 
         /* Custom Scrollbars & Mobile Touch Deceleration */
@@ -259,6 +269,19 @@
                     <div>
                         <span class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">LuminaWall</span>
                         <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium leading-none sm:leading-normal">Phone & PC Wallpaper Studio</p>
+                    </div>
+                </div>
+
+                <!-- Global Search Bar -->
+                <div class="flex-1 max-w-xs sm:max-w-md mx-2 relative">
+                    <div class="relative flex items-center">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none"></i>
+                        <input type="text" id="searchInput" placeholder="Search wallpapers... (/)" 
+                            oninput="onSearchChange(this.value)"
+                            class="w-full pl-9 pr-8 py-1.5 sm:py-2 rounded-xl bg-cyber-900/90 border border-slate-700/80 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 text-slate-400 hover:text-white p-0.5" aria-label="Clear search">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -444,7 +467,7 @@
                             </div>
 
                             <div class="relative flex-1 rounded-[34px] overflow-hidden bg-black flex flex-col">
-                                <img id="phoneWallpaperImg" src="" alt="Phone Preview" class="absolute inset-0 w-full h-full object-cover transition-all">
+                                <img id="phoneWallpaperImg" src="background.jpg" alt="Phone Preview" onerror="handleImgError(this)" class="absolute inset-0 w-full h-full object-cover transition-all">
                                 <div class="relative z-20 flex-1 flex flex-col justify-between p-5 pt-8 bg-gradient-to-b from-black/40 via-transparent to-black/60 text-white">
                                     <div class="flex items-center justify-between text-[11px] font-semibold text-slate-200 px-1">
                                         <span id="phoneClockStatus">09:41</span>
@@ -467,7 +490,7 @@
                         <div id="desktopDeviceFrame" class="hidden flex-col items-center w-full max-w-xl transition-all">
                             <div class="relative w-full aspect-video bg-slate-950 rounded-2xl p-2.5 shadow-2xl border-[4px] border-slate-800 flex flex-col overflow-hidden">
                                 <div class="relative flex-1 rounded-lg overflow-hidden bg-slate-900 flex flex-col">
-                                    <img id="desktopWallpaperImg" src="" alt="Desktop Preview" class="absolute inset-0 w-full h-full object-cover transition-all">
+                                    <img id="desktopWallpaperImg" src="background.jpg" alt="Desktop Preview" onerror="handleImgError(this)" class="absolute inset-0 w-full h-full object-cover transition-all">
                                 </div>
                             </div>
                             <div class="w-28 h-5 bg-gradient-to-b from-slate-700 to-slate-800 rounded-b-lg"></div>
@@ -561,7 +584,7 @@
                 <button onclick="prevLightbox()" class="absolute left-2 sm:left-6 z-20 p-3 rounded-full bg-black/50 text-white hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 transition-all" aria-label="Previous wallpaper">
                     <i data-lucide="chevron-left" class="w-6 h-6"></i>
                 </button>
-                <img id="lightboxImg" src="" alt="Fullscreen wallpaper" class="max-h-full max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300">
+                <img id="lightboxImg" src="background.jpg" alt="Fullscreen wallpaper" onerror="handleImgError(this)" class="max-h-full max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300">
                 <button onclick="nextLightbox()" class="absolute right-2 sm:right-6 z-20 p-3 rounded-full bg-black/50 text-white hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 transition-all" aria-label="Next wallpaper">
                     <i data-lucide="chevron-right" class="w-6 h-6"></i>
                 </button>
@@ -639,24 +662,134 @@
                 .replace(/'/g, '&#39;');
         }
 
+        // SVG Placeholder for missing/corrupted assets (replaces 1.3MB background.jpg)
+        const SVG_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%230f172a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='sans-serif' font-size='14'%3EImage Unavailable%3C/text%3E%3C/svg%3E";
+
+        function handleImgError(img, fullFallbackSrc) {
+            if (!img) return;
+            img.onerror = null;
+            if (fullFallbackSrc && img.src !== fullFallbackSrc) {
+                img.src = fullFallbackSrc;
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = SVG_PLACEHOLDER;
+                };
+            } else {
+                img.src = SVG_PLACEHOLDER;
+            }
+        }
+
+        // Hardened safeURI: Rejects executable SVGs, handles % without crash, and prevents # double-encoding
         function safeURI(uri) {
             if (!uri || typeof uri !== 'string') return '';
             const trimmed = uri.trim();
-            // Block dangerous script pseudo-protocols
-            if (/^(?:javascript|data:(?!image\/)|vbscript):/i.test(trimmed)) {
+            // Block script pseudo-protocols
+            if (/^(?:javascript|vbscript):/i.test(trimmed)) {
                 return 'about:blank';
             }
-            return encodeURI(decodeURI(trimmed));
+            if (/^data:/i.test(trimmed)) {
+                // Only permit safe raster image base64 data URIs (strictly reject svg+xml, html, etc.)
+                if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+                    return trimmed;
+                }
+                return 'about:blank';
+            }
+            // Normalize path encoding safely: decode then encode components to prevent double-encoding of '#'
+            try {
+                const decoded = decodeURIComponent(trimmed);
+                return decoded.split('/').map(part => encodeURIComponent(part)).join('/');
+            } catch (e) {
+                try {
+                    return encodeURI(decodeURI(trimmed));
+                } catch (err) {
+                    return encodeURI(trimmed);
+                }
+            }
         }
 
-        function safeGetJSON(key, defaultVal) {
-            try {
-                const item = localStorage.getItem(key);
-                return item ? JSON.parse(item) : defaultVal;
-            } catch (e) {
-                console.warn(`Error parsing localStorage key "${key}":`, e);
-                return defaultVal;
+        // SafeStorage: Universal wrapper with in-memory fallback and prototype pollution defense
+        const SafeStorage = {
+            _mem: new Map(),
+            setItem(key, val) {
+                const str = typeof val === 'string' ? val : JSON.stringify(val);
+                try {
+                    localStorage.setItem(key, str);
+                } catch (e) {
+                    console.warn(`localStorage write failed for "${key}". Falling back to memory:`, e);
+                    this._mem.set(key, str);
+                }
+            },
+            getItem(key) {
+                try {
+                    const val = localStorage.getItem(key);
+                    if (val !== null) return val;
+                } catch (e) {
+                    console.warn(`localStorage read failed for "${key}":`, e);
+                }
+                return this._mem.get(key) || null;
+            },
+            getJSON(key, defaultVal) {
+                try {
+                    const item = this.getItem(key);
+                    if (!item) return defaultVal;
+                    return JSON.parse(item, (k, value) => {
+                        if (k === '__proto__' || k === 'constructor' || k === 'prototype') {
+                            return undefined;
+                        }
+                        return value;
+                    });
+                } catch (e) {
+                    console.warn(`SafeStorage parsing failed for "${key}":`, e);
+                    return defaultVal;
+                }
             }
+        };
+
+        function safeGetJSON(key, defaultVal) {
+            return SafeStorage.getJSON(key, defaultVal);
+        }
+
+        // Resilient CDN invocation wrappers
+        function safeCreateIcons(options) {
+            if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+                try {
+                    lucide.createIcons(options);
+                } catch (e) {
+                    console.warn('Lucide render error:', e);
+                }
+            }
+        }
+
+        function safeAnimate(target, vars) {
+            if (typeof gsap !== 'undefined' && typeof gsap.from === 'function') {
+                try {
+                    return gsap.from(target, vars);
+                } catch (e) {
+                    console.warn('GSAP from error:', e);
+                }
+            }
+        }
+
+        function safeAnimateTo(target, fromVars, toVars) {
+            if (typeof gsap !== 'undefined' && typeof gsap.fromTo === 'function') {
+                try {
+                    return gsap.fromTo(target, fromVars, toVars);
+                } catch (e) {
+                    console.warn('GSAP fromTo error:', e);
+                }
+            }
+        }
+
+        function syncFavoriteButtonState(buttonEl, isFav) {
+            if (!buttonEl) return;
+            if (isFav) {
+                buttonEl.innerHTML = `<i data-lucide="heart" class="w-4 h-4 fill-pink-500 text-pink-500"></i> Favorited`;
+                buttonEl.classList.add('bg-pink-500/20', 'text-pink-300');
+            } else {
+                buttonEl.innerHTML = `<i data-lucide="heart" class="w-4 h-4"></i> Favorite`;
+                buttonEl.classList.remove('bg-pink-500/20', 'text-pink-300');
+            }
+            safeCreateIcons({ root: buttonEl });
         }
 
         function getSanitizedFavorites() {
@@ -699,12 +832,11 @@
         let touchStartY = 0;
 
         document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+            safeCreateIcons();
             initCyberCanvas();
             initCursorFollower();
             initTouchSwipeGestures();
             loadWallpapers();
-            startLockClock();
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === '?' && document.activeElement.tagName !== 'INPUT') {
@@ -763,20 +895,53 @@
         }
 
         async function loadWallpapers() {
-            if (window.WALLPAPERS_DATA && window.WALLPAPERS_DATA.length > 0) {
+            // 1. Primary embedded dataset (100% zero-CORS file:// compatible)
+            if (Array.isArray(window.WALLPAPERS_DATA) && window.WALLPAPERS_DATA.length > 0) {
                 allWallpapers = window.WALLPAPERS_DATA;
                 updateStats();
                 applyFilters();
                 return;
             }
 
+            // 2. HTTP fetch with timeout and response check
             try {
-                const response = await fetch('wallpapers.json');
-                allWallpapers = await response.json();
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 8000);
+                const response = await fetch('wallpapers.json', { signal: controller.signal });
+                clearTimeout(timeoutId);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status} ${response.statusText}`);
+                }
+                const data = await response.json();
+                if (!Array.isArray(data)) throw new Error('Invalid JSON format: expected array');
+                allWallpapers = data;
                 updateStats();
                 applyFilters();
             } catch (err) {
-                console.error('Failed to load wallpapers index', err);
+                console.error('Failed to load wallpapers index:', err);
+                showGalleryErrorState(err.message || 'Network error loading index');
+            }
+        }
+
+        function showGalleryErrorState(errorMsg) {
+            const grid = document.getElementById('wallpaperGrid');
+            const emptyState = document.getElementById('emptyState');
+            if (grid) grid.innerHTML = '';
+            const titleEl = document.getElementById('emptyStateTitle');
+            const subtitleEl = document.getElementById('emptyStateSubtitle');
+            if (titleEl) titleEl.innerText = "Unable to Load Wallpapers";
+            if (subtitleEl) {
+                subtitleEl.innerHTML = `
+                    ${escapeHTML(errorMsg)}<br>
+                    <button onclick="loadWallpapers()" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-500 shadow-lg shadow-indigo-600/30 transition-all">
+                        Retry Loading
+                    </button>
+                `;
+            }
+            if (emptyState) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
             }
         }
 
@@ -854,7 +1019,8 @@
         }
 
         let displayLimit = 24;
-        let isInfiniteScrollAttached = false;
+        let galleryObserver = null;
+        let isAppendingGallery = false;
 
         function renderGallery(isAppend = false) {
             const grid = document.getElementById('wallpaperGrid');
@@ -871,6 +1037,7 @@
                 document.getElementById('emptyStateSubtitle').innerText = "Try resetting your search query or genre filter.";
                 emptyState.classList.remove('hidden');
                 emptyState.classList.add('flex');
+                isAppendingGallery = false;
                 return;
             } else {
                 emptyState.classList.add('hidden');
@@ -880,6 +1047,7 @@
             const currentLength = isAppend ? grid.children.length : 0;
             const itemsToRender = filteredWallpapers.slice(currentLength, displayLimit);
             const fragment = document.createDocumentFragment();
+            const newCards = [];
 
             itemsToRender.forEach(w => {
                 const isFav = favorites.has(w.id);
@@ -897,12 +1065,17 @@
                 const safeSize = escapeHTML(w.size);
                 const safeId = Number(w.id);
 
+                const rawWidth = Number(w.width) || 1080;
+                const rawHeight = Number(w.height) || 1920;
+                const aspectRatio = `${rawWidth} / ${rawHeight}`;
+
                 card.innerHTML = `
                     <div class="glass-card rounded-2xl overflow-hidden relative group ${isPaired ? 'border-amber-500/40' : ''}">
-                        <div class="relative bg-cyber-900 overflow-hidden cursor-pointer" onclick="openLightbox(${safeId})">
+                        <div class="relative bg-cyber-900 overflow-hidden cursor-pointer" style="aspect-ratio: ${aspectRatio};" onclick="openLightbox(${safeId})">
                             <img src="${safeImgSrc}" alt="${safeTitle}" loading="lazy" 
-                                onerror="handleImgError(this)"
-                                class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
+                                width="${rawWidth}" height="${rawHeight}"
+                                onerror="handleImgError(this, '${safePath}')"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             
                             <!-- Badges -->
                             <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 items-start">
@@ -962,27 +1135,45 @@
                     </div>
                 `;
                 fragment.appendChild(card);
+                newCards.push(card);
             });
 
             grid.appendChild(fragment);
-            if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                lucide.createIcons({ root: grid });
-            }
+
+            // O(1) icon generation: only parse new cards in the appended batch
+            newCards.forEach(card => safeCreateIcons({ root: card }));
+
+            isAppendingGallery = false;
         }
 
         function initInfiniteScroll() {
-            if (isInfiniteScrollAttached) return;
-            isInfiniteScrollAttached = true;
+            if (galleryObserver) {
+                galleryObserver.disconnect();
+            }
 
-            window.addEventListener('scroll', () => {
-                if (currentCategory === 'combos') return;
-                if (displayLimit >= filteredWallpapers.length) return;
+            let sentinel = document.getElementById('gallerySentinel');
+            if (!sentinel) {
+                sentinel = document.createElement('div');
+                sentinel.id = 'gallerySentinel';
+                sentinel.className = 'w-full h-8 pointer-events-none opacity-0';
+                const gallerySec = document.getElementById('gallerySection');
+                if (gallerySec) gallerySec.appendChild(sentinel);
+            }
 
-                if ((window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 800)) {
+            galleryObserver = new IntersectionObserver((entries) => {
+                const entry = entries[0];
+                if (entry && entry.isIntersecting) {
+                    if (currentCategory === 'combos') return;
+                    if (displayLimit >= filteredWallpapers.length) return;
+                    if (isAppendingGallery) return;
+
+                    isAppendingGallery = true;
                     displayLimit += 24;
                     renderGallery(true);
                 }
-            }, { passive: true });
+            }, { rootMargin: '600px 0px' });
+
+            if (sentinel) galleryObserver.observe(sentinel);
         }
 
         function renderCombosGrid() {
@@ -992,7 +1183,12 @@
             grid.innerHTML = '';
             grid.className = "grid grid-cols-1 md:grid-cols-2 gap-6";
 
-            if (combos.length === 0) {
+            const validCombos = combos.filter(c => 
+                allWallpapers.some(w => w.id === c.phoneId) &&
+                allWallpapers.some(w => w.id === c.desktopId)
+            );
+
+            if (validCombos.length === 0) {
                 document.getElementById('emptyStateTitle').innerText = "No Matching Combos Linked";
                 document.getElementById('emptyStateSubtitle').innerText = "Click the 🔗 Link button on any unpaired wallpaper to manually create a matching Mobile + PC combo pair!";
                 emptyState.classList.remove('hidden');
@@ -1003,7 +1199,7 @@
                 emptyState.classList.remove('flex');
             }
 
-            combos.forEach((combo, idx) => {
+            validCombos.forEach((combo, idx) => {
                 const phoneW = allWallpapers.find(w => w.id === combo.phoneId);
                 const desktopW = allWallpapers.find(w => w.id === combo.desktopId);
 
@@ -1045,7 +1241,7 @@
                     <div class="grid grid-cols-12 gap-3 bg-cyber-900/90 p-3 rounded-xl border border-slate-800/80 items-center">
                         <div class="col-span-5 flex flex-col items-center">
                             <div class="relative w-full aspect-[9/16] bg-black rounded-xl overflow-hidden cursor-pointer group border border-slate-700/60 shadow-md" onclick="openLightbox(${safePhoneId})">
-                                <img src="${safePhoneImg}" alt="Mobile Pair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <img src="${safePhoneImg}" alt="Mobile Pair" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-bold uppercase backdrop-blur-md bg-cyan-950/80 text-cyan-300 border border-cyan-500/40">
                                     📱 Mobile
                                 </span>
@@ -1055,7 +1251,7 @@
 
                         <div class="col-span-7 flex flex-col items-center">
                             <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden cursor-pointer group border border-slate-700/60 shadow-md" onclick="openLightbox(${safeDesktopId})">
-                                <img src="${safeDesktopImg}" alt="Desktop Pair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <img src="${safeDesktopImg}" alt="Desktop Pair" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-bold uppercase backdrop-blur-md bg-indigo-950/80 text-indigo-300 border border-indigo-500/40">
                                     💻 Desktop
                                 </span>
@@ -1083,10 +1279,10 @@
                 grid.appendChild(card);
             });
 
-            lucide.createIcons();
+            safeCreateIcons();
             const comboCards = document.querySelectorAll('#wallpaperGrid > div');
             if (comboCards.length > 0) {
-                gsap.from(comboCards, { opacity: 0, y: 15, stagger: 0.05, duration: 0.3 });
+                safeAnimate(comboCards, { opacity: 0, y: 15, stagger: 0.05, duration: 0.3 });
             }
         }
 
@@ -1139,7 +1335,7 @@
                 const safeTitle = escapeHTML(w.title);
                 card.innerHTML = `
                     <div class="relative aspect-video rounded-lg overflow-hidden bg-black">
-                        <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover">
+                        <img src="${safeImg}" alt="${safeTitle}" onerror="handleImgError(this)" class="w-full h-full object-cover">
                     </div>
                     <p class="text-[11px] font-bold text-slate-200 truncate">${safeTitle}</p>
                 `;
@@ -1148,6 +1344,7 @@
         }
 
         function saveComboPair(id1, id2) {
+            if (id1 === id2) return;
             const w1 = allWallpapers.find(w => w.id === id1);
             const w2 = allWallpapers.find(w => w.id === id2);
             if (!w1 || !w2) return;
@@ -1170,7 +1367,7 @@
             };
 
             combos.push(newCombo);
-            localStorage.setItem('lumina_combos', JSON.stringify(combos));
+            SafeStorage.setItem('lumina_combos', combos);
             
             closeLinkComboModal();
             updateStats();
@@ -1181,7 +1378,7 @@
 
         function unlinkCombo(comboId) {
             combos = combos.filter(c => c.id !== comboId);
-            localStorage.setItem('lumina_combos', JSON.stringify(combos));
+            SafeStorage.setItem('lumina_combos', combos);
             updateStats();
             applyFilters();
             showToast('Combo pair unlinked', 'info');
@@ -1209,11 +1406,6 @@
                 }, 300);
             }
             showToast('Downloading matching pair...', 'success');
-        }
-
-        function handleImgError(img) {
-            img.onerror = null;
-            img.src = 'background.jpg';
         }
 
         function switchCategory(cat) {
@@ -1291,9 +1483,12 @@
                 favorites.add(id);
                 showToast('Added to favorites ❤️', 'success');
             }
-            localStorage.setItem('lumina_favs', JSON.stringify(Array.from(favorites)));
+            SafeStorage.setItem('lumina_favs', Array.from(favorites));
             updateStats();
             applyFilters();
+            if (activePreviewWallpaper && activePreviewWallpaper.id === id) {
+                syncFavoriteButtonState(document.getElementById('modalFavBtn'), favorites.has(id));
+            }
         }
 
         function toggleBatchItem(id) {
@@ -1324,40 +1519,91 @@
             if (selectedBatch.size === 0) return;
 
             const btn = document.getElementById('batchZipBtn');
+            if (!btn) return;
             btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader" class="w-3.5 h-3.5 animate-spin"></i> Zipping...`;
+            btn.innerHTML = `<i data-lucide="loader" class="w-3.5 h-3.5 animate-spin"></i> Processing...`;
+            safeCreateIcons({ root: btn });
 
-            showToast(`Generating ZIP for ${selectedBatch.size} wallpapers...`, 'info');
-
-            const zip = new JSZip();
-            const folder = zip.folder("LuminaWallpapers");
-            const selectedList = allWallpapers.filter(w => selectedBatch.has(w.id));
-            
-            for (let item of selectedList) {
-                try {
-                    const blob = await fetch(item.encodedPath).then(res => res.blob());
-                    folder.file(item.filename, blob);
-                } catch (e) {
-                    console.error("Zip fetch error:", item.filename, e);
+            try {
+                // If on file:// protocol or JSZip is missing, gracefully degrade to sequential downloads
+                if (typeof JSZip === 'undefined' || window.location.protocol === 'file:') {
+                    showToast('Starting sequential download for selected wallpapers...', 'info');
+                    const selectedList = allWallpapers.filter(w => selectedBatch.has(w.id));
+                    let count = 0;
+                    for (const item of selectedList) {
+                        const a = document.createElement('a');
+                        a.href = safeURI(item.encodedPath);
+                        a.download = item.filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        count++;
+                        await new Promise(r => setTimeout(r, 250));
+                    }
+                    showToast(`Downloaded ${count} wallpapers!`, 'success');
+                    clearBatchSelection();
+                    return;
                 }
+
+                showToast(`Packaging ZIP for ${selectedBatch.size} wallpapers...`, 'info');
+
+                const zip = new JSZip();
+                const folder = zip.folder("LuminaWallpapers");
+                const selectedList = allWallpapers.filter(w => selectedBatch.has(w.id));
+                let successCount = 0;
+                
+                for (let item of selectedList) {
+                    try {
+                        const res = await fetch(item.encodedPath);
+                        if (res.ok) {
+                            const blob = await res.blob();
+                            // Sanitize filename against Zip Slip directory traversal
+                            const safeZipName = String(item.filename || 'wallpaper.jpg')
+                                .replace(/^.*[\\\/]/, '')
+                                .replace(/[^a-zA-Z0-9._-]/g, '_');
+                            folder.file(safeZipName, blob);
+                            successCount++;
+                        }
+                    } catch (e) {
+                        console.error("Zip fetch error:", item.filename, e);
+                    }
+                }
+
+                if (successCount === 0) {
+                    showToast('Could not package ZIP. Downloading directly instead...', 'info');
+                    for (const item of selectedList) {
+                        const a = document.createElement('a');
+                        a.href = safeURI(item.encodedPath);
+                        a.download = item.filename;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        await new Promise(r => setTimeout(r, 250));
+                    }
+                    clearBatchSelection();
+                    return;
+                }
+
+                const content = await zip.generateAsync({ type: "blob" });
+                const url = URL.createObjectURL(content);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `LuminaWallpapers_${Date.now()}.zip`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+                showToast(`ZIP Export complete (${successCount} wallpapers)!`, 'success');
+                clearBatchSelection();
+            } catch (err) {
+                console.error('Batch download failed:', err);
+                showToast('Batch download failed', 'info');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="archive" class="w-3.5 h-3.5"></i> Download ZIP`;
+                safeCreateIcons({ root: btn });
             }
-
-            const content = await zip.generateAsync({ type: "blob" });
-            const url = URL.createObjectURL(content);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `LuminaWallpapers_${new Date().getTime()}.zip`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 10000);
-
-            btn.disabled = false;
-            btn.innerHTML = `<i data-lucide="archive" class="w-3.5 h-3.5"></i> Download ZIP`;
-            lucide.createIcons();
-
-            showToast('ZIP Export complete!', 'success');
-            clearBatchSelection();
         }
 
         function openDevicePreview(id) {
@@ -1376,6 +1622,7 @@
             dlLink.download = activePreviewWallpaper.filename;
 
             resetImageStudioFilters();
+            syncFavoriteButtonState(document.getElementById('modalFavBtn'), favorites.has(id));
 
             if (activePreviewWallpaper.category === 'desktop') {
                 switchPreviewDevice('desktop');
@@ -1385,11 +1632,17 @@
 
             const modal = document.getElementById('devicePreviewModal');
             modal.classList.remove('hidden');
-            gsap.fromTo('#devicePreviewModal > div', { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25 });
+            startLockClock();
+            safeAnimateTo('#devicePreviewModal > div', { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25 });
         }
 
         function closeDevicePreview() {
             document.getElementById('devicePreviewModal').classList.add('hidden');
+            const pImg = document.getElementById('phoneWallpaperImg');
+            const dImg = document.getElementById('desktopWallpaperImg');
+            if (pImg) pImg.src = '';
+            if (dImg) dImg.src = '';
+            stopLockClock();
         }
 
         function switchPreviewDevice(device) {
@@ -1439,8 +1692,12 @@
             updateStudioFilters();
         }
 
+        let isCustomExporting = false;
+
         function downloadCustomFilteredWallpaper() {
             if (!activePreviewWallpaper) return;
+            if (isCustomExporting) return;
+            isCustomExporting = true;
 
             const b = document.getElementById('sliderBrightness').value;
             const c = document.getElementById('sliderContrast').value;
@@ -1451,11 +1708,51 @@
             showToast('Rendering edited image...', 'info');
 
             const img = new Image();
-            img.crossOrigin = 'anonymous';
-            img.src = safeURI(activePreviewWallpaper.encodedPath);
-            img.onload = () => {
+            if (window.location.protocol !== 'file:') {
+                img.crossOrigin = 'anonymous';
+            }
+
+            function cleanupCanvas(cvs) {
+                if (cvs) {
+                    cvs.width = 0;
+                    cvs.height = 0;
+                }
+                img.onload = null;
+                img.onerror = null;
+                img.src = '';
+                isCustomExporting = false;
+            }
+
+            function downloadOriginalFallback() {
+                const a = document.createElement('a');
+                a.href = safeURI(activePreviewWallpaper.encodedPath);
+                a.download = activePreviewWallpaper.filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast('Downloaded original HD wallpaper (Canvas export restricted)', 'info');
+            }
+
+            function fallbackDataURL(cvs) {
                 try {
-                    const canvas = document.createElement('canvas');
+                    const dataUrl = cvs.toDataURL('image/png');
+                    const a = document.createElement('a');
+                    a.href = dataUrl;
+                    a.download = `Custom_${activePreviewWallpaper.filename}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showToast('Custom wallpaper downloaded!', 'success');
+                } catch (err) {
+                    console.warn('Canvas toDataURL failed, falling back to original:', err);
+                    downloadOriginalFallback();
+                }
+            }
+
+            img.onload = () => {
+                let canvas = null;
+                try {
+                    canvas = document.createElement('canvas');
                     canvas.width = img.width;
                     canvas.height = img.height;
                     const ctx = canvas.getContext('2d');
@@ -1464,116 +1761,129 @@
 
                     if (canvas.toBlob) {
                         canvas.toBlob((blob) => {
-                            if (blob) {
-                                const url = URL.createObjectURL(blob);
-                                const a = document.createElement('a');
-                                a.href = url;
-                                a.download = `Custom_${activePreviewWallpaper.filename}`;
-                                document.body.appendChild(a);
-                                a.click();
-                                document.body.removeChild(a);
-                                setTimeout(() => URL.revokeObjectURL(url), 10000);
-                                showToast('Custom wallpaper downloaded!', 'success');
-                            } else {
-                                fallbackDataURL();
+                            try {
+                                if (blob) {
+                                    const url = URL.createObjectURL(blob);
+                                    const a = document.createElement('a');
+                                    a.href = url;
+                                    a.download = `Custom_${activePreviewWallpaper.filename}`;
+                                    document.body.appendChild(a);
+                                    a.click();
+                                    document.body.removeChild(a);
+                                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                                    showToast('Custom wallpaper downloaded!', 'success');
+                                } else {
+                                    fallbackDataURL(canvas);
+                                }
+                            } catch (blobErr) {
+                                console.warn('Blob export failed, trying dataURL fallback:', blobErr);
+                                fallbackDataURL(canvas);
+                            } finally {
+                                cleanupCanvas(canvas);
                             }
                         }, 'image/png');
                     } else {
-                        fallbackDataURL();
-                    }
-
-                    function fallbackDataURL() {
-                        const dataUrl = canvas.toDataURL('image/png');
-                        const a = document.createElement('a');
-                        a.href = dataUrl;
-                        a.download = `Custom_${activePreviewWallpaper.filename}`;
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                        showToast('Custom wallpaper downloaded!', 'success');
+                        fallbackDataURL(canvas);
+                        cleanupCanvas(canvas);
                     }
                 } catch (err) {
                     console.warn('Canvas export tainted or restricted, downloading original:', err);
-                    const a = document.createElement('a');
-                    a.href = safeURI(activePreviewWallpaper.encodedPath);
-                    a.download = activePreviewWallpaper.filename;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    showToast('Downloaded original HD wallpaper (Canvas export restricted locally)', 'info');
+                    cleanupCanvas(canvas);
+                    downloadOriginalFallback();
                 }
             };
             img.onerror = () => {
+                cleanupCanvas(null);
                 showToast('Failed to load image for custom rendering', 'info');
             };
+            img.src = safeURI(activePreviewWallpaper.encodedPath);
         }
 
         function toggleFavoriteCurrentModal() {
             if (activePreviewWallpaper) toggleFavorite(activePreviewWallpaper.id);
         }
 
+        let lightboxWallpapers = [];
+
         function openLightbox(id) {
             let idx = filteredWallpapers.findIndex(w => w.id === id);
-            if (idx === -1) {
-                // If opening from combos view, fall back to all wallpapers
-                filteredWallpapers = allWallpapers;
-                idx = filteredWallpapers.findIndex(w => w.id === id);
+            if (idx !== -1) {
+                lightboxWallpapers = filteredWallpapers;
+                currentLightboxIndex = idx;
+            } else {
+                idx = allWallpapers.findIndex(w => w.id === id);
+                if (idx !== -1) {
+                    lightboxWallpapers = allWallpapers;
+                    currentLightboxIndex = idx;
+                } else {
+                    return;
+                }
             }
-            if (idx === -1) return;
-            currentLightboxIndex = idx;
             renderLightboxItem();
-            document.getElementById('lightboxModal').classList.remove('hidden');
+            const modal = document.getElementById('lightboxModal');
+            if (modal) modal.classList.remove('hidden');
         }
 
         function renderLightboxItem() {
-            if (!filteredWallpapers || filteredWallpapers.length === 0) {
+            if (!lightboxWallpapers || lightboxWallpapers.length === 0) {
                 closeLightbox();
                 return;
             }
 
-            if (currentLightboxIndex < 0) currentLightboxIndex = filteredWallpapers.length - 1;
-            if (currentLightboxIndex >= filteredWallpapers.length) currentLightboxIndex = 0;
+            if (currentLightboxIndex < 0) currentLightboxIndex = lightboxWallpapers.length - 1;
+            if (currentLightboxIndex >= lightboxWallpapers.length) currentLightboxIndex = 0;
 
-            const item = filteredWallpapers[currentLightboxIndex];
+            const item = lightboxWallpapers[currentLightboxIndex];
             if (!item) {
                 closeLightbox();
                 return;
             }
 
-            document.getElementById('lightboxCounter').textContent = `${currentLightboxIndex + 1} / ${filteredWallpapers.length}`;
-            document.getElementById('lightboxTitle').textContent = item.title;
-            document.getElementById('lightboxImg').src = safeURI(item.encodedPath);
-            document.getElementById('lightboxRes').textContent = `${item.width} x ${item.height}`;
-            document.getElementById('lightboxSize').textContent = item.size;
+            const counter = document.getElementById('lightboxCounter');
+            if (counter) counter.textContent = `${currentLightboxIndex + 1} / ${lightboxWallpapers.length}`;
+            const title = document.getElementById('lightboxTitle');
+            if (title) title.textContent = item.title;
+            const img = document.getElementById('lightboxImg');
+            if (img) img.src = safeURI(item.encodedPath);
+            const res = document.getElementById('lightboxRes');
+            if (res) res.textContent = `${item.width} x ${item.height}`;
+            const size = document.getElementById('lightboxSize');
+            if (size) size.textContent = item.size;
 
             const tagsContainer = document.getElementById('lightboxTags');
-            tagsContainer.innerHTML = '';
-            (item.tags || []).forEach(t => {
-                const badge = document.createElement('span');
-                badge.className = "px-2 py-0.5 rounded-md bg-slate-800 text-[10px] text-slate-300";
-                badge.textContent = `#${t}`;
-                tagsContainer.appendChild(badge);
-            });
+            if (tagsContainer) {
+                tagsContainer.innerHTML = '';
+                (item.tags || []).forEach(t => {
+                    const badge = document.createElement('span');
+                    badge.className = "px-2 py-0.5 rounded-md bg-slate-800 text-[10px] text-slate-300";
+                    badge.textContent = `#${t}`;
+                    tagsContainer.appendChild(badge);
+                });
+            }
         }
 
         function prevLightbox() {
-            if (!filteredWallpapers || filteredWallpapers.length === 0) return;
-            currentLightboxIndex = (currentLightboxIndex > 0) ? currentLightboxIndex - 1 : filteredWallpapers.length - 1;
+            if (!lightboxWallpapers || lightboxWallpapers.length === 0) return;
+            currentLightboxIndex = (currentLightboxIndex > 0) ? currentLightboxIndex - 1 : lightboxWallpapers.length - 1;
             renderLightboxItem();
         }
 
         function nextLightbox() {
-            if (!filteredWallpapers || filteredWallpapers.length === 0) return;
-            currentLightboxIndex = (currentLightboxIndex < filteredWallpapers.length - 1) ? currentLightboxIndex + 1 : 0;
+            if (!lightboxWallpapers || lightboxWallpapers.length === 0) return;
+            currentLightboxIndex = (currentLightboxIndex < lightboxWallpapers.length - 1) ? currentLightboxIndex + 1 : 0;
             renderLightboxItem();
         }
 
         function closeLightbox() {
-            document.getElementById('lightboxModal').classList.add('hidden');
+            const modal = document.getElementById('lightboxModal');
+            if (modal) modal.classList.add('hidden');
+            const img = document.getElementById('lightboxImg');
+            if (img) img.src = '';
         }
 
         function downloadCurrentLightbox() {
-            const item = filteredWallpapers[currentLightboxIndex];
+            if (!lightboxWallpapers || lightboxWallpapers.length === 0) return;
+            const item = lightboxWallpapers[currentLightboxIndex];
             if (item) {
                 const a = document.createElement('a');
                 a.href = safeURI(item.encodedPath);
@@ -1585,20 +1895,33 @@
             }
         }
 
+        let lockClockInterval = null;
+
         function startLockClock() {
+            stopLockClock();
             function update() {
                 const now = new Date();
                 const hrs = String(now.getHours()).padStart(2, '0');
                 const mins = String(now.getMinutes()).padStart(2, '0');
-                document.getElementById('phoneLockClock').innerText = `${hrs}:${mins}`;
-                document.getElementById('phoneClockStatus').innerText = `${hrs}:${mins}`;
+                const clockEl = document.getElementById('phoneLockClock');
+                const statusEl = document.getElementById('phoneClockStatus');
+                if (clockEl) clockEl.innerText = `${hrs}:${mins}`;
+                if (statusEl) statusEl.innerText = `${hrs}:${mins}`;
             }
             update();
-            setInterval(update, 1000);
+            lockClockInterval = setInterval(update, 1000);
+        }
+
+        function stopLockClock() {
+            if (lockClockInterval) {
+                clearInterval(lockClockInterval);
+                lockClockInterval = null;
+            }
         }
 
         function showToast(msg, type = 'info') {
             const container = document.getElementById('toastContainer');
+            if (!container) return;
             const toast = document.createElement('div');
             toast.className = `px-4 py-2.5 rounded-xl glass-panel text-xs font-semibold text-white shadow-xl border flex items-center gap-2 transition-all transform translate-x-10 opacity-0 pointer-events-auto ${
                 type === 'success' ? 'border-emerald-500/50 bg-emerald-950/80 text-emerald-200' : 'border-indigo-500/50 bg-cyber-800'
@@ -1612,7 +1935,7 @@
             toast.appendChild(span);
             
             container.appendChild(toast);
-            lucide.createIcons({ root: toast });
+            safeCreateIcons({ root: toast });
 
             setTimeout(() => toast.classList.remove('translate-x-10', 'opacity-0'), 10);
             setTimeout(() => {
@@ -1623,88 +1946,85 @@
 
         function toggleGridStyle() {
             const grid = document.getElementById('wallpaperGrid');
+            if (!grid) return;
             grid.className = (grid.classList.contains('masonry-grid')) ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" : "masonry-grid";
         }
 
         function initCursorFollower() {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
             const dot = document.getElementById('cursorDot');
             const ring = document.getElementById('cursorRing');
             if (!dot || !ring) return;
 
-            let mouseX = 0, mouseY = 0;
-            let ringX = 0, ringY = 0;
+            let mouseX = -100, mouseY = -100;
+            let ringX = -100, ringY = -100;
+            let isMoving = false;
 
             window.addEventListener('mousemove', (e) => {
                 mouseX = e.clientX;
                 mouseY = e.clientY;
                 dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-            });
+                if (!isMoving) {
+                    isMoving = true;
+                    requestAnimationFrame(render);
+                }
+            }, { passive: true });
 
             function render() {
-                ringX += (mouseX - ringX) * 0.15;
-                ringY += (mouseY - ringY) * 0.15;
+                ringX += (mouseX - ringX) * 0.18;
+                ringY += (mouseY - ringY) * 0.18;
                 ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
-                requestAnimationFrame(render);
+
+                if (Math.hypot(mouseX - ringX, mouseY - ringY) > 0.1) {
+                    requestAnimationFrame(render);
+                } else {
+                    isMoving = false;
+                }
             }
-            render();
         }
 
         function initCyberCanvas() {
             const canvas = document.getElementById('cyberCanvas');
-            const ctx = canvas.getContext('2d');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: true });
 
+            let resizeTimer = null;
             function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
+                canvas.width = Math.min(window.innerWidth, 1920);
+                canvas.height = Math.min(window.innerHeight, 1080);
+                drawStaticMesh();
             }
+
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(resize, 150);
+            }, { passive: true });
+
             resize();
-            window.addEventListener('resize', resize);
 
-            let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-            });
-
-            // Battery-friendly particle count on mobile phones
-            const isMobile = window.innerWidth < 768 || ('ontouchstart' in window);
-            const particleCount = isMobile ? 24 : 55;
-
-            const particles = Array.from({ length: particleCount }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 2.5 + 1,
-                dx: (Math.random() - 0.5) * 0.6,
-                dy: (Math.random() - 0.5) * 0.6,
-                alpha: Math.random() * 0.5 + 0.2
-            }));
-
-            function animate() {
+            function drawStaticMesh() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = 0; i < particles.length; i++) {
-                    const p1 = particles[i];
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const p2 = particles[j];
-                        const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-                        if (dist < 130) {
-                            ctx.beginPath();
-                            ctx.moveTo(p1.x, p1.y);
-                            ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(99, 102, 241, ${0.18 * (1 - dist / 130)})`;
-                            ctx.lineWidth = 0.8;
-                            ctx.stroke();
-                        }
-                    }
+                const isMobile = window.innerWidth < 768;
+                const particleCount = isMobile ? 20 : 45;
 
-                    // Mouse gravity attraction (desktop)
-                    if (!isMobile) {
-                        const mDist = Math.hypot(p1.x - mouse.x, p1.y - mouse.y);
-                        if (mDist < 160) {
+                const particles = Array.from({ length: particleCount }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2 + 1,
+                    alpha: Math.random() * 0.4 + 0.15
+                }));
+
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+                        if (dist < 120) {
                             ctx.beginPath();
-                            ctx.moveTo(p1.x, p1.y);
-                            ctx.lineTo(mouse.x, mouse.y);
-                            ctx.strokeStyle = `rgba(6, 182, 212, ${0.25 * (1 - mDist / 160)})`;
-                            ctx.lineWidth = 1;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(99, 102, 241, ${0.15 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 0.7;
                             ctx.stroke();
                         }
                     }
@@ -1717,7 +2037,6 @@
                     ctx.fill();
                 });
             }
-            animate();
         }
     </script>
 </body>
