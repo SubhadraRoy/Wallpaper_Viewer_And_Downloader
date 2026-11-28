@@ -172,6 +172,9 @@ async function main() {
             let withAspectRatio = 0;
             let withWidthHeight = 0;
             let withLazyLoading = 0;
+            let maxCardHeight = 0;
+            let minCardHeight = 99999;
+            let overflowingImgs = 0;
 
             cards.forEach(card => {
                 const imgContainer = card.querySelector('[style*="aspect-ratio"]');
@@ -179,13 +182,25 @@ async function main() {
                 const img = card.querySelector('img');
                 if (img && img.hasAttribute('width') && img.hasAttribute('height')) withWidthHeight++;
                 if (img && img.getAttribute('loading') === 'lazy') withLazyLoading++;
+
+                const cardRect = card.getBoundingClientRect();
+                if (cardRect.height > maxCardHeight) maxCardHeight = cardRect.height;
+                if (cardRect.height < minCardHeight) minCardHeight = cardRect.height;
+
+                if (img) {
+                    const imgRect = img.getBoundingClientRect();
+                    if (imgRect.width > cardRect.width + 5) overflowingImgs++;
+                }
             });
 
             return {
                 totalCards: cards.length,
                 withAspectRatio,
                 withWidthHeight,
-                withLazyLoading
+                withLazyLoading,
+                maxCardHeight,
+                minCardHeight,
+                overflowingImgs
             };
         })()`);
 
@@ -193,12 +208,16 @@ async function main() {
         console.log(`  Cards with style="aspect-ratio: ...": ${cardMetrics.withAspectRatio}`);
         console.log(`  Cards with intrinsic width & height: ${cardMetrics.withWidthHeight}`);
         console.log(`  Cards with loading="lazy": ${cardMetrics.withLazyLoading}`);
+        console.log(`  Card height bounds: ${cardMetrics.minCardHeight.toFixed(1)}px - ${cardMetrics.maxCardHeight.toFixed(1)}px`);
+        console.log(`  Overflowing images: ${cardMetrics.overflowingImgs}`);
 
         assert(cardMetrics.totalCards >= 24, 'Initial batch of at least 24 cards rendered');
         assert.strictEqual(cardMetrics.withAspectRatio, cardMetrics.totalCards, '100% of rendered cards must have aspect-ratio');
         assert.strictEqual(cardMetrics.withWidthHeight, cardMetrics.totalCards, '100% of rendered cards must have width/height');
         assert.strictEqual(cardMetrics.withLazyLoading, cardMetrics.totalCards, '100% of rendered cards must have lazy loading');
-        console.log('[PASS] DOM intrinsic dimensions verified in Blink');
+        assert(cardMetrics.maxCardHeight < 1200, `Card height must not blow out (found ${cardMetrics.maxCardHeight}px)`);
+        assert.strictEqual(cardMetrics.overflowingImgs, 0, 'No images may overflow their card container');
+        console.log('[PASS] DOM intrinsic dimensions and healthy tile geometry verified in Blink');
 
         // Measure CLS via real PerformanceObserver in Chrome
         console.log('[4/7] Measuring Cumulative Layout Shift (CLS) via PerformanceObserver...');

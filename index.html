@@ -38,10 +38,10 @@
     </script>
     
     <!-- Security & Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com/lucide@0.441.0/ https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: file:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: file: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: file: *; connect-src 'self' blob: data: file: https:; object-src 'none'; base-uri 'self';">
 
-    <!-- Tailwind CSS CDN (Pinned with SRI Integrity) -->
-    <script src="https://cdn.tailwindcss.com/3.4.17" integrity="sha384-igm5BeiBt36UU4gqwWS7imYmelpTsZlQ45FZf+XBn9MuJbn4nQr7yx1yFydocC/K" crossorigin="anonymous"></script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         window.tailwind = window.tailwind || {};
         window.tailwind.config = {
@@ -70,8 +70,13 @@
             }
         };
 
-        function handleImgError(img) {
+        function handleImgError(img, fallbackSrc) {
             if (!img) return;
+            if (fallbackSrc && img.src !== fallbackSrc && !img.dataset.fallbackTried) {
+                img.dataset.fallbackTried = 'true';
+                img.src = fallbackSrc;
+                return;
+            }
             img.onerror = null;
             img.src = 'background.jpg';
         }
@@ -117,6 +122,11 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
             transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -216,6 +226,27 @@
             margin-bottom: 1.25rem;
             content-visibility: auto;
             contain-intrinsic-size: 0 420px;
+        }
+
+        /* Resilient Tile Geometry — Guarantees image containment even if CDN is unreachable */
+        .masonry-item [style*="aspect-ratio"] {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: #080c14;
+        }
+
+        .masonry-item img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover img {
+            transform: scale(1.05);
         }
 
         /* Custom Scrollbars & Mobile Touch Deceleration */
