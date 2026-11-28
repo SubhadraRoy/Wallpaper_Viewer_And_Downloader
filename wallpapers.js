@@ -20,6 +20,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "57.5 KB",
     "sizeBytes": 58852,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -49,6 +50,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "180.4 KB",
     "sizeBytes": 184752,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -77,6 +79,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "98.0 KB",
     "sizeBytes": 100330,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -106,6 +109,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "284.4 KB",
     "sizeBytes": 291257,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -136,6 +140,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "119.6 KB",
     "sizeBytes": 122468,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark_amoled",
@@ -166,6 +171,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "70.5 KB",
     "sizeBytes": 72209,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -195,6 +201,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "98.4 KB",
     "sizeBytes": 100762,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -223,6 +230,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "128.7 KB",
     "sizeBytes": 131743,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -251,6 +259,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "17.1 KB",
     "sizeBytes": 17485,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -279,6 +288,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "19.0 KB",
     "sizeBytes": 19442,
+    "customTags": [],
     "tags": [
       "blue",
       "light_minimal",
@@ -307,6 +317,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "193.2 KB",
     "sizeBytes": 197786,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -335,6 +346,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "120.9 KB",
     "sizeBytes": 123815,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -363,6 +375,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "169.8 KB",
     "sizeBytes": 173892,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -392,6 +405,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "105.1 KB",
     "sizeBytes": 107668,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "gold",
@@ -421,6 +435,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "318.0 KB",
     "sizeBytes": 325617,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -449,6 +464,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "83.7 KB",
     "sizeBytes": 85680,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -477,6 +493,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "287.7 KB",
     "sizeBytes": 294621,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -505,6 +522,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "206.9 KB",
     "sizeBytes": 211864,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -533,6 +551,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "281.2 KB",
     "sizeBytes": 287990,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -561,6 +580,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "304.1 KB",
     "sizeBytes": 311367,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -589,6 +609,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "134.6 KB",
     "sizeBytes": 137816,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -617,6 +638,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "purple",
     "size": "216.5 KB",
     "sizeBytes": 221692,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -646,6 +668,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "142.1 KB",
     "sizeBytes": 145522,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "gold",
@@ -675,6 +698,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "179.9 KB",
     "sizeBytes": 184231,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -703,6 +727,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "100.6 KB",
     "sizeBytes": 103037,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -731,6 +756,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "68.3 KB",
     "sizeBytes": 69958,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -759,6 +785,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "190.6 KB",
     "sizeBytes": 195168,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -787,6 +814,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "76.8 KB",
     "sizeBytes": 78646,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -815,6 +843,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "222.5 KB",
     "sizeBytes": 227814,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -843,6 +872,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "207.4 KB",
     "sizeBytes": 212409,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -871,6 +901,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "186.5 KB",
     "sizeBytes": 190946,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -899,6 +930,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "497.7 KB",
     "sizeBytes": 509618,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -927,6 +959,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "19.0 KB",
     "sizeBytes": 19495,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -955,6 +988,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "51.7 KB",
     "sizeBytes": 52906,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -983,6 +1017,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "65.0 KB",
     "sizeBytes": 66595,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1011,6 +1046,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "130.5 KB",
     "sizeBytes": 133648,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -1039,6 +1075,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "149.2 KB",
     "sizeBytes": 152766,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1067,6 +1104,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "71.0 KB",
     "sizeBytes": 72737,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1096,6 +1134,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "243.0 KB",
     "sizeBytes": 248855,
+    "customTags": [],
     "tags": [
       "gold",
       "light_minimal",
@@ -1126,6 +1165,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "73.5 KB",
     "sizeBytes": 75271,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -1156,6 +1196,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "102.4 KB",
     "sizeBytes": 104807,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1185,6 +1226,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "15.6 KB",
     "sizeBytes": 16020,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1213,6 +1255,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "250.6 KB",
     "sizeBytes": 256639,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1241,6 +1284,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "94.1 KB",
     "sizeBytes": 96389,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1269,6 +1313,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "118.2 KB",
     "sizeBytes": 121030,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1298,6 +1343,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "74.3 KB",
     "sizeBytes": 76058,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "gold",
@@ -1327,6 +1373,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "117.9 KB",
     "sizeBytes": 120778,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1355,6 +1402,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "157.9 KB",
     "sizeBytes": 161645,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1383,6 +1431,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "209.6 KB",
     "sizeBytes": 214581,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1412,6 +1461,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "40.3 KB",
     "sizeBytes": 41285,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -1441,6 +1491,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "205.6 KB",
     "sizeBytes": 210552,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1470,6 +1521,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "139.7 KB",
     "sizeBytes": 143008,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -1499,6 +1551,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "59.5 KB",
     "sizeBytes": 60940,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -1527,6 +1580,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "43.2 KB",
     "sizeBytes": 44262,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -1555,6 +1609,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "31.2 KB",
     "sizeBytes": 31999,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1583,6 +1638,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "175.5 KB",
     "sizeBytes": 179761,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -1611,6 +1667,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "70.2 KB",
     "sizeBytes": 71929,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1639,6 +1696,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "451.9 KB",
     "sizeBytes": 462719,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -1667,6 +1725,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "628.1 KB",
     "sizeBytes": 643159,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -1695,6 +1754,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "104.4 KB",
     "sizeBytes": 106921,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1723,6 +1783,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "326.3 KB",
     "sizeBytes": 334158,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1752,6 +1813,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "21.4 KB",
     "sizeBytes": 21875,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -1781,6 +1843,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "19.8 KB",
     "sizeBytes": 20269,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1810,6 +1873,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "52.9 KB",
     "sizeBytes": 54173,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "gold",
@@ -1839,6 +1903,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "153.6 KB",
     "sizeBytes": 157336,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1867,6 +1932,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "180.5 KB",
     "sizeBytes": 184824,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1895,6 +1961,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "184.0 KB",
     "sizeBytes": 188408,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -1924,6 +1991,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "24.9 KB",
     "sizeBytes": 25461,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -1953,6 +2021,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "139.3 KB",
     "sizeBytes": 142687,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -1982,6 +2051,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "114.1 KB",
     "sizeBytes": 116792,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -2011,6 +2081,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "290.0 KB",
     "sizeBytes": 296996,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2039,6 +2110,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "102.3 KB",
     "sizeBytes": 104742,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -2067,6 +2139,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "114.6 KB",
     "sizeBytes": 117355,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2095,6 +2168,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "206.6 KB",
     "sizeBytes": 211557,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2123,6 +2197,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "416.3 KB",
     "sizeBytes": 426267,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2151,6 +2226,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "52.1 KB",
     "sizeBytes": 53396,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -2179,6 +2255,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "170.7 KB",
     "sizeBytes": 174809,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2207,6 +2284,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "321.6 KB",
     "sizeBytes": 329268,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2236,6 +2314,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "88.3 KB",
     "sizeBytes": 90393,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -2265,6 +2344,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "343.9 KB",
     "sizeBytes": 352109,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2293,6 +2373,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "109.7 KB",
     "sizeBytes": 112337,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -2321,6 +2402,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "241.5 KB",
     "sizeBytes": 247331,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -2349,6 +2431,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "58.5 KB",
     "sizeBytes": 59948,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2377,6 +2460,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "160.9 KB",
     "sizeBytes": 164754,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2405,6 +2489,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "52.3 KB",
     "sizeBytes": 53509,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2434,6 +2519,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "107.8 KB",
     "sizeBytes": 110407,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2462,6 +2548,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "96.2 KB",
     "sizeBytes": 98557,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2490,6 +2577,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "389.5 KB",
     "sizeBytes": 398858,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2518,6 +2606,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "116.6 KB",
     "sizeBytes": 119377,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2546,6 +2635,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "76.7 KB",
     "sizeBytes": 78569,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2574,6 +2664,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "73.4 KB",
     "sizeBytes": 75125,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2602,6 +2693,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "157.1 KB",
     "sizeBytes": 160904,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2630,6 +2722,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "37.8 KB",
     "sizeBytes": 38714,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -2660,6 +2753,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "25.6 KB",
     "sizeBytes": 26221,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2689,6 +2783,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "52.8 KB",
     "sizeBytes": 54043,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2718,6 +2813,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "16.4 KB",
     "sizeBytes": 16813,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -2747,6 +2843,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "50.5 KB",
     "sizeBytes": 51749,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2776,6 +2873,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "22.4 KB",
     "sizeBytes": 22988,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -2804,6 +2902,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "81.1 KB",
     "sizeBytes": 83067,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -2832,6 +2931,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "56.4 KB",
     "sizeBytes": 57800,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -2860,6 +2960,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "55.1 KB",
     "sizeBytes": 56460,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -2888,6 +2989,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "46.7 KB",
     "sizeBytes": 47827,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -2916,6 +3018,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "36.4 KB",
     "sizeBytes": 37289,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -2944,6 +3047,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "44.0 KB",
     "sizeBytes": 45083,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -2972,6 +3076,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "22.1 KB",
     "sizeBytes": 22668,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3000,6 +3105,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "59.4 KB",
     "sizeBytes": 60858,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3028,6 +3134,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "22.0 KB",
     "sizeBytes": 22490,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3056,6 +3163,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "28.1 KB",
     "sizeBytes": 28818,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3084,6 +3192,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "15.0 KB",
     "sizeBytes": 15363,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3112,6 +3221,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "25.2 KB",
     "sizeBytes": 25837,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3140,6 +3250,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "74.7 KB",
     "sizeBytes": 76510,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3168,6 +3279,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "58.8 KB",
     "sizeBytes": 60175,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3196,6 +3308,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "160.1 KB",
     "sizeBytes": 163931,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3224,6 +3337,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "109.6 KB",
     "sizeBytes": 112200,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3252,6 +3366,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "112.7 KB",
     "sizeBytes": 115420,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -3280,6 +3395,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "129.2 KB",
     "sizeBytes": 132351,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3308,6 +3424,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "146.4 KB",
     "sizeBytes": 149922,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -3336,6 +3453,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "67.7 KB",
     "sizeBytes": 69333,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -3364,6 +3482,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "105.6 KB",
     "sizeBytes": 108135,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3392,6 +3511,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "170.4 KB",
     "sizeBytes": 174493,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -3420,6 +3540,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "29.0 KB",
     "sizeBytes": 29728,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3448,6 +3569,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "193.1 KB",
     "sizeBytes": 197775,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3476,6 +3598,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "66.8 KB",
     "sizeBytes": 68420,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3504,6 +3627,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "24.1 KB",
     "sizeBytes": 24693,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3533,6 +3657,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "190.4 KB",
     "sizeBytes": 194971,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3561,6 +3686,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "51.4 KB",
     "sizeBytes": 52610,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3589,6 +3715,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "80.3 KB",
     "sizeBytes": 82263,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -3617,6 +3744,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "108.1 KB",
     "sizeBytes": 110681,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3645,6 +3773,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "174.8 KB",
     "sizeBytes": 178981,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -3673,6 +3802,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "72.7 KB",
     "sizeBytes": 74464,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3701,6 +3831,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "87.4 KB",
     "sizeBytes": 89542,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3729,6 +3860,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "84.1 KB",
     "sizeBytes": 86147,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3757,6 +3889,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "111.6 KB",
     "sizeBytes": 114327,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3785,6 +3918,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "79.9 KB",
     "sizeBytes": 81863,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -3814,6 +3948,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "131.7 KB",
     "sizeBytes": 134857,
+    "customTags": [],
     "tags": [
       "gold",
       "light_minimal",
@@ -3843,6 +3978,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "79.2 KB",
     "sizeBytes": 81065,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3871,6 +4007,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "249.0 KB",
     "sizeBytes": 254961,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3899,6 +4036,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "86.8 KB",
     "sizeBytes": 88832,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3927,6 +4065,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "143.5 KB",
     "sizeBytes": 146907,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3956,6 +4095,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "78.2 KB",
     "sizeBytes": 80087,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -3984,6 +4124,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "127.8 KB",
     "sizeBytes": 130819,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4012,6 +4153,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "171.0 KB",
     "sizeBytes": 175091,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4040,6 +4182,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "235.4 KB",
     "sizeBytes": 241065,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4068,6 +4211,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "66.3 KB",
     "sizeBytes": 67922,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -4096,6 +4240,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "63.1 KB",
     "sizeBytes": 64657,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4124,6 +4269,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "118.6 KB",
     "sizeBytes": 121492,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4152,6 +4298,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "177.4 KB",
     "sizeBytes": 181669,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4180,6 +4327,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "179.3 KB",
     "sizeBytes": 183630,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4208,6 +4356,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "101.9 KB",
     "sizeBytes": 104343,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -4236,6 +4385,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "93.0 KB",
     "sizeBytes": 95200,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4264,6 +4414,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "116.3 KB",
     "sizeBytes": 119130,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -4292,6 +4443,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "138.5 KB",
     "sizeBytes": 141858,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4321,6 +4473,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "60.0 KB",
     "sizeBytes": 61473,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4349,6 +4502,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "183.6 KB",
     "sizeBytes": 187963,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4377,6 +4531,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "94.5 KB",
     "sizeBytes": 96753,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4406,6 +4561,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "215.2 KB",
     "sizeBytes": 220345,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4434,6 +4590,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "170.8 KB",
     "sizeBytes": 174858,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4463,6 +4620,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "135.5 KB",
     "sizeBytes": 138763,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -4492,6 +4650,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "156.8 KB",
     "sizeBytes": 160541,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "desktop",
@@ -4522,6 +4681,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "55.0 KB",
     "sizeBytes": 56313,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4551,6 +4711,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "194.3 KB",
     "sizeBytes": 198966,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -4580,6 +4741,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "156.8 KB",
     "sizeBytes": 160599,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "mobile",
@@ -4608,6 +4770,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "227.3 KB",
     "sizeBytes": 232728,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4636,6 +4799,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "96.3 KB",
     "sizeBytes": 98588,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4665,6 +4829,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "257.0 KB",
     "sizeBytes": 263177,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4693,6 +4858,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "185.4 KB",
     "sizeBytes": 189867,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4722,6 +4888,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "215.9 KB",
     "sizeBytes": 221115,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -4750,6 +4917,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "120.7 KB",
     "sizeBytes": 123634,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "desktop",
@@ -4779,6 +4947,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "287.8 KB",
     "sizeBytes": 294671,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4807,6 +4976,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "67.8 KB",
     "sizeBytes": 69383,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4836,6 +5006,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "202.5 KB",
     "sizeBytes": 207370,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4864,6 +5035,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "262.0 KB",
     "sizeBytes": 268296,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -4893,6 +5065,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "83.5 KB",
     "sizeBytes": 85500,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4923,6 +5096,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "20.3 KB",
     "sizeBytes": 20779,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -4952,6 +5126,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "135.8 KB",
     "sizeBytes": 139063,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -4981,6 +5156,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "33.2 KB",
     "sizeBytes": 33968,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -5011,6 +5187,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "94.3 KB",
     "sizeBytes": 96551,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5040,6 +5217,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "242.4 KB",
     "sizeBytes": 248254,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5068,6 +5246,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "122.0 KB",
     "sizeBytes": 124892,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5097,6 +5276,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "89.8 KB",
     "sizeBytes": 91927,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5125,6 +5305,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "179.8 KB",
     "sizeBytes": 184154,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -5153,6 +5334,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "75.9 KB",
     "sizeBytes": 77728,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -5182,6 +5364,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "green",
     "size": "126.3 KB",
     "sizeBytes": 129350,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "desktop",
@@ -5212,6 +5395,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "37.7 KB",
     "sizeBytes": 38613,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5242,6 +5426,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "56.9 KB",
     "sizeBytes": 58288,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -5272,6 +5457,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "28.7 KB",
     "sizeBytes": 29395,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -5301,6 +5487,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "169.1 KB",
     "sizeBytes": 173162,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5329,6 +5516,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "73.1 KB",
     "sizeBytes": 74841,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -5357,6 +5545,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "99.4 KB",
     "sizeBytes": 101747,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -5385,6 +5574,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "79.5 KB",
     "sizeBytes": 81425,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -5413,6 +5603,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "85.4 KB",
     "sizeBytes": 87469,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5441,6 +5632,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "57.9 KB",
     "sizeBytes": 59241,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5469,6 +5661,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "117.7 KB",
     "sizeBytes": 120548,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5497,6 +5690,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "113.5 KB",
     "sizeBytes": 116186,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5525,6 +5719,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "18.3 KB",
     "sizeBytes": 18724,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5554,6 +5749,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "12.9 KB",
     "sizeBytes": 13180,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -5583,6 +5779,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "30.0 KB",
     "sizeBytes": 30694,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "mobile",
@@ -5611,6 +5808,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "20.2 KB",
     "sizeBytes": 20708,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5640,6 +5838,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "12.5 KB",
     "sizeBytes": 12767,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -5669,6 +5868,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "45.8 KB",
     "sizeBytes": 46911,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5697,6 +5897,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "28.3 KB",
     "sizeBytes": 28955,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -5725,6 +5926,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "20.0 KB",
     "sizeBytes": 20507,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5753,6 +5955,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "250.2 KB",
     "sizeBytes": 256221,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5781,6 +5984,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "114.4 KB",
     "sizeBytes": 117173,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5810,6 +6014,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "81.9 KB",
     "sizeBytes": 83816,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -5838,6 +6043,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "233.4 KB",
     "sizeBytes": 238982,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -5866,6 +6072,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "300.5 KB",
     "sizeBytes": 307732,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -5894,6 +6101,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "155.3 KB",
     "sizeBytes": 158987,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -5923,6 +6131,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "62.2 KB",
     "sizeBytes": 63714,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -5952,6 +6161,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "68.1 KB",
     "sizeBytes": 69728,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -5981,6 +6191,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "200.2 KB",
     "sizeBytes": 205026,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6009,6 +6220,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "184.5 KB",
     "sizeBytes": 188930,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6037,6 +6249,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "45.2 KB",
     "sizeBytes": 46328,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6065,6 +6278,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "132.8 KB",
     "sizeBytes": 135955,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6093,6 +6307,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "130.4 KB",
     "sizeBytes": 133574,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -6122,6 +6337,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "239.8 KB",
     "sizeBytes": 245544,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6151,6 +6367,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "138.4 KB",
     "sizeBytes": 141711,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6179,6 +6396,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "161.4 KB",
     "sizeBytes": 165295,
+    "customTags": [],
     "tags": [
       "blue",
       "light_minimal",
@@ -6207,6 +6425,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "90.7 KB",
     "sizeBytes": 92892,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -6235,6 +6454,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "162.6 KB",
     "sizeBytes": 166534,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -6263,6 +6483,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "188.9 KB",
     "sizeBytes": 193454,
+    "customTags": [],
     "tags": [
       "blue",
       "light_minimal",
@@ -6291,6 +6512,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "149.7 KB",
     "sizeBytes": 153272,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -6319,6 +6541,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "50.3 KB",
     "sizeBytes": 51558,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6347,6 +6570,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "72.1 KB",
     "sizeBytes": 73803,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -6376,6 +6600,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "22.8 KB",
     "sizeBytes": 23325,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -6407,6 +6632,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "91.1 KB",
     "sizeBytes": 93261,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6435,6 +6661,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "211.0 KB",
     "sizeBytes": 216052,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6463,6 +6690,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "380.2 KB",
     "sizeBytes": 389349,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -6491,6 +6719,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "226.9 KB",
     "sizeBytes": 232328,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -6519,6 +6748,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "165.8 KB",
     "sizeBytes": 169799,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -6547,6 +6777,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "25.2 KB",
     "sizeBytes": 25772,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6575,6 +6806,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "163.8 KB",
     "sizeBytes": 167752,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6603,6 +6835,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "192.4 KB",
     "sizeBytes": 197050,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -6631,6 +6864,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "75.6 KB",
     "sizeBytes": 77383,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -6659,6 +6893,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "102.1 KB",
     "sizeBytes": 104507,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -6687,6 +6922,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "44.9 KB",
     "sizeBytes": 45929,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6716,6 +6952,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "38.7 KB",
     "sizeBytes": 39647,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -6745,6 +6982,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "73.6 KB",
     "sizeBytes": 75406,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6773,6 +7011,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "29.8 KB",
     "sizeBytes": 30481,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6801,6 +7040,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "40.2 KB",
     "sizeBytes": 41195,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -6829,6 +7069,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "77.9 KB",
     "sizeBytes": 79731,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6857,6 +7098,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "112.9 KB",
     "sizeBytes": 115653,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6885,6 +7127,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "41.5 KB",
     "sizeBytes": 42488,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -6913,6 +7156,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "46.6 KB",
     "sizeBytes": 47712,
+    "customTags": [],
     "tags": [
       "cyan",
       "light_minimal",
@@ -6942,6 +7186,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "green",
     "size": "27.9 KB",
     "sizeBytes": 28578,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "green",
@@ -6971,6 +7216,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "179.1 KB",
     "sizeBytes": 183376,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -6999,6 +7245,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "85.6 KB",
     "sizeBytes": 87673,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7027,6 +7274,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "212.5 KB",
     "sizeBytes": 217649,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7055,6 +7303,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "175.4 KB",
     "sizeBytes": 179660,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7084,6 +7333,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "283.6 KB",
     "sizeBytes": 290442,
+    "customTags": [],
     "tags": [
       "gold",
       "light_minimal",
@@ -7113,6 +7363,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "186.8 KB",
     "sizeBytes": 191305,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7141,6 +7392,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "363.1 KB",
     "sizeBytes": 371819,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -7169,6 +7421,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "174.8 KB",
     "sizeBytes": 178965,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7198,6 +7451,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "16.7 KB",
     "sizeBytes": 17077,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -7227,6 +7481,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "290.5 KB",
     "sizeBytes": 297458,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7255,6 +7510,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "171.1 KB",
     "sizeBytes": 175217,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7283,6 +7539,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "227.9 KB",
     "sizeBytes": 233419,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7312,6 +7569,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "50.2 KB",
     "sizeBytes": 51424,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -7342,6 +7600,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "34.1 KB",
     "sizeBytes": 34934,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -7371,6 +7630,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "243.9 KB",
     "sizeBytes": 249793,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7400,6 +7660,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "67.6 KB",
     "sizeBytes": 69234,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -7429,6 +7690,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "164.4 KB",
     "sizeBytes": 168384,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7457,6 +7719,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "84.3 KB",
     "sizeBytes": 86371,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7485,6 +7748,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "281.7 KB",
     "sizeBytes": 288456,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7513,6 +7777,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "268.9 KB",
     "sizeBytes": 275392,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7541,6 +7806,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "45.9 KB",
     "sizeBytes": 46992,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -7569,6 +7835,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "73.8 KB",
     "sizeBytes": 75591,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7597,6 +7864,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "314.1 KB",
     "sizeBytes": 321605,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7626,6 +7894,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "51.7 KB",
     "sizeBytes": 52944,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -7656,6 +7925,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "25.6 KB",
     "sizeBytes": 26171,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -7685,6 +7955,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "193.1 KB",
     "sizeBytes": 197737,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7713,6 +7984,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "299.9 KB",
     "sizeBytes": 307097,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7741,6 +8013,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "125.0 KB",
     "sizeBytes": 127988,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7769,6 +8042,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "341.6 KB",
     "sizeBytes": 349832,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7798,6 +8072,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "39.6 KB",
     "sizeBytes": 40525,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -7827,6 +8102,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "224.0 KB",
     "sizeBytes": 229362,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7856,6 +8132,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "37.1 KB",
     "sizeBytes": 37957,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -7885,6 +8162,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "79.3 KB",
     "sizeBytes": 81163,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7913,6 +8191,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "83.4 KB",
     "sizeBytes": 85376,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7942,6 +8221,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "86.4 KB",
     "sizeBytes": 88459,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "gold",
@@ -7971,6 +8251,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "103.2 KB",
     "sizeBytes": 105658,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -7999,6 +8280,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "95.2 KB",
     "sizeBytes": 97496,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8027,6 +8309,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "355.6 KB",
     "sizeBytes": 364143,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8055,6 +8338,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "166.9 KB",
     "sizeBytes": 170868,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8084,6 +8368,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "294.9 KB",
     "sizeBytes": 302007,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8112,6 +8397,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "254.3 KB",
     "sizeBytes": 260443,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8140,6 +8426,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "281.6 KB",
     "sizeBytes": 288330,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -8168,6 +8455,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "435.8 KB",
     "sizeBytes": 446308,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -8196,6 +8484,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "60.9 KB",
     "sizeBytes": 62393,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8224,6 +8513,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "344.6 KB",
     "sizeBytes": 352909,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8252,6 +8542,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "248.2 KB",
     "sizeBytes": 254140,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8280,6 +8571,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "242.8 KB",
     "sizeBytes": 248604,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8308,6 +8600,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "265.0 KB",
     "sizeBytes": 271319,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8336,6 +8629,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "224.0 KB",
     "sizeBytes": 229415,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -8364,6 +8658,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "241.9 KB",
     "sizeBytes": 247663,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8392,6 +8687,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "497.4 KB",
     "sizeBytes": 509346,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -8421,6 +8717,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "35.9 KB",
     "sizeBytes": 36766,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -8450,6 +8747,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "149.2 KB",
     "sizeBytes": 152770,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8479,6 +8777,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "50.5 KB",
     "sizeBytes": 51720,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -8508,6 +8807,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "71.3 KB",
     "sizeBytes": 72970,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -8537,6 +8837,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "35.5 KB",
     "sizeBytes": 36327,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -8566,6 +8867,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "140.3 KB",
     "sizeBytes": 143667,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8594,6 +8896,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "171.1 KB",
     "sizeBytes": 175171,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -8622,6 +8925,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "144.7 KB",
     "sizeBytes": 148184,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8651,6 +8955,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "214.5 KB",
     "sizeBytes": 219673,
+    "customTags": [],
     "tags": [
       "gold",
       "light_minimal",
@@ -8680,6 +8985,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "259.1 KB",
     "sizeBytes": 265362,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -8708,6 +9014,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "266.4 KB",
     "sizeBytes": 272771,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -8737,6 +9044,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "162.0 KB",
     "sizeBytes": 165899,
+    "customTags": [],
     "tags": [
       "gold",
       "light_minimal",
@@ -8766,6 +9074,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "165.9 KB",
     "sizeBytes": 169909,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8794,6 +9103,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "232.7 KB",
     "sizeBytes": 238330,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8822,6 +9132,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "209.6 KB",
     "sizeBytes": 214650,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8850,6 +9161,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "276.4 KB",
     "sizeBytes": 283022,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -8878,6 +9190,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "177.4 KB",
     "sizeBytes": 181676,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8906,6 +9219,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "153.5 KB",
     "sizeBytes": 157225,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8934,6 +9248,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "198.7 KB",
     "sizeBytes": 203485,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -8962,6 +9277,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "133.7 KB",
     "sizeBytes": 136944,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -8991,6 +9307,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "162.9 KB",
     "sizeBytes": 166814,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9020,6 +9337,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "424.7 KB",
     "sizeBytes": 434860,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -9048,6 +9366,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "18.4 KB",
     "sizeBytes": 18840,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9076,6 +9395,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "25.6 KB",
     "sizeBytes": 26220,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -9105,6 +9425,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "31.5 KB",
     "sizeBytes": 32280,
+    "customTags": [],
     "tags": [
       "gold",
       "light_minimal",
@@ -9134,6 +9455,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "pink",
     "size": "52.0 KB",
     "sizeBytes": 53230,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -9162,6 +9484,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "152.5 KB",
     "sizeBytes": 156132,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9191,6 +9514,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "16.3 KB",
     "sizeBytes": 16673,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -9220,6 +9544,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "69.1 KB",
     "sizeBytes": 70793,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9248,6 +9573,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "29.1 KB",
     "sizeBytes": 29804,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9276,6 +9602,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "46.6 KB",
     "sizeBytes": 47746,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9304,6 +9631,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "61.4 KB",
     "sizeBytes": 62881,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -9332,6 +9660,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "103.3 KB",
     "sizeBytes": 105785,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9360,6 +9689,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "73.9 KB",
     "sizeBytes": 75675,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9388,6 +9718,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "143.1 KB",
     "sizeBytes": 146535,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9416,6 +9747,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "74.6 KB",
     "sizeBytes": 76439,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9445,6 +9777,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "47.6 KB",
     "sizeBytes": 48746,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -9474,6 +9807,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "94.3 KB",
     "sizeBytes": 96532,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9503,6 +9837,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "55.4 KB",
     "sizeBytes": 56750,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -9531,6 +9866,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "116.3 KB",
     "sizeBytes": 119059,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -9559,6 +9895,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "138.8 KB",
     "sizeBytes": 142160,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -9587,6 +9924,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "270.5 KB",
     "sizeBytes": 277024,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9615,6 +9953,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "191.4 KB",
     "sizeBytes": 196000,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9643,6 +9982,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "50.9 KB",
     "sizeBytes": 52135,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9671,6 +10011,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "53.8 KB",
     "sizeBytes": 55070,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9699,6 +10040,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "57.3 KB",
     "sizeBytes": 58673,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9727,6 +10069,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "43.8 KB",
     "sizeBytes": 44841,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -9755,6 +10098,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "pink",
     "size": "97.5 KB",
     "sizeBytes": 99871,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -9784,6 +10128,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "58.0 KB",
     "sizeBytes": 59415,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9813,6 +10158,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "262.7 KB",
     "sizeBytes": 269025,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -9841,6 +10187,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "276.0 KB",
     "sizeBytes": 282596,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -9869,6 +10216,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "316.7 KB",
     "sizeBytes": 324251,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -9897,6 +10245,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "192.3 KB",
     "sizeBytes": 196905,
+    "customTags": [],
     "tags": [
       "blue",
       "light_minimal",
@@ -9925,6 +10274,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "284.6 KB",
     "sizeBytes": 291417,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -9953,6 +10303,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "218.0 KB",
     "sizeBytes": 223229,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -9981,6 +10332,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "99.1 KB",
     "sizeBytes": 101479,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10009,6 +10361,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "70.9 KB",
     "sizeBytes": 72561,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -10037,6 +10390,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "96.0 KB",
     "sizeBytes": 98254,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -10066,6 +10420,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "36.6 KB",
     "sizeBytes": 37431,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -10097,6 +10452,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "172.2 KB",
     "sizeBytes": 176351,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -10126,6 +10482,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "91.0 KB",
     "sizeBytes": 93221,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -10155,6 +10512,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "104.5 KB",
     "sizeBytes": 107043,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10183,6 +10541,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "109.2 KB",
     "sizeBytes": 111775,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -10212,6 +10571,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "57.9 KB",
     "sizeBytes": 59255,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -10241,6 +10601,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "245.9 KB",
     "sizeBytes": 251787,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -10270,6 +10631,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "20.3 KB",
     "sizeBytes": 20767,
+    "customTags": [],
     "tags": [
       "gold",
       "light_minimal",
@@ -10299,6 +10661,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "128.4 KB",
     "sizeBytes": 131448,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -10327,6 +10690,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "93.8 KB",
     "sizeBytes": 96052,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "mobile",
@@ -10355,6 +10719,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "122.5 KB",
     "sizeBytes": 125401,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10383,6 +10748,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "185.8 KB",
     "sizeBytes": 190215,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10411,6 +10777,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "160.9 KB",
     "sizeBytes": 164779,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -10440,6 +10807,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "18.7 KB",
     "sizeBytes": 19193,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -10469,6 +10837,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "193.9 KB",
     "sizeBytes": 198535,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10497,6 +10866,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "260.7 KB",
     "sizeBytes": 266974,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -10525,6 +10895,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "174.9 KB",
     "sizeBytes": 179073,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -10553,6 +10924,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "pink",
     "size": "73.6 KB",
     "sizeBytes": 75369,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -10581,6 +10953,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "56.3 KB",
     "sizeBytes": 57629,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10609,6 +10982,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "45.8 KB",
     "sizeBytes": 46884,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -10637,6 +11011,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "132.1 KB",
     "sizeBytes": 135281,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10665,6 +11040,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "purple",
     "size": "39.6 KB",
     "sizeBytes": 40584,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -10693,6 +11069,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "21.6 KB",
     "sizeBytes": 22151,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10721,6 +11098,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "77.6 KB",
     "sizeBytes": 79462,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -10749,6 +11127,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "54.0 KB",
     "sizeBytes": 55309,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10778,6 +11157,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "514.8 KB",
     "sizeBytes": 527153,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "gold",
@@ -10807,6 +11187,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "44.1 KB",
     "sizeBytes": 45112,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -10835,6 +11216,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "88.0 KB",
     "sizeBytes": 90077,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10863,6 +11245,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "98.8 KB",
     "sizeBytes": 101141,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -10891,6 +11274,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "134.2 KB",
     "sizeBytes": 137416,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10920,6 +11304,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "53.7 KB",
     "sizeBytes": 55025,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -10949,6 +11334,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "132.6 KB",
     "sizeBytes": 135758,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -10978,6 +11364,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "40.1 KB",
     "sizeBytes": 41091,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -11007,6 +11394,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "150.2 KB",
     "sizeBytes": 153807,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -11035,6 +11423,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "62.8 KB",
     "sizeBytes": 64314,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11064,6 +11453,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "29.9 KB",
     "sizeBytes": 30603,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -11093,6 +11483,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "53.8 KB",
     "sizeBytes": 55074,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11121,6 +11512,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "23.8 KB",
     "sizeBytes": 24367,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11149,6 +11541,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "36.0 KB",
     "sizeBytes": 36870,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11177,6 +11570,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "171.0 KB",
     "sizeBytes": 175070,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11206,6 +11600,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "116.9 KB",
     "sizeBytes": 119695,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11235,6 +11630,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "19.3 KB",
     "sizeBytes": 19764,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -11263,6 +11659,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "102.0 KB",
     "sizeBytes": 104441,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11291,6 +11688,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "121.5 KB",
     "sizeBytes": 124373,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11319,6 +11717,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "107.7 KB",
     "sizeBytes": 110287,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11347,6 +11746,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "124.3 KB",
     "sizeBytes": 127271,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11375,6 +11775,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "83.2 KB",
     "sizeBytes": 85227,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11403,6 +11804,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "223.2 KB",
     "sizeBytes": 228513,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11431,6 +11833,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "219.2 KB",
     "sizeBytes": 224421,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -11459,6 +11862,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "80.9 KB",
     "sizeBytes": 82827,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11487,6 +11891,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "122.3 KB",
     "sizeBytes": 125212,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11515,6 +11920,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "211.5 KB",
     "sizeBytes": 216525,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11543,6 +11949,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "455.4 KB",
     "sizeBytes": 466379,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11571,6 +11978,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "417.7 KB",
     "sizeBytes": 427775,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11599,6 +12007,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "78.5 KB",
     "sizeBytes": 80333,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11628,6 +12037,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "18.8 KB",
     "sizeBytes": 19231,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -11658,6 +12068,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "16.8 KB",
     "sizeBytes": 17174,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -11687,6 +12098,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "19.9 KB",
     "sizeBytes": 20353,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -11715,6 +12127,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "33.3 KB",
     "sizeBytes": 34109,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "mobile",
@@ -11743,6 +12156,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "89.3 KB",
     "sizeBytes": 91484,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11771,6 +12185,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "163.1 KB",
     "sizeBytes": 166976,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11799,6 +12214,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "83.0 KB",
     "sizeBytes": 85032,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -11827,6 +12243,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "429.7 KB",
     "sizeBytes": 440018,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11855,6 +12272,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "216.6 KB",
     "sizeBytes": 221756,
+    "customTags": [],
     "tags": [
       "4k",
       "light_minimal",
@@ -11885,6 +12303,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "56.9 KB",
     "sizeBytes": 58219,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -11913,6 +12332,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "purple",
     "size": "55.8 KB",
     "sizeBytes": 57122,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "mobile",
@@ -11941,6 +12361,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "purple",
     "size": "30.1 KB",
     "sizeBytes": 30841,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -11969,6 +12390,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "purple",
     "size": "44.0 KB",
     "sizeBytes": 45036,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -11997,6 +12419,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "purple",
     "size": "85.2 KB",
     "sizeBytes": 87237,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -12025,6 +12448,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "99.2 KB",
     "sizeBytes": 101595,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12053,6 +12477,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "116.9 KB",
     "sizeBytes": 119719,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12081,6 +12506,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "29.3 KB",
     "sizeBytes": 30046,
+    "customTags": [],
     "tags": [
       "gold",
       "mobile",
@@ -12109,6 +12535,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "52.9 KB",
     "sizeBytes": 54177,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12138,6 +12565,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "45.2 KB",
     "sizeBytes": 46336,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "gold",
@@ -12167,6 +12595,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "100.3 KB",
     "sizeBytes": 102723,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12195,6 +12624,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "186.0 KB",
     "sizeBytes": 190463,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -12223,6 +12653,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "233.7 KB",
     "sizeBytes": 239282,
+    "customTags": [],
     "tags": [
       "cyan",
       "dark_amoled",
@@ -12251,6 +12682,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "37.7 KB",
     "sizeBytes": 38579,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -12280,6 +12712,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "16.5 KB",
     "sizeBytes": 16925,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -12310,6 +12743,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "17.5 KB",
     "sizeBytes": 17887,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -12340,6 +12774,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "112.9 KB",
     "sizeBytes": 115640,
+    "customTags": [],
     "tags": [
       "dark_amoled",
       "gold",
@@ -12369,6 +12804,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "49.1 KB",
     "sizeBytes": 50325,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12397,6 +12833,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "150.6 KB",
     "sizeBytes": 154225,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12425,6 +12862,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "65.3 KB",
     "sizeBytes": 66854,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12454,6 +12892,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "114.1 KB",
     "sizeBytes": 116878,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12482,6 +12921,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "58.0 KB",
     "sizeBytes": 59408,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12510,6 +12950,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "49.2 KB",
     "sizeBytes": 50336,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12538,6 +12979,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "73.1 KB",
     "sizeBytes": 74872,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12566,6 +13008,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "169.5 KB",
     "sizeBytes": 173556,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12594,6 +13037,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "78.7 KB",
     "sizeBytes": 80608,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -12624,6 +13068,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "68.2 KB",
     "sizeBytes": 69868,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -12654,6 +13099,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "201.9 KB",
     "sizeBytes": 206741,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -12684,6 +13130,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "65.4 KB",
     "sizeBytes": 67007,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -12713,6 +13160,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "34.8 KB",
     "sizeBytes": 35680,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "dark",
@@ -12742,6 +13190,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "44.7 KB",
     "sizeBytes": 45737,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12770,6 +13219,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "196.2 KB",
     "sizeBytes": 200891,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12798,6 +13248,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "purple",
     "size": "60.6 KB",
     "sizeBytes": 62046,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "mobile",
@@ -12826,6 +13277,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "52.2 KB",
     "sizeBytes": 53409,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -12854,6 +13306,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "28.0 KB",
     "sizeBytes": 28689,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -12883,6 +13336,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "13.7 KB",
     "sizeBytes": 14037,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -12913,6 +13367,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "56.9 KB",
     "sizeBytes": 58286,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12941,6 +13396,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "70.6 KB",
     "sizeBytes": 72333,
+    "customTags": [],
     "tags": [
       "light_minimal",
       "mobile",
@@ -12969,6 +13425,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "158.8 KB",
     "sizeBytes": 162612,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -12997,6 +13454,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "202.4 KB",
     "sizeBytes": 207271,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -13025,6 +13483,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "94.5 KB",
     "sizeBytes": 96780,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -13053,6 +13512,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "208.0 KB",
     "sizeBytes": 213028,
+    "customTags": [],
     "tags": [
       "blue",
       "dark_amoled",
@@ -13082,6 +13542,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "8.63 MB",
     "sizeBytes": 9046597,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -13118,6 +13579,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "4.07 MB",
     "sizeBytes": 4263793,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -13153,6 +13615,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "17.42 MB",
     "sizeBytes": 18261243,
+    "customTags": [],
     "tags": [
       "4k",
       "cyan",
@@ -13189,6 +13652,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "gold",
     "size": "12.61 MB",
     "sizeBytes": 13227345,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -13223,6 +13687,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "486.1 KB",
     "sizeBytes": 497760,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -13255,6 +13720,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "130.1 KB",
     "sizeBytes": 133242,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "blue",
@@ -13284,6 +13750,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "6.51 MB",
     "sizeBytes": 6827353,
+    "customTags": [],
     "tags": [
       "4k",
       "blue",
@@ -13318,6 +13785,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "7.01 MB",
     "sizeBytes": 7351334,
+    "customTags": [],
     "tags": [
       "4k",
       "blue",
@@ -13353,6 +13821,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "8.01 MB",
     "sizeBytes": 8398208,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -13388,6 +13857,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "76.6 KB",
     "sizeBytes": 78476,
+    "customTags": [],
     "tags": [
       "blue",
       "desktop",
@@ -13423,6 +13893,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "17.72 MB",
     "sizeBytes": 18580609,
+    "customTags": [],
     "tags": [
       "4k",
       "alone",
@@ -13481,6 +13952,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "6.30 MB",
     "sizeBytes": 6604371,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -13518,6 +13990,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "6.47 MB",
     "sizeBytes": 6784422,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -13550,6 +14023,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "red",
     "size": "463.5 KB",
     "sizeBytes": 474671,
+    "customTags": [],
     "tags": [
       "4k",
       "dark_amoled",
@@ -13582,6 +14056,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "763.0 KB",
     "sizeBytes": 781285,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -13615,6 +14090,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "573.8 KB",
     "sizeBytes": 587535,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -13647,6 +14123,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "2.79 MB",
     "sizeBytes": 2921450,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -13678,6 +14155,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "white",
     "size": "163.3 KB",
     "sizeBytes": 167267,
+    "customTags": [],
     "tags": [
       "4k",
       "light_minimal",
@@ -13708,6 +14186,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "965.2 KB",
     "sizeBytes": 988330,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -13739,6 +14218,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "158.9 KB",
     "sizeBytes": 162741,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -13768,6 +14248,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "3.17 MB",
     "sizeBytes": 3327173,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -13799,6 +14280,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "736.1 KB",
     "sizeBytes": 753817,
+    "customTags": [],
     "tags": [
       "4k",
       "dark",
@@ -13832,6 +14314,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "13.05 MB",
     "sizeBytes": 13683754,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -13868,6 +14351,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "blue",
     "size": "40.5 KB",
     "sizeBytes": 41488,
+    "customTags": [],
     "tags": [
       "blue",
       "desktop",
@@ -13903,6 +14387,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "11.14 MB",
     "sizeBytes": 11676248,
+    "customTags": [],
     "tags": [
       "4k",
       "cyan",
@@ -13938,6 +14423,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "7.58 MB",
     "sizeBytes": 7951849,
+    "customTags": [],
     "tags": [
       "4k",
       "animated_graphical",
@@ -13970,6 +14456,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "cyan",
     "size": "99.1 KB",
     "sizeBytes": 101465,
+    "customTags": [],
     "tags": [
       "animated_graphical",
       "cyan",
@@ -13999,6 +14486,7 @@ window.WALLPAPERS_DATA = [
     "colorFamily": "dark",
     "size": "8.7 KB",
     "sizeBytes": 8861,
+    "customTags": [],
     "tags": [
       "dark",
       "dark_amoled",
@@ -14008,3 +14496,4 @@ window.WALLPAPERS_DATA = [
     ]
   }
 ];
+window.CUSTOM_HASHTAGS = [];

@@ -272,6 +272,100 @@
                 min-height: 38px;
             }
         }
+
+        /* Accessible Visually Hidden Utility */
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+
+        /* Viewport-Aware Categories Popover & Top-Layer Animation */
+        @supports not selector(:popover-open) {
+            [popover]:not(.\:popover-open) {
+                display: none;
+            }
+        }
+
+        [popover]:is(:popover-open, .\:popover-open) {
+            display: block;
+        }
+
+        #categoriesPopover {
+            background: rgba(8, 12, 20, 0.96);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            border-radius: 1.25rem;
+            color: #f1f5f9;
+            padding: 1rem;
+            width: min(92vw, 34rem);
+            max-height: min(74vh, 32rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.78);
+            opacity: 0;
+            transition-property: opacity, transform, display, overlay;
+            transition-duration: 0.16s;
+            transition-timing-function: ease-out;
+            transition-behavior: allow-discrete;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            #categoriesPopover {
+                transform: translateY(-0.35rem) scale(0.98);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #categoriesPopover {
+                transition-duration: 0.1s;
+            }
+        }
+
+        #categoriesPopover:is(:popover-open, .\:popover-open) {
+            opacity: 1;
+        }
+
+        #categoriesPopover:popover-open {
+            @starting-style {
+                opacity: 0;
+            }
+            @media (prefers-reduced-motion: no-preference) {
+                transform: translateY(0) scale(1);
+                @starting-style {
+                    opacity: 0;
+                    transform: translateY(-0.35rem) scale(0.98);
+                }
+            }
+        }
+
+        @supports (position-area: block-end) {
+            #categoriesPopover {
+                inset: auto;
+                margin: 0.5rem 0 0 0;
+                position-area: block-end span-inline-end;
+                position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+            }
+        }
+
+        @supports not (position-area: block-end) {
+            #categoriesPopover {
+                position: fixed;
+                inset: auto 0 0 0;
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+        }
     </style>
 </head>
 <body class="relative min-h-screen text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
@@ -346,51 +440,53 @@
         <!-- Main Workspace Section -->
         <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 flex flex-col gap-6">
 
-            <!-- Target Device & Genre Controls Hub -->
-            <section class="glass-panel p-4 rounded-3xl border border-slate-800/80 flex flex-col gap-3.5 shadow-xl">
-                
-                <!-- Target Device Tabs -->
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 border-b border-slate-800/80">
-                    <button onclick="switchCategory('all')" id="tab-all" class="category-tab active px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 transition-all whitespace-nowrap">
+            <!-- Target Device Tabs & Categories Tile (Single Compact Bar) -->
+            <section class="glass-panel p-3 sm:p-4 rounded-3xl border border-slate-800/80 shadow-xl">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                    <button type="button" onclick="switchCategory('all')" id="tab-all" class="category-tab active px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 transition-all whitespace-nowrap">
                         <i data-lucide="layers" class="w-4 h-4"></i> All Wallpapers <span id="count-all" class="px-2 py-0.5 text-[10px] rounded-full bg-white/20 font-mono">0</span>
                     </button>
-                    <button onclick="switchCategory('phone')" id="tab-phone" class="category-tab px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
+                    <button type="button" onclick="switchCategory('phone')" id="tab-phone" class="category-tab px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
                         <i data-lucide="smartphone" class="w-4 h-4 text-cyan-400"></i> 📱 Mobile <span id="count-phone" class="px-2 py-0.5 text-[10px] rounded-full bg-slate-800 font-mono">0</span>
                     </button>
-                    <button onclick="switchCategory('desktop')" id="tab-desktop" class="category-tab px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
+                    <button type="button" onclick="switchCategory('desktop')" id="tab-desktop" class="category-tab px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
                         <i data-lucide="monitor" class="w-4 h-4 text-indigo-400"></i> 💻 Desktop <span id="count-desktop" class="px-2 py-0.5 text-[10px] rounded-full bg-slate-800 font-mono">0</span>
                     </button>
-                    <button onclick="switchCategory('combos')" id="tab-combos" class="category-tab px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
+                    <button type="button" onclick="switchCategory('combos')" id="tab-combos" class="category-tab px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
                         <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i> 📱💻 Matching Combos <span id="count-combos" class="px-2 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">0</span>
                     </button>
-                </div>
-
-                <!-- Genre Filter Pills Bar -->
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-                    <button onclick="switchGenre('all')" id="genre-all" class="genre-pill active px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-white border border-slate-700 transition-all whitespace-nowrap">
-                        ✨ All Genres
+                    <button type="button" id="tab-categories" popovertarget="categoriesPopover" aria-expanded="false" class="px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 border border-slate-700/60 transition-all whitespace-nowrap">
+                        <i data-lucide="tags" class="w-4 h-4 text-emerald-400"></i> Categories <span id="activeCategoryPill" class="px-2 py-0.5 text-[10px] rounded-full bg-slate-800 text-slate-300 font-mono">All</span>
                     </button>
-                    <button onclick="switchGenre('movies_series')" id="genre-movies_series" class="genre-pill px-3 py-1.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 transition-all whitespace-nowrap">
-                        🎬 Movies & Web Series
-                    </button>
-                    <button onclick="switchGenre('spiritual_divine')" id="genre-spiritual_divine" class="genre-pill px-3 py-1.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 transition-all whitespace-nowrap">
-                        ✨ Spiritual & Divine
-                    </button>
-                    <button onclick="switchGenre('nature_landscape')" id="genre-nature_landscape" class="genre-pill px-3 py-1.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 transition-all whitespace-nowrap">
-                        🌿 Nature & Landscapes
-                    </button>
-                    <button onclick="switchGenre('animated_graphical')" id="genre-animated_graphical" class="genre-pill px-3 py-1.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 transition-all whitespace-nowrap">
-                        🎨 Animated & Graphical
-                    </button>
-                    <button onclick="switchGenre('reality_photo')" id="genre-reality_photo" class="genre-pill px-3 py-1.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 transition-all whitespace-nowrap">
-                        📸 Reality & Photos
-                    </button>
-                    <button onclick="switchGenre('dark_amoled')" id="genre-dark_amoled" class="genre-pill px-3 py-1.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 transition-all whitespace-nowrap">
-                        🌙 Dark & AMOLED
-                    </button>
-                    <button onclick="switchGenre('light_minimal')" id="genre-light_minimal" class="genre-pill px-3 py-1.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 transition-all whitespace-nowrap">
-                        ☀️ Light & Minimal
-                    </button>
+                    <div id="categoriesPopover" popover="auto" aria-labelledby="categoriesPopoverTitle">
+                        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800/90">
+                            <h2 id="categoriesPopoverTitle" class="text-sm font-bold text-white flex items-center gap-2">
+                                <i data-lucide="tags" class="w-4 h-4 text-emerald-400"></i> Categories &amp; Hashtags
+                            </h2>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="clearCategoriesFilterBtn" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition-colors">Reset</button>
+                                <button type="button" popovertarget="categoriesPopover" popovertargetaction="hide" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 text-slate-300 hover:text-white transition-colors" aria-label="Close categories panel">Close</button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="categoryTagSearch" class="visually-hidden">Filter categories or hashtags</label>
+                            <input type="search" id="categoryTagSearch" name="categoryTagSearch" placeholder="Filter genres or #hashtags..." autocorrect="off" autocapitalize="none" spellcheck="false" class="w-full px-3 py-2 rounded-xl bg-cyber-900 border border-slate-700/80 text-base sm:text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div class="space-y-3.5">
+                            <div>
+                                <h3 class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Genres</h3>
+                                <div id="popoverGenresGrid" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                            <div id="popoverCustomTagsSection">
+                                <h3 class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-2">Your Custom Hashtags</h3>
+                                <div id="popoverCustomTagsGrid" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                            <div>
+                                <h3 class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Popular Hashtags</h3>
+                                <div id="popoverPopularTagsGrid" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -853,20 +949,46 @@
         let selectedBatch = new Set();
         let currentCategory = 'all';
         let currentGenre = 'all';
+        let currentTag = 'all';
+        let categorySearchQuery = '';
         let searchQuery = '';
         let currentLightboxIndex = 0;
         let activePreviewWallpaper = null;
         let activeComboLinkSource = null;
+
+        const GENRES_META = [
+            { id: 'all', label: '✨ All Genres' },
+            { id: 'movies_series', label: '🎬 Movies & Web Series' },
+            { id: 'spiritual_divine', label: '✨ Spiritual & Divine' },
+            { id: 'nature_landscape', label: '🌿 Nature & Landscapes' },
+            { id: 'animated_graphical', label: '🎨 Animated & Graphical' },
+            { id: 'reality_photo', label: '📸 Reality & Photos' },
+            { id: 'dark_amoled', label: '🌙 Dark & AMOLED' },
+            { id: 'light_minimal', label: '☀️ Light & Minimal' }
+        ];
+
+        const TRIVIAL_SYSTEM_TAGS = new Set([
+            'mobile', 'phone', 'portrait', 'desktop', 'landscape', 'monitor', 'pc',
+            'universal', 'square', '4k', 'ultra_hd', 'dark', 'white', 'blue', 'cyan',
+            'purple', 'pink', 'gold', 'green', 'red'
+        ]);
 
         // Mobile Touch Swipe Gesture Tracking
         let touchStartX = 0;
         let touchStartY = 0;
 
         document.addEventListener('DOMContentLoaded', () => {
+            if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+                const s = document.createElement('script');
+                s.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+                s.defer = true;
+                document.head.appendChild(s);
+            }
             safeCreateIcons();
             initCyberCanvas();
             initCursorFollower();
             initTouchSwipeGestures();
+            initCategoriesPopoverControls();
             loadWallpapers();
 
             document.addEventListener('keydown', (e) => {
@@ -896,6 +1018,43 @@
                 }
             });
         });
+
+        function initCategoriesPopoverControls() {
+            const pop = document.getElementById('categoriesPopover');
+            const trigger = document.getElementById('tab-categories');
+            const searchBox = document.getElementById('categoryTagSearch');
+            const clearBtn = document.getElementById('clearCategoriesFilterBtn');
+
+            if (pop && trigger) {
+                pop.addEventListener('toggle', (e) => {
+                    const isOpen = e.newState === 'open';
+                    trigger.setAttribute('aria-expanded', String(isOpen));
+                    if (isOpen) {
+                        renderCategoriesPopover();
+                        setTimeout(() => searchBox?.focus(), 40);
+                    }
+                });
+            }
+
+            if (searchBox) {
+                searchBox.addEventListener('input', (e) => {
+                    categorySearchQuery = (e.target.value || '').trim().replace(/^#/, '').toLowerCase();
+                    renderCategoriesPopover();
+                });
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => {
+                    currentGenre = 'all';
+                    currentTag = 'all';
+                    categorySearchQuery = '';
+                    if (searchBox) searchBox.value = '';
+                    updateCategoriesTriggerState();
+                    renderCategoriesPopover();
+                    applyFilters();
+                });
+            }
+        }
 
         // Touch Swipe Gesture Listener for Mobile Lightbox Navigation
         function initTouchSwipeGestures() {
@@ -986,6 +1145,8 @@
             document.getElementById('count-combos').innerText = combos.length;
             document.getElementById('favoriteBadgeCount').innerText = favorites.size;
             document.getElementById('footerTotalCount').innerText = `${allWallpapers.length} High Resolution Wallpapers Collection`;
+            updateCategoriesTriggerState();
+            renderCategoriesPopover();
         }
 
         function getPairedWallpaperIds() {
@@ -997,17 +1158,210 @@
             return paired;
         }
 
+        function closeCategoriesPopover() {
+            const pop = document.getElementById('categoriesPopover');
+            if (pop && typeof pop.hidePopover === 'function') {
+                try {
+                    if (pop.matches(':popover-open')) pop.hidePopover();
+                } catch (e) {}
+            }
+        }
+
+        function updateCategoriesTriggerState() {
+            const btn = document.getElementById('tab-categories');
+            const pill = document.getElementById('activeCategoryPill');
+            const clearBtn = document.getElementById('clearCategoriesFilterBtn');
+            const hasFilter = currentGenre !== 'all' || currentTag !== 'all';
+
+            if (pill) {
+                if (currentTag !== 'all') {
+                    pill.textContent = `#${currentTag}`;
+                } else if (currentGenre !== 'all') {
+                    const g = GENRES_META.find(item => item.id === currentGenre);
+                    pill.textContent = g ? g.label.replace(/^[^\w#]+\s*/, '') : currentGenre;
+                } else {
+                    pill.textContent = 'All';
+                }
+            }
+
+            if (btn) {
+                if (hasFilter) {
+                    btn.classList.add('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200', 'font-bold');
+                    btn.classList.remove('border-slate-700/60', 'text-slate-300', 'font-semibold');
+                } else {
+                    btn.classList.remove('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200', 'font-bold');
+                    btn.classList.add('border-slate-700/60', 'text-slate-300', 'font-semibold');
+                }
+            }
+
+            if (clearBtn) {
+                if (hasFilter) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
+        }
+
+        function buildCategoryButton(label, count, isActive, onSelect, isCustom = false) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('aria-pressed', String(isActive));
+            const activeClasses = isCustom
+                ? 'bg-emerald-600 text-white border-emerald-400 font-bold shadow-md shadow-emerald-600/20'
+                : 'bg-indigo-600 text-white border-indigo-400 font-bold shadow-md shadow-indigo-600/20';
+            const idleClasses = isCustom
+                ? 'bg-emerald-950/50 text-emerald-300 border-emerald-500/30 hover:bg-emerald-900/60 hover:text-white'
+                : 'bg-slate-800/80 text-slate-300 border-slate-700/70 hover:bg-slate-700/80 hover:text-white';
+            btn.className = `px-2.5 py-1.5 rounded-lg text-[11px] border transition-all flex items-center gap-1.5 ${isActive ? activeClasses : idleClasses}`;
+
+            const textSpan = document.createElement('span');
+            textSpan.textContent = label;
+            btn.appendChild(textSpan);
+
+            if (typeof count === 'number') {
+                const countSpan = document.createElement('span');
+                countSpan.className = 'text-[10px] font-mono opacity-75';
+                countSpan.textContent = String(count);
+                btn.appendChild(countSpan);
+                if (count === 0 && !isActive) {
+                    btn.classList.add('opacity-50');
+                }
+            }
+
+            btn.addEventListener('click', onSelect);
+            return btn;
+        }
+
+        function renderCategoriesPopover() {
+            const genresGrid = document.getElementById('popoverGenresGrid');
+            const customGrid = document.getElementById('popoverCustomTagsGrid');
+            const popularGrid = document.getElementById('popoverPopularTagsGrid');
+            if (!genresGrid || !customGrid || !popularGrid) return;
+
+            const q = categorySearchQuery;
+
+            // 1. Render Genres
+            genresGrid.innerHTML = '';
+            const genreCounts = new Map();
+            const tagCounts = new Map();
+            const customTagCounts = new Map();
+
+            allWallpapers.forEach(w => {
+                const genres = new Set([w.primaryGenre, ...(Array.isArray(w.genres) ? w.genres : [])]);
+                genres.forEach(g => {
+                    if (g) genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
+                });
+
+                const customSet = new Set(Array.isArray(w.customTags) ? w.customTags : []);
+                customSet.forEach(ct => {
+                    customTagCounts.set(ct, (customTagCounts.get(ct) || 0) + 1);
+                });
+
+                (Array.isArray(w.tags) ? w.tags : []).forEach(t => {
+                    const lower = String(t).toLowerCase();
+                    if (!TRIVIAL_SYSTEM_TAGS.has(lower) && !customSet.has(lower)) {
+                        tagCounts.set(lower, (tagCounts.get(lower) || 0) + 1);
+                    }
+                });
+            });
+
+            if (Array.isArray(window.CUSTOM_HASHTAGS)) {
+                window.CUSTOM_HASHTAGS.forEach(ct => {
+                    const lower = String(ct).toLowerCase();
+                    if (!customTagCounts.has(lower)) customTagCounts.set(lower, 0);
+                });
+            }
+
+            GENRES_META.forEach(g => {
+                if (q && g.id !== 'all' && !g.label.toLowerCase().includes(q) && !g.id.includes(q)) return;
+                const count = g.id === 'all' ? allWallpapers.length : (genreCounts.get(g.id) || 0);
+                const isActive = currentGenre === g.id && currentTag === 'all';
+                genresGrid.appendChild(
+                    buildCategoryButton(g.label, count, isActive, () => {
+                        switchGenre(g.id);
+                        closeCategoriesPopover();
+                    })
+                );
+            });
+
+            // 2. Render Custom Hashtags
+            customGrid.innerHTML = '';
+            const customEntries = Array.from(customTagCounts.entries())
+                .filter(([tag]) => !q || tag.includes(q))
+                .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+            if (customEntries.length === 0) {
+                const emptyHint = document.createElement('p');
+                emptyHint.className = 'text-[11px] text-slate-400 italic';
+                emptyHint.textContent = q
+                    ? 'No custom hashtags match your search.'
+                    : 'No custom hashtags assigned yet — they appear here automatically after tagging new images before upload.';
+                customGrid.appendChild(emptyHint);
+            } else {
+                customEntries.forEach(([tag, count]) => {
+                    customGrid.appendChild(
+                        buildCategoryButton(`#${tag}`, count, currentTag === tag, () => {
+                            switchTag(tag);
+                            closeCategoriesPopover();
+                        }, true)
+                    );
+                });
+            }
+
+            // 3. Render Popular Hashtags
+            popularGrid.innerHTML = '';
+            const genreIds = new Set(GENRES_META.map(g => g.id));
+            const popularEntries = Array.from(tagCounts.entries())
+                .filter(([tag]) => !genreIds.has(tag) && (!q || tag.includes(q)))
+                .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+                .slice(0, q ? 30 : 18);
+
+            if (popularEntries.length === 0) {
+                const noneEl = document.createElement('p');
+                noneEl.className = 'text-[11px] text-slate-500';
+                noneEl.textContent = 'No matching hashtags.';
+                popularGrid.appendChild(noneEl);
+            } else {
+                popularEntries.forEach(([tag, count]) => {
+                    popularGrid.appendChild(
+                        buildCategoryButton(`#${tag}`, count, currentTag === tag, () => {
+                            switchTag(tag);
+                            closeCategoriesPopover();
+                        })
+                    );
+                });
+            }
+        }
+
+        function ensureNonComboTabForCategoryFilter() {
+            if (currentCategory === 'combos') {
+                currentCategory = 'all';
+                document.querySelectorAll('.category-tab').forEach(t => {
+                    t.classList.remove('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/30', 'font-bold');
+                    t.classList.add('text-slate-300', 'font-semibold');
+                });
+                const allBtn = document.getElementById('tab-all');
+                if (allBtn) {
+                    allBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/30', 'font-bold');
+                    allBtn.classList.remove('text-slate-300');
+                }
+            }
+        }
+
         function switchGenre(genre) {
             currentGenre = genre;
-            document.querySelectorAll('.genre-pill').forEach(btn => {
-                btn.classList.remove('bg-slate-800', 'text-white', 'font-bold', 'border-slate-700');
-                btn.classList.add('text-slate-400', 'font-medium');
-            });
-            const activeBtn = document.getElementById(`genre-${genre}`);
-            if (activeBtn) {
-                activeBtn.classList.add('bg-slate-800', 'text-white', 'font-bold', 'border-slate-700');
-                activeBtn.classList.remove('text-slate-400');
-            }
+            currentTag = 'all';
+            ensureNonComboTabForCategoryFilter();
+            updateCategoriesTriggerState();
+            renderCategoriesPopover();
+            applyFilters();
+        }
+
+        function switchTag(tag) {
+            const cleanTag = String(tag || 'all').replace(/^#/, '').toLowerCase() || 'all';
+            currentTag = (currentTag === cleanTag && cleanTag !== 'all') ? 'all' : cleanTag;
+            currentGenre = 'all';
+            ensureNonComboTabForCategoryFilter();
+            updateCategoriesTriggerState();
+            renderCategoriesPopover();
             applyFilters();
         }
 
@@ -1028,12 +1382,21 @@
                     }
                 }
 
+                if (currentTag !== 'all') {
+                    const hasTag = (Array.isArray(w.tags) && w.tags.includes(currentTag)) ||
+                        (Array.isArray(w.customTags) && w.customTags.includes(currentTag));
+                    if (!hasTag) return false;
+                }
+
                 if (searchQuery) {
-                    const q = searchQuery.toLowerCase();
-                    const matchTitle = w.title.toLowerCase().includes(q);
-                    const matchFilename = w.filename.toLowerCase().includes(q);
-                    const matchTags = w.tags.some(t => t.toLowerCase().includes(q));
-                    if (!matchTitle && !matchFilename && !matchTags) return false;
+                    const q = searchQuery.trim().replace(/^#/, '').toLowerCase();
+                    if (q) {
+                        const matchTitle = w.title.toLowerCase().includes(q);
+                        const matchFilename = w.filename.toLowerCase().includes(q);
+                        const matchTags = (w.tags || []).some(t => t.toLowerCase().includes(q));
+                        const matchCustomTags = (w.customTags || []).some(t => t.toLowerCase().includes(q));
+                        if (!matchTitle && !matchFilename && !matchTags && !matchCustomTags) return false;
+                    }
                 }
 
                 return true;
@@ -1482,10 +1845,14 @@
 
         function resetFilters() {
             searchQuery = '';
+            currentTag = 'all';
+            categorySearchQuery = '';
             const sInput = document.getElementById('searchInput');
             if (sInput) sInput.value = '';
             const mInput = document.getElementById('mobileSearchInput');
             if (mInput) mInput.value = '';
+            const cInput = document.getElementById('categoryTagSearch');
+            if (cInput) cInput.value = '';
             const clearBtn = document.getElementById('clearSearchBtn');
             if (clearBtn) clearBtn.classList.add('hidden');
             switchGenre('all');
@@ -1884,10 +2251,19 @@
             const tagsContainer = document.getElementById('lightboxTags');
             if (tagsContainer) {
                 tagsContainer.innerHTML = '';
+                const customSet = new Set(Array.isArray(item.customTags) ? item.customTags : []);
                 (item.tags || []).forEach(t => {
-                    const badge = document.createElement('span');
-                    badge.className = "px-2 py-0.5 rounded-md bg-slate-800 text-[10px] text-slate-300";
+                    const isCustom = customSet.has(t);
+                    const badge = document.createElement('button');
+                    badge.type = 'button';
+                    badge.className = isCustom
+                        ? 'px-2 py-0.5 rounded-md bg-emerald-900/70 border border-emerald-500/40 text-[10px] font-semibold text-emerald-200 hover:bg-emerald-700 transition-colors'
+                        : 'px-2 py-0.5 rounded-md bg-slate-800 text-[10px] text-slate-300 hover:bg-indigo-600 hover:text-white transition-colors';
                     badge.textContent = `#${t}`;
+                    badge.addEventListener('click', () => {
+                        closeLightbox();
+                        switchTag(t);
+                    });
                     tagsContainer.appendChild(badge);
                 });
             }

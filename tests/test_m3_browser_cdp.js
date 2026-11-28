@@ -119,7 +119,7 @@ async function main() {
     });
 
     try {
-        console.log('[1/7] Waiting for Chrome CDP interface...');
+        console.log('[1/8] Waiting for Chrome CDP interface...');
         let targets = null;
         for (let i = 0; i < 30; i++) {
             await wait(300);
@@ -142,7 +142,7 @@ async function main() {
         await client.send('Page.enable');
         await client.send('Runtime.enable');
 
-        console.log('[2/7] Waiting for initial gallery load & script execution...');
+        console.log('[2/8] Waiting for initial gallery load & script execution...');
         await client.evaluate(`new Promise(resolve => {
             if (document.querySelectorAll('#wallpaperGrid .masonry-item').length >= 24) return resolve(true);
             const check = setInterval(() => {
@@ -166,7 +166,7 @@ async function main() {
         }
 
         // Check cards loaded in real DOM
-        console.log('[3/7] Verifying DOM Card Rendering & Intrinsic Aspect Ratios in Blink engine...');
+        console.log('[3/8] Verifying DOM Card Rendering & Intrinsic Aspect Ratios in Blink engine...');
         const cardMetrics = await client.evaluate(`(() => {
             const cards = document.querySelectorAll('#wallpaperGrid .masonry-item');
             let withAspectRatio = 0;
@@ -220,7 +220,7 @@ async function main() {
         console.log('[PASS] DOM intrinsic dimensions and healthy tile geometry verified in Blink');
 
         // Measure CLS via real PerformanceObserver in Chrome
-        console.log('[4/7] Measuring Cumulative Layout Shift (CLS) via PerformanceObserver...');
+        console.log('[4/8] Measuring Cumulative Layout Shift (CLS) via PerformanceObserver...');
         const clsScore = await client.evaluate(`new Promise(resolve => {
             let cls = 0;
             const po = new PerformanceObserver((entryList) => {
@@ -245,7 +245,7 @@ async function main() {
         console.log('[PASS] CLS < 0.05 threshold satisfied (Google Core Web Vitals "Good" is < 0.1)');
 
         // Test Infinite Scroll Sentinel
-        console.log('[5/7] Verifying Infinite Scroll Sentinel in Chrome...');
+        console.log('[5/8] Verifying Infinite Scroll Sentinel in Chrome...');
         const sentinelCheck = await client.evaluate(`(() => {
             const sentinel = document.getElementById('gallerySentinel');
             return {
@@ -260,7 +260,7 @@ async function main() {
         console.log('[PASS] IntersectionObserver sentinel verified active');
 
         // Test State Isolation: openLightbox in real browser
-        console.log('[6/7] Verifying State Isolation in openLightbox in real Chrome...');
+        console.log('[6/8] Verifying State Isolation in openLightbox in real Chrome...');
         const stateIsolationResult = await client.evaluate(`(() => {
             // Switch category to phone
             switchCategory('phone');
@@ -299,8 +299,70 @@ async function main() {
         assert.strictEqual(stateIsolationResult.currentLightboxId, stateIsolationResult.desktopId, 'Correct item displayed in lightbox');
         console.log('[PASS] Real browser state isolation verified');
 
+        // Verify old persistent genre bar removed & new Categories tile + popover works
+        console.log('[7/8] Verifying Categories Tile Beside Matching Combos & Popover Filtering...');
+        const categoriesCheck = await client.evaluate(`(() => {
+            resetFilters();
+            const persistentGenreBar = document.querySelectorAll('.genre-pill').length;
+            const combosBtn = document.getElementById('tab-combos');
+            const categoriesBtn = document.getElementById('tab-categories');
+            const isNextToCombos = !!(combosBtn && categoriesBtn && combosBtn.nextElementSibling === categoriesBtn);
+            const pop = document.getElementById('categoriesPopover');
+
+            categoriesBtn.click();
+            const openAfterClick = pop.matches(':popover-open');
+            const genresCount = document.querySelectorAll('#popoverGenresGrid button').length;
+            const popularTagsCount = document.querySelectorAll('#popoverPopularTagsGrid button').length;
+
+            // Click Nature & Landscapes (or any populated genre) inside popover
+            const natureBtn = Array.from(document.querySelectorAll('#popoverGenresGrid button')).find(b => b.textContent.includes('Nature'));
+            natureBtn?.click();
+            const filteredAfterGenre = filteredWallpapers.length;
+            const closedAfterSelect = !pop.matches(':popover-open');
+            const activePillText = document.getElementById('activeCategoryPill')?.textContent;
+
+            // Test clicking a popular hashtag filter
+            categoriesBtn.click();
+            const firstPopTag = document.querySelector('#popoverPopularTagsGrid button');
+            firstPopTag?.click();
+            const filteredAfterTag = filteredWallpapers.length;
+            const tagPillText = document.getElementById('activeCategoryPill')?.textContent;
+
+            resetFilters();
+
+            return {
+                persistentGenreBar,
+                isNextToCombos,
+                openAfterClick,
+                genresCount,
+                popularTagsCount,
+                filteredAfterGenre,
+                closedAfterSelect,
+                activePillText,
+                filteredAfterTag,
+                tagPillText
+            };
+        })()`);
+
+        console.log('  Persistent inline genre bar count:', categoriesCheck.persistentGenreBar);
+        console.log('  Categories tile next to Matching Combos:', categoriesCheck.isNextToCombos);
+        console.log('  Popover opened on click:', categoriesCheck.openAfterClick, `(${categoriesCheck.genresCount} genres, ${categoriesCheck.popularTagsCount} popular tags)`);
+        console.log('  Filtered count after Nature genre click:', categoriesCheck.filteredAfterGenre, '| Active pill:', categoriesCheck.activePillText);
+        console.log('  Filtered count after #hashtag click:', categoriesCheck.filteredAfterTag, '| Active pill:', categoriesCheck.tagPillText);
+
+        assert.strictEqual(categoriesCheck.persistentGenreBar, 0, 'Old persistent genre pill bar must be removed');
+        assert.strictEqual(categoriesCheck.isNextToCombos, true, 'Categories tile must sit right beside Matching Combos');
+        assert.strictEqual(categoriesCheck.openAfterClick, true, 'Categories popover must open on click');
+        assert(categoriesCheck.genresCount >= 8, 'Categories popover must contain all genres');
+        assert(categoriesCheck.popularTagsCount > 0, 'Categories popover must display hashtags');
+        assert(categoriesCheck.filteredAfterGenre > 0, 'Nature genre filter must return wallpapers');
+        assert(categoriesCheck.filteredAfterTag > 0, 'Hashtag filter must return wallpapers');
+        assert.strictEqual(categoriesCheck.closedAfterSelect, true, 'Popover must close upon selecting category');
+        assert(categoriesCheck.tagPillText.startsWith('#'), 'Hashtag pill indicator must display #prefix');
+        console.log('[PASS] Categories tile and popover verified in real Chrome');
+
         // Test Timer Lifecycle in real browser
-        console.log('[7/7] Verifying Device Preview Timer Lifecycle in real Chrome...');
+        console.log('[8/8] Verifying Device Preview Timer Lifecycle in real Chrome...');
         const timerResult = await client.evaluate(`(() => {
             const initialInterval = lockClockInterval;
             openDevicePreview(allWallpapers[0].id);

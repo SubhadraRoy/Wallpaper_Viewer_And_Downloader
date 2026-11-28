@@ -1,6 +1,7 @@
 import os
 import re
 import json
+import hashlib
 import urllib.parse
 import colorsys
 from PIL import Image, ImageFilter, ImageStat, ImageOps
@@ -854,6 +855,83 @@ def atomic_write(filepath, content, is_json=False):
             f.write(content)
     os.replace(temp_fp, filepath)
 
+
+def compute_file_sha256(filepath):
+    """Return SHA-256 hex digest for a file."""
+    h = hashlib.sha256()
+    with open(filepath, 'rb') as f:
+        for chunk in iter(lambda: f.read(65536), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def normalize_hashtag(raw_tag):
+    """Normalize a custom hashtag into a safe lowercase identifier without leading '#'."""
+    cleaned = str(raw_tag or '').strip().lstrip('#').lower()
+    cleaned = re.sub(r'\s+', '_', cleaned)
+    cleaned = re.sub(r'[^a-z0-9_]', '', cleaned)
+    return cleaned.strip('_')
+
+
+def parse_hashtag_input(raw_text):
+    """Parse space/comma/newline separated hashtags into unique normalized tags."""
+    if not raw_text:
+        return []
+    parts = re.split(r'[\s,;]+', str(raw_text))
+    seen = set()
+    result = []
+    for part in parts:
+        tag = normalize_hashtag(part)
+        if tag and tag not in seen:
+            seen.add(tag)
+            result.append(tag)
+    return result
+
+
+def get_custom_tags_path():
+    return os.path.realpath(os.path.join(os.path.dirname(__file__), 'custom_tags.json'))
+
+
+def load_custom_tags(custom_tags_path=None):
+    """Load persisted custom hashtags store safely."""
+    path = custom_tags_path or get_custom_tags_path()
+    default_data = {'by_filename': {}, 'by_hash': {}, 'history': []}
+    if not os.path.exists(path):
+        return default_data
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            raw = json.load(f)
+        if not isinstance(raw, dict):
+            return default_data
+        by_fn = raw.get('by_filename') if isinstance(raw.get('by_filename'), dict) else {}
+        by_h = raw.get('by_hash') if isinstance(raw.get('by_hash'), dict) else {}
+        hist = raw.get('history') if isinstance(raw.get('history'), list) else []
+        clean_fn = {
+            str(k): [t for t in (normalize_hashtag(x) for x in v) if t]
+            for k, v in by_fn.items() if isinstance(v, list)
+        }
+        clean_h = {
+            str(k): [t for t in (normalize_hashtag(x) for x in v) if t]
+            for k, v in by_h.items() if isinstance(v, list)
+        }
+        clean_hist = []
+        seen_hist = set()
+        for item in hist:
+            t = normalize_hashtag(item)
+            if t and t not in seen_hist:
+                seen_hist.add(t)
+                clean_hist.append(t)
+        return {'by_filename': clean_fn, 'by_hash': clean_h, 'history': clean_hist}
+    except Exception:
+        return default_data
+
+
+def save_custom_tags(data, custom_tags_path=None):
+    """Persist custom hashtags atomically."""
+    path = custom_tags_path or get_custom_tags_path()
+    atomic_write(path, data, is_json=True)
+
+
 def run_sanitization_and_tagging():
     pictures_dir = os.path.realpath(os.path.join(os.path.dirname(__file__), 'Pictures'))
     if not os.path.exists(pictures_dir):
@@ -862,6 +940,9 @@ def run_sanitization_and_tagging():
 
     thumb_dir = os.path.realpath(os.path.join(os.path.dirname(__file__), 'Thumbnails'))
     os.makedirs(thumb_dir, exist_ok=True)
+
+    custom_tags_store = load_custom_tags()
+    all_custom_hashtags_used = set()
 
     files = sorted(os.listdir(pictures_dir))
     wallpapers = []
@@ -881,6 +962,7 @@ def run_sanitization_and_tagging():
         if ext not in ['.jpg', '.jpeg', '.png', '.webp', '.gif']:
             continue
 
+        orig_f = f
         # Sanitize filename if needed
         clean_f = sanitize_filename(f)
         if clean_f != f.lower() and not os.path.exists(os.path.join(pictures_dir, clean_f)):
@@ -901,6 +983,15 @@ def run_sanitization_and_tagging():
         if not is_valid_image_file(fp):
             print(f"Security Alert: Skipped invalid image magic bytes: {f}")
             continue
+
+        try:
+            file_sha256 = compute_file_sha256(fp)
+        except Exception:
+            file_sha256 = ''
+
+        # Migrate custom tags keyed by old filename to sanitized filename if renamed
+        if orig_f != f and orig_f in custom_tags_store['by_filename'] and f not in custom_tags_store['by_filename']:
+            custom_tags_store['by_filename'][f] = custom_tags_store['by_filename'].pop(orig_f)
 
         base_name, _ = os.path.splitext(f)
         safe_base = re.sub(r'[^a-zA-Z0-9_-]', '_', base_name)
@@ -980,6 +1071,21 @@ def run_sanitization_and_tagging():
         if any(k in lower_name for k in ['mountain', 'nature', 'sunset', 'landscape']):
             tags.update(['nature', 'mountains', 'sunset'])
 
+        # Merge user-assigned custom hashtags (keyed by filename or SHA-256 hash)
+        custom_tags_set = set()
+        for ct in custom_tags_store['by_filename'].get(f, []):
+            norm = normalize_hashtag(ct)
+            if norm:
+                custom_tags_set.add(norm)
+        if file_sha256:
+            for ct in custom_tags_store['by_hash'].get(file_sha256, []):
+                norm = normalize_hashtag(ct)
+                if norm:
+                    custom_tags_set.add(norm)
+        if custom_tags_set:
+            tags.update(custom_tags_set)
+            all_custom_hashtags_used.update(custom_tags_set)
+
         display_title = generate_natural_title(f, primary_genre, color_family, id_counter, matched_meta)
 
         if size_bytes > 1024 * 1024:
@@ -1016,6 +1122,7 @@ def run_sanitization_and_tagging():
             'colorFamily': color_family,
             'size': size_str,
             'sizeBytes': size_bytes,
+            'customTags': sorted(list(custom_tags_set)),
             'tags': sorted(list(tags))
         })
         id_counter += 1
@@ -1027,9 +1134,13 @@ def run_sanitization_and_tagging():
     atomic_write(json_path, wallpapers, is_json=True)
 
     escaped_json = json.dumps(wallpapers, indent=2).replace('</', r'<\u002f').replace('\u2028', r'\u2028').replace('\u2029', r'\u2029')
-    atomic_write(js_path, f'window.WALLPAPERS_DATA = {escaped_json};\n')
+    custom_tags_list_json = json.dumps(sorted(list(all_custom_hashtags_used)))
+    atomic_write(
+        js_path,
+        f'window.WALLPAPERS_DATA = {escaped_json};\nwindow.CUSTOM_HASHTAGS = {custom_tags_list_json};\n'
+    )
 
-    print(f"Successfully generated wallpapers.json and wallpapers.js ({len(wallpapers)} items with rich metadata)")
+    print(f"Successfully generated wallpapers.json and wallpapers.js ({len(wallpapers)} items, {len(all_custom_hashtags_used)} custom hashtags)")
 
 if __name__ == '__main__':
     run_sanitization_and_tagging()
