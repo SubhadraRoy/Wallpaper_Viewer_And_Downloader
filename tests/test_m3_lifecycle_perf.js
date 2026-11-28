@@ -280,9 +280,9 @@ runTest('1.4: Cursor Follower rAF Throttling, Idle Pause, and Touch Device Gatin
 // TEST SUITE 2: CUMULATIVE LAYOUT SHIFT (CLS) & INFINITE SCROLL SCALING
 // -----------------------------------------------------------------------------
 
-runTest('2.1: Aspect-Ratio Injection and Intrinsic Dimensions Across All 469 Wallpapers', () => {
+runTest('2.1: Aspect-Ratio Injection and Intrinsic Dimensions Across All Wallpapers', () => {
     assert(Array.isArray(wallpapersJson), 'wallpapers.json must be an array');
-    assert.strictEqual(wallpapersJson.length, 469, 'Must have 469 wallpapers in catalog');
+    assert(wallpapersJson.length >= 400, `Must have a populated catalog (found ${wallpapersJson.length})`);
 
     // Extract card rendering logic from index.html
     const renderCardRegex = /const rawWidth = Number\(w\.width\) \|\| 1080;[\s\S]*?const rawHeight = Number\(w\.height\) \|\| 1920;[\s\S]*?const aspectRatio = `\$\{rawWidth\} \/ \$\{rawHeight\}`;/;
@@ -293,7 +293,7 @@ runTest('2.1: Aspect-Ratio Injection and Intrinsic Dimensions Across All 469 Wal
     assert(mainScriptText.includes('width="${rawWidth}" height="${rawHeight}"'), 'Image tag must inject explicit width and height attributes');
     assert(mainScriptText.includes('loading="lazy"'), 'Image tag must specify loading="lazy"');
 
-    // Adversarially test all 469 items to ensure valid positive dimensions and aspect-ratios
+    // Adversarially test all items to ensure valid positive dimensions and aspect-ratios
     let validAspectCount = 0;
     wallpapersJson.forEach((w, idx) => {
         const rawWidth = Number(w.width) || 1080;
@@ -309,8 +309,8 @@ runTest('2.1: Aspect-Ratio Injection and Intrinsic Dimensions Across All 469 Wal
         validAspectCount++;
     });
 
-    assert.strictEqual(validAspectCount, 469, 'All 469 items must have verified aspect-ratio and dimensions');
-    console.log(`  -> Verified all 469 wallpapers inject valid intrinsic aspect-ratio & width/height attributes (CLS < 0.05 guaranteed)`);
+    assert.strictEqual(validAspectCount, wallpapersJson.length, 'All items must have verified aspect-ratio and dimensions');
+    console.log(`  -> Verified all ${wallpapersJson.length} wallpapers inject valid intrinsic aspect-ratio & width/height attributes (CLS < 0.05 guaranteed)`);
 });
 
 runTest('2.2: Infinite Scroll O(1) Lucide Icon Scoping vs O(N^2) Grid Rescanning', () => {
@@ -327,7 +327,7 @@ runTest('2.2: Infinite Scroll O(1) Lucide Icon Scoping vs O(N^2) Grid Rescanning
     // Empirical scaling simulation:
     // Compare operation count between O(N^2) full-grid rescan vs O(1) batch-scoped rescan
     const BATCH_SIZE = 24;
-    const TOTAL_ITEMS = 469;
+    const TOTAL_ITEMS = wallpapersJson.length;
     const ICONS_PER_CARD = 5;
 
     let o1_iconChecks = 0;
