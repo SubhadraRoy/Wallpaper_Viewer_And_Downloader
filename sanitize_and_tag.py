@@ -893,9 +893,17 @@ def get_custom_tags_path():
 
 
 def load_custom_tags(custom_tags_path=None):
-    """Load persisted custom hashtags store safely."""
+    """Load persisted custom hashtags, custom image titles, saved tags, and review progress safely."""
     path = custom_tags_path or get_custom_tags_path()
-    default_data = {'by_filename': {}, 'by_hash': {}, 'history': []}
+    default_data = {
+        'by_filename': {},
+        'by_hash': {},
+        'titles_by_filename': {},
+        'titles_by_hash': {},
+        'saved_hashtags': [],
+        'reviewed_filenames': [],
+        'history': []
+    }
     if not os.path.exists(path):
         return default_data
     try:
@@ -905,7 +913,12 @@ def load_custom_tags(custom_tags_path=None):
             return default_data
         by_fn = raw.get('by_filename') if isinstance(raw.get('by_filename'), dict) else {}
         by_h = raw.get('by_hash') if isinstance(raw.get('by_hash'), dict) else {}
+        titles_fn = raw.get('titles_by_filename') if isinstance(raw.get('titles_by_filename'), dict) else {}
+        titles_h = raw.get('titles_by_hash') if isinstance(raw.get('titles_by_hash'), dict) else {}
+        saved_raw = raw.get('saved_hashtags') if isinstance(raw.get('saved_hashtags'), list) else []
+        rev_raw = raw.get('reviewed_filenames') if isinstance(raw.get('reviewed_filenames'), list) else []
         hist = raw.get('history') if isinstance(raw.get('history'), list) else []
+
         clean_fn = {
             str(k): [t for t in (normalize_hashtag(x) for x in v) if t]
             for k, v in by_fn.items() if isinstance(v, list)
@@ -914,14 +927,31 @@ def load_custom_tags(custom_tags_path=None):
             str(k): [t for t in (normalize_hashtag(x) for x in v) if t]
             for k, v in by_h.items() if isinstance(v, list)
         }
-        clean_hist = []
-        seen_hist = set()
-        for item in hist:
-            t = normalize_hashtag(item)
-            if t and t not in seen_hist:
-                seen_hist.add(t)
-                clean_hist.append(t)
-        return {'by_filename': clean_fn, 'by_hash': clean_h, 'history': clean_hist}
+        clean_titles_fn = {str(k): str(v).strip()[:160] for k, v in titles_fn.items() if isinstance(v, str) and v.strip()}
+        clean_titles_h = {str(k): str(v).strip()[:160] for k, v in titles_h.items() if isinstance(v, str) and v.strip()}
+
+        def dedupe_tags(seq):
+            out, seen = [], set()
+            for item in seq:
+                t = normalize_hashtag(item)
+                if t and t not in seen:
+                    seen.add(t)
+                    out.append(t)
+            return out
+
+        clean_saved = dedupe_tags(saved_raw)
+        clean_hist = dedupe_tags(hist)
+        clean_rev = list(dict.fromkeys(str(x).strip() for x in rev_raw if isinstance(x, str) and x.strip()))
+
+        return {
+            'by_filename': clean_fn,
+            'by_hash': clean_h,
+            'titles_by_filename': clean_titles_fn,
+            'titles_by_hash': clean_titles_h,
+            'saved_hashtags': clean_saved,
+            'reviewed_filenames': clean_rev,
+            'history': clean_hist
+        }
     except Exception:
         return default_data
 
@@ -989,9 +1019,11 @@ def run_sanitization_and_tagging():
         except Exception:
             file_sha256 = ''
 
-        # Migrate custom tags keyed by old filename to sanitized filename if renamed
+        # Migrate custom tags & titles keyed by old filename to sanitized filename if renamed
         if orig_f != f and orig_f in custom_tags_store['by_filename'] and f not in custom_tags_store['by_filename']:
             custom_tags_store['by_filename'][f] = custom_tags_store['by_filename'].pop(orig_f)
+        if orig_f != f and orig_f in custom_tags_store['titles_by_filename'] and f not in custom_tags_store['titles_by_filename']:
+            custom_tags_store['titles_by_filename'][f] = custom_tags_store['titles_by_filename'].pop(orig_f)
 
         base_name, _ = os.path.splitext(f)
         safe_base = re.sub(r'[^a-zA-Z0-9_-]', '_', base_name)
@@ -1086,7 +1118,12 @@ def run_sanitization_and_tagging():
             tags.update(custom_tags_set)
             all_custom_hashtags_used.update(custom_tags_set)
 
-        display_title = generate_natural_title(f, primary_genre, color_family, id_counter, matched_meta)
+        custom_title = (
+            custom_tags_store['titles_by_filename'].get(f)
+            or (file_sha256 and custom_tags_store['titles_by_hash'].get(file_sha256))
+            or ''
+        )
+        display_title = custom_title if custom_title else generate_natural_title(f, primary_genre, color_family, id_counter, matched_meta)
 
         if size_bytes > 1024 * 1024:
             size_str = f'{size_bytes / (1024 * 1024):.2f} MB'

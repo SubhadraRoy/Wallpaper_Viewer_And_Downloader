@@ -10,7 +10,7 @@
             --bg-void: #030508;
             --bg-panel: #0f172a;
             --bg-input: #1e293b;
-            --border: rgba(148, 163, 184, 0.2);
+            --border: rgba(148, 163, 184, 0.22);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --indigo: #6366f1;
@@ -30,7 +30,7 @@
             line-height: 1.4;
         }
 
-        :where(a, button, input, select):focus-visible {
+        :where(a, button, input, textarea, select):focus-visible {
             outline: 3px solid var(--cyan);
             outline-offset: 2px;
         }
@@ -51,10 +51,10 @@
             position: sticky;
             top: 0;
             z-index: 20;
-            background: rgba(8, 12, 20, 0.9);
+            background: rgba(8, 12, 20, 0.92);
             backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
-            padding: 0.75rem 1.25rem;
+            padding: 0.7rem 1.25rem;
         }
 
         .container {
@@ -67,17 +67,17 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
+            gap: 0.65rem;
         }
 
         h1 {
             margin: 0;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
         }
 
         .stats-pill {
@@ -94,15 +94,15 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
         }
 
         button, .file-btn {
             font: inherit;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             min-height: 40px;
-            padding: 0.5rem 0.9rem;
+            padding: 0.45rem 0.85rem;
             border-radius: 0.7rem;
             border: 1px solid var(--border);
             background: var(--bg-input);
@@ -123,6 +123,30 @@
         button:disabled {
             opacity: 0.55;
             cursor: not-allowed;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            background: var(--bg-void);
+            padding: 0.2rem;
+            border-radius: 0.8rem;
+            border: 1px solid var(--border);
+            gap: 0.2rem;
+        }
+
+        .mode-btn {
+            min-height: 34px;
+            padding: 0.35rem 0.75rem;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .mode-btn[aria-pressed="true"] {
+            background: var(--indigo);
+            color: #ffffff;
+            border-color: #818cf8;
         }
 
         .btn-primary {
@@ -154,19 +178,329 @@
         }
 
         main {
-            padding: 1.25rem;
+            padding: 1rem 1.25rem 2rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.9rem;
         }
 
         .panel {
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.88);
             border: 1px solid var(--border);
             border-radius: 1rem;
             padding: 1rem 1.15rem;
         }
 
+        .status-banner {
+            font-size: 0.85rem;
+            padding: 0.55rem 0.85rem;
+            border-radius: 0.75rem;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #a7f3d0;
+            display: none;
+        }
+
+        .status-banner.visible { display: block; }
+        .status-banner.error {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #fecaca;
+        }
+
+        [hidden] { display: none !important; }
+
+        /* =========================================================
+           FOCUS MODE (Matches Blueprint Layout 1:1)
+           ========================================================= */
+        .focus-top-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .focus-progress-wrap {
+            flex: 1 1 280px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .focus-progress-label {
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #a5f3fc;
+            white-space: nowrap;
+        }
+
+        progress#focusProgressBar {
+            appearance: none;
+            border: 0 solid;
+            overflow: clip;
+            flex: 1;
+            height: 10px;
+            min-width: 120px;
+            --progress-bar-radius: 999px;
+            border-radius: var(--progress-bar-radius);
+            background: rgba(148, 163, 184, 0.2);
+        }
+
+        progress#focusProgressBar::-webkit-progress-bar {
+            background: transparent;
+        }
+
+        progress#focusProgressBar::-webkit-progress-value {
+            background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--emerald));
+            border-radius: var(--progress-bar-radius);
+            transition: inline-size 0.25s ease;
+        }
+
+        progress#focusProgressBar::-moz-progress-bar {
+            background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--emerald));
+            border-radius: var(--progress-bar-radius);
+            transition: inline-size 0.25s ease;
+        }
+
+        .focus-blueprint-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
+            gap: 1.15rem;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            border-radius: 1.25rem;
+            padding: 1.15rem;
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+        }
+
+        @media (max-width: 900px) {
+            .focus-blueprint-shell {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .focus-left-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .focus-top-pair {
+            display: grid;
+            grid-template-columns: minmax(260px, 1.25fr) minmax(220px, 1fr);
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        @media (max-width: 680px) {
+            .focus-top-pair {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .focus-pic-box {
+            position: relative;
+            background: #02040a;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .focus-pic-box img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .focus-pic-meta {
+            position: absolute;
+            bottom: 0.55rem;
+            left: 0.55rem;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.72rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 0.45rem;
+            background: rgba(3, 5, 8, 0.86);
+            border: 1px solid var(--border);
+            color: #e2e8f0;
+        }
+
+        .focus-name-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.75rem;
+            background: rgba(8, 12, 20, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .focus-reviewed-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+        }
+
+        .focus-reviewed-badge.pending {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #fcd34d;
+        }
+
+        .focus-hashtags-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        textarea#focusHashtagsInput {
+            font: inherit;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: max(1rem, 1em);
+            min-height: 150px;
+            padding: 0.85rem 1rem;
+            border-radius: 0.9rem;
+            border: 1px solid var(--border);
+            background: var(--bg-void);
+            color: #67e8f9;
+            width: 100%;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .focus-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            padding-top: 0.25rem;
+        }
+
+        /* Right Sidebar: Saved # + */
+        .saved-sidebar {
+            border-left: 2px dashed rgba(148, 163, 184, 0.35);
+            padding-left: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 900px) {
+            .saved-sidebar {
+                border-left: none;
+                border-top: 2px dashed rgba(148, 163, 184, 0.35);
+                padding-left: 0;
+                padding-top: 1rem;
+            }
+        }
+
+        .saved-sidebar-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 2px dashed rgba(148, 163, 184, 0.28);
+        }
+
+        .saved-sidebar-title {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .add-saved-form {
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .add-saved-form input {
+            min-height: 40px;
+            padding: 0.4rem 0.65rem;
+            font-size: max(1rem, 0.9rem);
+        }
+
+        .saved-tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-content: flex-start;
+        }
+
+        .saved-pill-wrap {
+            display: inline-flex;
+            align-items: stretch;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(30, 41, 59, 0.85);
+            overflow: hidden;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .saved-pill-wrap.active {
+            border-color: var(--cyan);
+            background: rgba(6, 182, 212, 0.22);
+            box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.35);
+        }
+
+        .saved-pill-toggle {
+            min-height: 34px;
+            padding: 0.3rem 0.65rem 0.3rem 0.75rem;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            color: #e2e8f0;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.82rem;
+        }
+
+        .saved-pill-wrap.active .saved-pill-toggle {
+            color: #67e8f9;
+            font-weight: 700;
+        }
+
+        .saved-pill-delete {
+            min-height: 34px;
+            padding: 0.3rem 0.6rem 0.3rem 0.4rem;
+            border: none;
+            border-left: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .saved-pill-delete:hover {
+            background: rgba(239, 68, 68, 0.3);
+            color: #fecaca;
+        }
+
+        /* =========================================================
+           GRID MODE
+           ========================================================= */
         .tag-form-grid {
             display: flex;
             flex-wrap: wrap;
@@ -196,7 +530,7 @@
             font: inherit;
             font-size: max(1rem, 1em);
             min-height: 48px;
-            padding: 0.65rem 0.85rem;
+            padding: 0.6rem 0.85rem;
             border-radius: 0.75rem;
             border: 1px solid var(--border);
             background: var(--bg-void);
@@ -243,23 +577,6 @@
             color: #ffffff;
         }
 
-        .status-banner {
-            font-size: 0.85rem;
-            padding: 0.55rem 0.85rem;
-            border-radius: 0.75rem;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: #a7f3d0;
-            display: none;
-        }
-
-        .status-banner.visible { display: block; }
-        .status-banner.error {
-            background: rgba(239, 68, 68, 0.15);
-            border-color: rgba(239, 68, 68, 0.4);
-            color: #fecaca;
-        }
-
         .image-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -302,7 +619,6 @@
             right: 0.5rem;
             display: flex;
             align-items: center;
-            gap: 0.25rem;
             background: rgba(3, 5, 8, 0.85);
             padding: 0.25rem 0.45rem;
             border-radius: 0.5rem;
@@ -314,6 +630,19 @@
             height: 18px;
             accent-color: var(--cyan);
             cursor: pointer;
+        }
+
+        .wp-inspect-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            min-height: 28px;
+            padding: 0.2rem 0.55rem;
+            font-size: 0.72rem;
+            border-radius: 0.45rem;
+            background: rgba(3, 5, 8, 0.85);
+            border-color: rgba(6, 182, 212, 0.45);
+            color: #67e8f9;
         }
 
         .wp-dim-badge {
@@ -427,9 +756,13 @@
 <body>
     <header>
         <div class="container header-row">
-            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
                 <h1><span>#</span> LuminaWall Custom Hashtag Studio</h1>
                 <span id="statsPill" class="stats-pill">Loading...</span>
+                <div class="mode-switch" role="group" aria-label="Workspace view mode">
+                    <button type="button" id="focusModeBtn" class="mode-btn" aria-pressed="true">Focus Mode</button>
+                    <button type="button" id="gridModeBtn" class="mode-btn" aria-pressed="false">Grid Mode</button>
+                </div>
             </div>
 
             <div class="header-actions">
@@ -444,70 +777,170 @@
     </header>
 
     <main class="container">
-        <section class="panel" aria-labelledby="tagAssignHeading">
-            <h2 id="tagAssignHeading" class="visually-hidden">Assign Custom Hashtags</h2>
-            <form id="tagForm">
-                <div class="tag-form-grid">
-                    <div class="field-group">
-                        <label for="customHashtagInput">Custom Hashtag(s) to Assign</label>
-                        <span id="hashtagHint" class="hint">Separate multiple tags with spaces or commas, e.g. #batman, #amoled, #mycollection</span>
-                        <input
-                            type="text"
-                            id="customHashtagInput"
-                            name="customHashtagInput"
-                            aria-describedby="hashtagHint"
-                            placeholder="#spiderman, #darkmode, #favorites"
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <!-- FOCUS MODE WORKSPACE (Matches User Blueprint) -->
+        <section id="focusWorkspace" aria-labelledby="focusHeading">
+            <h2 id="focusHeading" class="visually-hidden">Focus Mode Manual Picture Inspection</h2>
+
+            <div class="panel focus-top-strip">
+                <div class="focus-progress-wrap">
+                    <label for="focusProgressBar" id="focusCounterLabel" class="focus-progress-label">Picture 0 of 0</label>
+                    <progress id="focusProgressBar" max="1" value="0"></progress>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+                    <button type="button" id="focusUnreviewedToggle" aria-pressed="false">Unreviewed Only (0)</button>
+                    <button type="button" id="focusPrevTopBtn">&larr; Prev</button>
+                    <button type="button" id="focusNextTopBtn">Next &rarr;</button>
+                </div>
+            </div>
+
+            <div class="focus-blueprint-shell">
+                <!-- Left Blueprint Area: PIC + Editable Image Name + # Hashtags -->
+                <form id="focusForm" class="focus-left-main">
+                    <div class="focus-top-pair">
+                        <div class="focus-pic-box">
+                            <img id="focusPreviewImg" src="" alt="Current wallpaper preview">
+                            <span id="focusPicMeta" class="focus-pic-meta">0x0</span>
+                        </div>
+
+                        <div class="focus-name-panel">
+                            <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                                    <label for="focusNameInput" style="font-size: 0.95rem; letter-spacing: 0.04em;">IMAGE NAME</label>
+                                    <span id="focusReviewedBadge" class="focus-reviewed-badge pending">Pending</span>
+                                </div>
+                                <input
+                                    type="text"
+                                    id="focusNameInput"
+                                    name="focusNameInput"
+                                    placeholder="Enter editable image name..."
+                                    autocorrect="off"
+                                    spellcheck="true"
+                                    enterkeyhint="next"
+                                >
+                                <p id="focusFilenameText" class="wp-filename" style="margin-top: 0.15rem;"></p>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <p class="hint" style="margin: 0;">Tip: Click any tag in Saved # on the right to toggle it, or type directly below. Ctrl+Enter saves &amp; advances.</p>
+                                <div class="focus-nav-bar">
+                                    <button type="button" id="focusPrevBtn">&larr; Prev</button>
+                                    <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                                        <button type="button" id="focusSkipBtn">Skip &rarr;</button>
+                                        <button type="submit" id="focusSaveNextBtn" class="btn-emerald">Save &amp; Next &rarr;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="focus-hashtags-box">
+                        <label for="focusHashtagsInput" style="font-size: 1rem; font-weight: 700;"># Hashtags:</label>
+                        <span id="focusTagsHint" class="hint">Type custom #hashtags separated by spaces or commas (removing a tag here deletes it on Save).</span>
+                        <textarea
+                            id="focusHashtagsInput"
+                            name="focusHashtagsInput"
+                            aria-describedby="focusTagsHint"
+                            placeholder="#nature #amoled #favorites"
                             autocorrect="off"
                             autocapitalize="none"
                             spellcheck="false"
-                            enterkeyhint="done"
-                        >
+                        ></textarea>
                     </div>
-                    <button type="submit" id="applySelectedBtn" class="btn-primary">Apply to Selected (0)</button>
-                    <button type="button" id="applyAllVisibleBtn" class="btn-cyan">Apply to ALL Matching (0)</button>
+                </form>
+
+                <!-- Right Blueprint Sidebar: Saved # + -->
+                <aside class="saved-sidebar" aria-labelledby="savedSidebarHeading">
+                    <div class="saved-sidebar-head">
+                        <h2 id="savedSidebarHeading" class="saved-sidebar-title">Saved #</h2>
+                        <button type="button" id="focusSavedFocusBtn" class="btn-cyan" aria-label="Focus new saved hashtag input" style="min-height: 36px; padding: 0.25rem 0.7rem; font-size: 1.1rem;">+</button>
+                    </div>
+
+                    <form id="addSavedTagForm" class="add-saved-form">
+                        <label for="newSavedTagInput" class="visually-hidden">Add hashtag preset to Saved list</label>
+                        <input
+                            type="text"
+                            id="newSavedTagInput"
+                            name="newSavedTagInput"
+                            placeholder="Add new #tag preset..."
+                            autocorrect="off"
+                            autocapitalize="none"
+                            spellcheck="false"
+                        >
+                        <button type="submit" class="btn-primary" style="min-height: 40px;">Add</button>
+                    </form>
+
+                    <div id="savedTagsCloud" class="saved-tags-cloud" role="group" aria-label="Saved hashtag presets"></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- GRID MODE WORKSPACE -->
+        <div id="gridWorkspace" hidden style="display: flex; flex-direction: column; gap: 0.9rem;">
+            <section class="panel" aria-labelledby="tagAssignHeading">
+                <h2 id="tagAssignHeading" class="visually-hidden">Assign Custom Hashtags in Batch</h2>
+                <form id="tagForm">
+                    <div class="tag-form-grid">
+                        <div class="field-group">
+                            <label for="customHashtagInput">Custom Hashtag(s) to Assign</label>
+                            <span id="hashtagHint" class="hint">Separate multiple tags with spaces or commas, e.g. #batman, #amoled, #mycollection</span>
+                            <input
+                                type="text"
+                                id="customHashtagInput"
+                                name="customHashtagInput"
+                                aria-describedby="hashtagHint"
+                                placeholder="#spiderman, #darkmode, #favorites"
+                                autocorrect="off"
+                                autocapitalize="none"
+                                spellcheck="false"
+                                enterkeyhint="done"
+                            >
+                        </div>
+                        <button type="submit" id="applySelectedBtn" class="btn-primary">Apply to Selected (0)</button>
+                        <button type="button" id="applyAllVisibleBtn" class="btn-cyan">Apply to ALL Matching (0)</button>
+                    </div>
+                </form>
+
+                <div id="quickChipsRow" class="chips-row" aria-label="Quick suggested and recent hashtags"></div>
+            </section>
+
+            <section class="panel toolbar-row" aria-label="Filter and select wallpapers">
+                <div style="flex: 1 1 260px;">
+                    <search>
+                        <label for="queueSearchInput" class="visually-hidden">Search existing wallpapers or hashtags</label>
+                        <input
+                            type="search"
+                            id="queueSearchInput"
+                            name="queueSearchInput"
+                            placeholder="Search by filename, title, or #hashtag..."
+                            autocorrect="off"
+                            autocapitalize="none"
+                            spellcheck="false"
+                        >
+                    </search>
                 </div>
-            </form>
 
-            <div id="quickChipsRow" class="chips-row" aria-label="Quick suggested and recent hashtags"></div>
-        </section>
+                <div class="filter-tabs" role="group" aria-label="Filter images by custom tag status">
+                    <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All Images</button>
+                    <button type="button" class="filter-tab" data-filter="untagged" aria-pressed="false">Untagged</button>
+                    <button type="button" class="filter-tab" data-filter="tagged" aria-pressed="false">Custom Tagged</button>
+                </div>
 
-        <section class="panel toolbar-row" aria-label="Filter and select wallpapers">
-            <div style="flex: 1 1 260px;">
-                <search>
-                    <label for="queueSearchInput" class="visually-hidden">Search existing wallpapers or hashtags</label>
-                    <input
-                        type="search"
-                        id="queueSearchInput"
-                        name="queueSearchInput"
-                        placeholder="Search by filename, title, or #hashtag..."
-                        autocorrect="off"
-                        autocapitalize="none"
-                        spellcheck="false"
-                    >
-                </search>
-            </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                    <button type="button" id="selectVisibleBtn">Select Shown</button>
+                    <button type="button" id="clearSelectionBtn" class="btn-danger-soft">Clear Selection</button>
+                </div>
+            </section>
 
-            <div class="filter-tabs" role="group" aria-label="Filter images by custom tag status">
-                <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All Images</button>
-                <button type="button" class="filter-tab" data-filter="untagged" aria-pressed="false">Untagged</button>
-                <button type="button" class="filter-tab" data-filter="tagged" aria-pressed="false">Custom Tagged</button>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
-                <button type="button" id="selectVisibleBtn">Select Shown</button>
-                <button type="button" id="clearSelectionBtn" class="btn-danger-soft">Clear Selection</button>
-            </div>
-        </section>
-
-        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
-
-        <section aria-labelledby="gridHeading">
-            <h2 id="gridHeading" class="visually-hidden">Wallpapers Grid</h2>
-            <div id="imageGrid" class="image-grid"></div>
-            <div class="load-more-wrap">
-                <button type="button" id="loadMoreBtn" style="display: none;">Load More Wallpapers</button>
-            </div>
-        </section>
+            <section aria-labelledby="gridHeading">
+                <h2 id="gridHeading" class="visually-hidden">Wallpapers Grid</h2>
+                <div id="imageGrid" class="image-grid"></div>
+                <div class="load-more-wrap">
+                    <button type="button" id="loadMoreBtn" style="display: none;">Load More Wallpapers</button>
+                </div>
+            </section>
+        </div>
     </main>
 
     <div id="toastRegion" class="toast-region" role="region" aria-label="Notifications"></div>
@@ -519,7 +952,10 @@
             'gaming', 'cars', 'quotes', 'space', 'cyberpunk', 'photography'
         ];
 
-        let state = { total: 0, taggedCount: 0, history: [], images: [] };
+        let state = { total: 0, taggedCount: 0, reviewedCount: 0, savedHashtags: [], history: [], images: [] };
+        let viewMode = 'focus';
+        let focusOnlyUnreviewed = false;
+        let currentFocusFilename = null;
         let selectedFilenames = new Set();
         let activeFilterMode = 'all';
         let searchQuery = '';
@@ -576,9 +1012,237 @@
                     try { toast.hidePopover(); } catch (e) {}
                 }
                 toast.remove();
-            }, 4500);
+            }, 4000);
         }
 
+        function isSafeAssetUrl(url) {
+            return typeof url === 'string' && (url.startsWith('/Thumbnails/') || url.startsWith('/Pictures/'));
+        }
+
+        function parseLocalHashtags(rawText) {
+            if (!rawText) return [];
+            const seen = new Set();
+            const out = [];
+            String(rawText).split(/[\s,;]+/).forEach((part) => {
+                const clean = part.trim().replace(/^#+/, '').toLowerCase().replace(/[^a-z0-9_]/g, '');
+                if (clean && !seen.has(clean)) {
+                    seen.add(clean);
+                    out.push(clean);
+                }
+            });
+            return out;
+        }
+
+        function formatHashtagsForTextarea(tags) {
+            if (!Array.isArray(tags) || tags.length === 0) return '';
+            return tags.map(t => `#${t}`).join(' ');
+        }
+
+        function setViewMode(mode, focusFilename = null) {
+            viewMode = mode === 'grid' ? 'grid' : 'focus';
+            const isFocus = viewMode === 'focus';
+            document.getElementById('focusWorkspace').hidden = !isFocus;
+            document.getElementById('gridWorkspace').hidden = isFocus;
+            document.getElementById('focusModeBtn').setAttribute('aria-pressed', String(isFocus));
+            document.getElementById('gridModeBtn').setAttribute('aria-pressed', String(!isFocus));
+
+            if (focusFilename) {
+                currentFocusFilename = focusFilename;
+            }
+            if (isFocus) {
+                renderFocusView();
+            } else {
+                renderGrid();
+            }
+        }
+
+        function getFocusQueue() {
+            if (!focusOnlyUnreviewed) return state.images;
+            const remaining = state.images.filter(img => !img.reviewed);
+            return remaining.length > 0 ? remaining : state.images;
+        }
+
+        function getCurrentFocusIndex(queue) {
+            if (queue.length === 0) return -1;
+            if (currentFocusFilename) {
+                const idx = queue.findIndex(item => item.filename === currentFocusFilename);
+                if (idx !== -1) return idx;
+            }
+            return 0;
+        }
+
+        function renderSavedTagsSidebar() {
+            const cloud = document.getElementById('savedTagsCloud');
+            if (!cloud) return;
+            cloud.innerHTML = '';
+
+            const savedList = Array.isArray(state.savedHashtags) ? state.savedHashtags : [];
+            const textareaVal = document.getElementById('focusHashtagsInput')?.value || '';
+            const activeSet = new Set(parseLocalHashtags(textareaVal));
+
+            if (savedList.length === 0) {
+                const empty = document.createElement('p');
+                empty.className = 'hint';
+                empty.textContent = 'No saved presets yet. Use + above to save your favorite #hashtags.';
+                cloud.appendChild(empty);
+                return;
+            }
+
+            savedList.forEach((tag) => {
+                const isApplied = activeSet.has(tag);
+                const wrap = document.createElement('div');
+                wrap.className = `saved-pill-wrap ${isApplied ? 'active' : ''}`;
+
+                const toggleBtn = document.createElement('button');
+                toggleBtn.type = 'button';
+                toggleBtn.className = 'saved-pill-toggle';
+                toggleBtn.textContent = `#${tag}`;
+                toggleBtn.setAttribute('aria-pressed', String(isApplied));
+                toggleBtn.addEventListener('click', () => toggleSavedTagInFocus(tag));
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'saved-pill-delete';
+                delBtn.textContent = '×';
+                delBtn.setAttribute('aria-label', `Delete #${tag} from Saved presets`);
+                delBtn.addEventListener('click', () => removeSavedPresetTag(tag));
+
+                wrap.appendChild(toggleBtn);
+                wrap.appendChild(delBtn);
+                cloud.appendChild(wrap);
+            });
+        }
+
+        function toggleSavedTagInFocus(tag) {
+            const textarea = document.getElementById('focusHashtagsInput');
+            if (!textarea) return;
+            const current = parseLocalHashtags(textarea.value);
+            const clean = String(tag).replace(/^#+/, '').toLowerCase();
+            const exists = current.includes(clean);
+            const next = exists ? current.filter(t => t !== clean) : [...current, clean];
+            textarea.value = formatHashtagsForTextarea(next);
+            renderSavedTagsSidebar();
+        }
+
+        function renderFocusView() {
+            const queue = getFocusQueue();
+            const totalAll = state.images.length;
+            const unreviewedCount = state.images.filter(i => !i.reviewed).length;
+            const unrevBtn = document.getElementById('focusUnreviewedToggle');
+            unrevBtn.textContent = `Unreviewed Only (${unreviewedCount})`;
+            unrevBtn.setAttribute('aria-pressed', String(focusOnlyUnreviewed));
+            unrevBtn.classList.toggle('btn-cyan', focusOnlyUnreviewed);
+
+            const bar = document.getElementById('focusProgressBar');
+            bar.max = Math.max(1, totalAll);
+            bar.value = state.reviewedCount || 0;
+
+            if (queue.length === 0) {
+                document.getElementById('focusCounterLabel').textContent = 'No pictures loaded';
+                return;
+            }
+
+            const idx = getCurrentFocusIndex(queue);
+            const item = queue[idx];
+            currentFocusFilename = item.filename;
+
+            const globalPos = state.images.findIndex(i => i.filename === item.filename) + 1;
+            document.getElementById('focusCounterLabel').textContent =
+                `Picture ${idx + 1} / ${queue.length} (#${globalPos} of ${totalAll} • ${state.reviewedCount || 0} inspected)`;
+
+            const previewImg = document.getElementById('focusPreviewImg');
+            previewImg.onerror = () => {
+                previewImg.onerror = null;
+                if (isSafeAssetUrl(item.thumbUrl)) previewImg.src = item.thumbUrl;
+            };
+            previewImg.src = isSafeAssetUrl(item.fullUrl) ? item.fullUrl : (isSafeAssetUrl(item.thumbUrl) ? item.thumbUrl : '');
+            previewImg.alt = item.title;
+
+            const deviceLabel = item.category === 'desktop' ? 'Desktop' : 'Mobile';
+            document.getElementById('focusPicMeta').textContent = `${item.width}x${item.height} • ${deviceLabel}`;
+
+            document.getElementById('focusNameInput').value = item.title || item.filename;
+            document.getElementById('focusFilenameText').textContent = `File: ${item.filename}`;
+
+            const badge = document.getElementById('focusReviewedBadge');
+            badge.textContent = item.reviewed ? 'Inspected ✓' : 'Pending';
+            badge.classList.toggle('pending', !item.reviewed);
+
+            const focusTagsBox = document.getElementById('focusHashtagsInput');
+            focusTagsBox.value = formatHashtagsForTextarea(item.customTags || []);
+
+            const atStart = idx <= 0;
+            const atEnd = idx >= queue.length - 1;
+            document.getElementById('focusPrevBtn').disabled = atStart;
+            document.getElementById('focusPrevTopBtn').disabled = atStart;
+            document.getElementById('focusNextTopBtn').disabled = atEnd;
+            document.getElementById('focusSkipBtn').disabled = atEnd;
+
+            renderSavedTagsSidebar();
+        }
+
+        function stepFocus(delta) {
+            const queue = getFocusQueue();
+            if (queue.length === 0) return;
+            const idx = getCurrentFocusIndex(queue);
+            const nextIdx = Math.max(0, Math.min(queue.length - 1, idx + delta));
+            currentFocusFilename = queue[nextIdx].filename;
+            renderFocusView();
+        }
+
+        async function saveFocusAndAdvance(advance = true) {
+            const queue = getFocusQueue();
+            if (queue.length === 0) return;
+            const idx = getCurrentFocusIndex(queue);
+            const item = queue[idx];
+            const nextItem = (idx + 1 < queue.length) ? queue[idx + 1] : null;
+
+            const titleVal = document.getElementById('focusNameInput').value;
+            const rawTagsVal = document.getElementById('focusHashtagsInput').value;
+            const saveBtn = document.getElementById('focusSaveNextBtn');
+            saveBtn.disabled = true;
+
+            try {
+                await apiPost('/api/focus/save', {
+                    filename: item.filename,
+                    title: titleVal,
+                    rawTags: rawTagsVal,
+                    markReviewed: true
+                });
+                if (advance && nextItem && (!focusOnlyUnreviewed || !nextItem.reviewed)) {
+                    currentFocusFilename = nextItem.filename;
+                }
+                await loadState();
+                setStatusBanner(`Saved #${item.filename} (${parseLocalHashtags(rawTagsVal).length} custom hashtags).`);
+            } catch (err) {
+                setStatusBanner(`Failed to save: ${err.message}`, true);
+            } finally {
+                saveBtn.disabled = false;
+            }
+        }
+
+        async function addSavedPresetTag(rawTag) {
+            if (!rawTag || !rawTag.trim()) return;
+            try {
+                const res = await apiPost('/api/saved-tags', { action: 'add', tag: rawTag });
+                state.savedHashtags = res.savedHashtags || [];
+                renderSavedTagsSidebar();
+            } catch (err) {
+                setStatusBanner(`Failed to add preset tag: ${err.message}`, true);
+            }
+        }
+
+        async function removeSavedPresetTag(tag) {
+            try {
+                const res = await apiPost('/api/saved-tags', { action: 'remove', tag });
+                state.savedHashtags = res.savedHashtags || [];
+                renderSavedTagsSidebar();
+            } catch (err) {
+                setStatusBanner(`Failed to remove preset tag: ${err.message}`, true);
+            }
+        }
+
+        /* Grid Mode Logic */
         function getFilteredImages() {
             return state.images.filter((img) => {
                 const hasCustom = img.customTags && img.customTags.length > 0;
@@ -607,7 +1271,7 @@
             row.innerHTML = '';
             const merged = [];
             const seen = new Set();
-            [...(state.history || []), ...PRESET_TAGS].forEach((tag) => {
+            [...(state.savedHashtags || []), ...(state.history || []), ...PRESET_TAGS].forEach((tag) => {
                 if (!seen.has(tag) && merged.length < 14) {
                     seen.add(tag);
                     merged.push(tag);
@@ -659,13 +1323,21 @@
                 thumbWrap.className = 'wp-thumb-wrap';
 
                 const img = document.createElement('img');
-                img.src = (item.thumbUrl && (item.thumbUrl.startsWith('/Thumbnails/') || item.thumbUrl.startsWith('/Pictures/')))
-                    ? item.thumbUrl
-                    : '';
+                img.src = isSafeAssetUrl(item.thumbUrl) ? item.thumbUrl : '';
                 img.alt = item.title;
                 img.loading = 'lazy';
                 img.width = item.width;
                 img.height = item.height;
+
+                const inspectBtn = document.createElement('button');
+                inspectBtn.type = 'button';
+                inspectBtn.className = 'wp-inspect-btn';
+                inspectBtn.textContent = 'Focus';
+                inspectBtn.setAttribute('aria-label', `Inspect ${item.filename} in Focus Mode`);
+                inspectBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    setViewMode('focus', item.filename);
+                });
 
                 const checkWrap = document.createElement('label');
                 checkWrap.className = 'wp-check-badge';
@@ -682,7 +1354,7 @@
                 checkWrap.appendChild(checkbox);
 
                 thumbWrap.addEventListener('click', (e) => {
-                    if (e.target === checkbox || e.target === checkWrap) return;
+                    if (e.target === checkbox || e.target === checkWrap || e.target === inspectBtn) return;
                     checkbox.checked = !checkbox.checked;
                     checkbox.dispatchEvent(new Event('change'));
                 });
@@ -692,6 +1364,7 @@
                 dimBadge.textContent = `${item.width}x${item.height}`;
 
                 thumbWrap.appendChild(img);
+                thumbWrap.appendChild(inspectBtn);
                 thumbWrap.appendChild(checkWrap);
                 thumbWrap.appendChild(dimBadge);
 
@@ -761,8 +1434,13 @@
         async function loadState() {
             const res = await fetch('/api/state', { cache: 'no-store' });
             state = await res.json();
+            updateActionCounts();
             renderQuickChips();
-            renderGrid();
+            if (viewMode === 'focus') {
+                renderFocusView();
+            } else {
+                renderGrid();
+            }
         }
 
         async function applyTagsToFilenames(filenames) {
@@ -823,6 +1501,55 @@
                 s.defer = true;
                 document.head.appendChild(s);
             }
+
+            document.getElementById('focusModeBtn').addEventListener('click', () => setViewMode('focus'));
+            document.getElementById('gridModeBtn').addEventListener('click', () => setViewMode('grid'));
+
+            document.getElementById('focusForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveFocusAndAdvance(true);
+            });
+            document.getElementById('focusPrevBtn').addEventListener('click', () => stepFocus(-1));
+            document.getElementById('focusPrevTopBtn').addEventListener('click', () => stepFocus(-1));
+            document.getElementById('focusNextTopBtn').addEventListener('click', () => stepFocus(1));
+            document.getElementById('focusSkipBtn').addEventListener('click', () => stepFocus(1));
+
+            document.getElementById('focusUnreviewedToggle').addEventListener('click', () => {
+                focusOnlyUnreviewed = !focusOnlyUnreviewed;
+                currentFocusFilename = null;
+                renderFocusView();
+            });
+
+            document.getElementById('focusHashtagsInput').addEventListener('input', () => {
+                renderSavedTagsSidebar();
+            });
+
+            document.getElementById('focusSavedFocusBtn').addEventListener('click', () => {
+                document.getElementById('newSavedTagInput').focus();
+            });
+
+            document.getElementById('addSavedTagForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const input = document.getElementById('newSavedTagInput');
+                const val = input.value.trim();
+                if (!val) return;
+                input.value = '';
+                await addSavedPresetTag(val);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (viewMode !== 'focus') return;
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    saveFocusAndAdvance(true);
+                } else if (e.altKey && e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    stepFocus(-1);
+                } else if (e.altKey && e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    stepFocus(1);
+                }
+            });
 
             document.getElementById('tagForm').addEventListener('submit', (e) => {
                 e.preventDefault();

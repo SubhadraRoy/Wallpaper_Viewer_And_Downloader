@@ -50,8 +50,11 @@ class TaggerBackend:
         with self._lock:
             session = self._build_session()
             meta_map = self._load_wallpapers_meta_map()
+            titles_by_fn = session.store.get("titles_by_filename", {})
+            reviewed_set = set(session.store.get("reviewed_filenames", []))
             images = []
             tagged_count = 0
+            reviewed_count = 0
 
             for fp in session.images:
                 fname = os.path.basename(fp)
@@ -59,11 +62,14 @@ class TaggerBackend:
                 custom_tags = list(session.tags_by_path.get(fp, []))
                 if custom_tags:
                     tagged_count += 1
+                is_reviewed = fname in reviewed_set
+                if is_reviewed:
+                    reviewed_count += 1
 
                 if meta:
                     thumb_rel = meta.get("encodedThumbnail") or f"Pictures/{urllib.parse.quote(fname)}"
                     full_rel = meta.get("encodedPath") or f"Pictures/{urllib.parse.quote(fname)}"
-                    title = meta.get("title") or fname
+                    default_title = meta.get("title") or fname
                     width = meta.get("width") or 1080
                     height = meta.get("height") or 1920
                     category = meta.get("category") or "phone"
@@ -80,14 +86,18 @@ class TaggerBackend:
                     category = "desktop" if width >= height * 1.25 else "phone"
                     thumb_rel = f"Pictures/{urllib.parse.quote(fname)}"
                     full_rel = thumb_rel
-                    title = fname
+                    default_title = fname
                     primary_genre = "new"
                     all_tags = []
                     is_new = True
 
+                effective_title = titles_by_fn.get(fname) or default_title
+
                 images.append({
                     "filename": fname,
-                    "title": title,
+                    "title": effective_title,
+                    "defaultTitle": default_title,
+                    "hasCustomTitle": fname in titles_by_fn,
                     "thumbUrl": "/" + thumb_rel.lstrip("/"),
                     "fullUrl": "/" + full_rel.lstrip("/"),
                     "width": width,
@@ -96,15 +106,86 @@ class TaggerBackend:
                     "primaryGenre": primary_genre,
                     "customTags": custom_tags,
                     "tags": all_tags,
+                    "reviewed": is_reviewed,
                     "isNew": is_new
                 })
 
             return {
                 "total": len(images),
                 "taggedCount": tagged_count,
+                "reviewedCount": reviewed_count,
+                "savedHashtags": list(session.store.get("saved_hashtags", [])),
                 "history": list(session.store.get("history", [])),
                 "images": images
             }
+
+    def save_focus_item(self, filename, title="", raw_tags="", mark_reviewed=True):
+        """Save editable image name, exact custom hashtags, and review status for one picture."""
+        with self._lock:
+            session = self._build_session()
+            name_to_fp = {os.path.basename(fp).lower(): fp for fp in session.images}
+            fp = name_to_fp.get(str(filename or "").lower())
+            if not fp:
+                raise ValueError(f"Image not found in catalog: {filename}")
+
+            fname = os.path.basename(fp)
+            sha = session._get_sha(fp)
+            parsed_tags = sorted(sanitize_and_tag.parse_hashtag_input(raw_tags))
+
+            # Set exact tags from the Focus Mode editor (supports both adding and editing/removing)
+            session.tags_by_path[fp] = parsed_tags
+            for t in parsed_tags:
+                if t not in session.store["history"]:
+                    session.store["history"].insert(0, t)
+            session.store["history"] = session.store["history"][:30]
+
+            clean_title = str(title or "").strip()[:160]
+            titles_fn = session.store.setdefault("titles_by_filename", {})
+            titles_h = session.store.setdefault("titles_by_hash", {})
+            if clean_title:
+                titles_fn[fname] = clean_title
+                if sha:
+                    titles_h[sha] = clean_title
+            else:
+                titles_fn.pop(fname, None)
+                if sha:
+                    titles_h.pop(sha, None)
+
+            if mark_reviewed:
+                rev = session.store.setdefault("reviewed_filenames", [])
+                if fname not in rev:
+                    rev.append(fname)
+
+            session.save()
+            return {
+                "ok": True,
+                "filename": fname,
+                "title": clean_title,
+                "customTags": parsed_tags,
+                "reviewed": mark_reviewed,
+                "reviewedCount": len(session.store.get("reviewed_filenames", []))
+            }
+
+    def update_saved_tags(self, action, raw_tag):
+        """Add or remove a preset hashtag in the persistent Saved # sidebar."""
+        with self._lock:
+            store = sanitize_and_tag.load_custom_tags(self.store_path)
+            saved = list(store.get("saved_hashtags", []))
+            parsed = sanitize_and_tag.parse_hashtag_input(raw_tag)
+
+            if action == "add":
+                for t in parsed:
+                    if t not in saved:
+                        saved.append(t)
+            elif action == "remove":
+                rm_set = set(parsed)
+                saved = [t for t in saved if t not in rm_set]
+            else:
+                raise ValueError("Invalid saved-tags action; expected 'add' or 'remove'")
+
+            store["saved_hashtags"] = saved
+            sanitize_and_tag.save_custom_tags(store, self.store_path)
+            return {"ok": True, "savedHashtags": saved}
 
     def apply_tags(self, filenames, raw_tags):
         with self._lock:
@@ -141,23 +222,37 @@ class TaggerBackend:
             name_to_fp = {os.path.basename(fp).lower(): fp for fp in session.images}
             updated = 0
 
-            def apply_entry(fname, raw_tags):
+            def apply_entry(fname, raw_tags, custom_title=None):
                 nonlocal updated
                 fp = name_to_fp.get(str(fname or "").strip().lower())
                 if not fp:
                     return
+                did_update = False
                 raw_str = " ".join(str(x) for x in raw_tags) if isinstance(raw_tags, list) else str(raw_tags or "")
                 if sanitize_and_tag.parse_hashtag_input(raw_str):
                     session.add_tags(fp, raw_str)
+                    did_update = True
+                if custom_title and isinstance(custom_title, str) and custom_title.strip():
+                    clean_t = custom_title.strip()[:160]
+                    real_name = os.path.basename(fp)
+                    session.store.setdefault("titles_by_filename", {})[real_name] = clean_t
+                    sha = session._get_sha(fp)
+                    if sha:
+                        session.store.setdefault("titles_by_hash", {})[sha] = clean_t
+                    did_update = True
+                if did_update:
                     updated += 1
 
+            meta_keys = ("by_hash", "titles_by_filename", "titles_by_hash", "saved_hashtags", "reviewed_filenames", "history")
             if isinstance(payload, dict):
                 if "by_filename" in payload and isinstance(payload["by_filename"], dict):
-                    for fn, tags in payload["by_filename"].items():
-                        apply_entry(fn, tags)
+                    titles_map = payload.get("titles_by_filename") if isinstance(payload.get("titles_by_filename"), dict) else {}
+                    seen_files = set(payload["by_filename"].keys()) | set(titles_map.keys())
+                    for fn in seen_files:
+                        apply_entry(fn, payload["by_filename"].get(fn, []), titles_map.get(fn))
                 else:
                     for fn, tags in payload.items():
-                        if fn in ("by_hash", "history"):
+                        if fn in meta_keys:
                             continue
                         apply_entry(fn, tags)
             elif isinstance(payload, list):
@@ -165,7 +260,7 @@ class TaggerBackend:
                     if isinstance(entry, dict):
                         fn = entry.get("filename") or entry.get("file_name") or ""
                         tags = entry.get("customTags") or entry.get("hashtags") or entry.get("tags") or []
-                        apply_entry(fn, tags)
+                        apply_entry(fn, tags, entry.get("title"))
             else:
                 raise ValueError("JSON root must be an object or array of image tag records.")
 
@@ -296,6 +391,24 @@ def make_handler(backend):
                 body = self._read_json_body()
                 if body is None:
                     self._send_json(400, {"error": "Invalid or empty JSON payload"})
+                    return
+
+                if req_path == "/api/focus/save":
+                    res = backend.save_focus_item(
+                        body.get("filename", ""),
+                        title=body.get("title", ""),
+                        raw_tags=body.get("rawTags", ""),
+                        mark_reviewed=bool(body.get("markReviewed", True))
+                    )
+                    self._send_json(200, res)
+                    return
+
+                if req_path == "/api/saved-tags":
+                    res = backend.update_saved_tags(
+                        body.get("action", ""),
+                        body.get("tag", "")
+                    )
+                    self._send_json(200, res)
                     return
 
                 if req_path == "/api/tags/apply":

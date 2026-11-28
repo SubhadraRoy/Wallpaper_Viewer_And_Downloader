@@ -103,6 +103,51 @@ class TestTaggerServer(unittest.TestCase):
         final_tags = json.loads(final_state_raw)["images"][0]["customTags"]
         self.assertEqual(final_tags, ["hero", "imported_tag"])
 
+    def test_focus_mode_save_and_saved_tags_sidebar(self):
+        same_origin_headers = {"Origin": f"http://127.0.0.1:{self.port}"}
+
+        # Add saved hashtag preset via Saved # +
+        status_add, _, add_raw = self._request(
+            "POST", "/api/saved-tags",
+            body={"action": "add", "tag": "#FavoritePreset"},
+            headers=same_origin_headers
+        )
+        self.assertEqual(status_add, 200)
+        self.assertIn("favoritepreset", json.loads(add_raw)["savedHashtags"])
+
+        # Save editable image name and hashtags in Focus Mode
+        status_save, _, save_raw = self._request(
+            "POST", "/api/focus/save",
+            body={
+                "filename": "alpha_test.png",
+                "title": "Custom Inspected Alpine Wallpaper",
+                "rawTags": "#favoritepreset #clean_tag",
+                "markReviewed": True
+            },
+            headers=same_origin_headers
+        )
+        self.assertEqual(status_save, 200)
+        save_data = json.loads(save_raw)
+        self.assertEqual(save_data["title"], "Custom Inspected Alpine Wallpaper")
+        self.assertEqual(save_data["customTags"], ["clean_tag", "favoritepreset"])
+        self.assertEqual(save_data["reviewedCount"], 1)
+
+        # Verify state reflects edited name, tags, and reviewed status
+        _, _, st_raw = self._request("GET", "/api/state")
+        st = json.loads(st_raw)
+        self.assertEqual(st["images"][0]["title"], "Custom Inspected Alpine Wallpaper")
+        self.assertTrue(st["images"][0]["reviewed"])
+        self.assertEqual(st["reviewedCount"], 1)
+
+        # Remove preset from Saved #
+        status_rm, _, rm_raw = self._request(
+            "POST", "/api/saved-tags",
+            body={"action": "remove", "tag": "favoritepreset"},
+            headers=same_origin_headers
+        )
+        self.assertEqual(status_rm, 200)
+        self.assertNotIn("favoritepreset", json.loads(rm_raw)["savedHashtags"])
+
     def test_csrf_and_path_traversal_blocked(self):
         # External origin POST must return 403
         status, _, _ = self._request(
