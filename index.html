@@ -1085,11 +1085,16 @@
         }
 
         async function loadWallpapers() {
-            // 1. Primary embedded dataset (100% zero-CORS file:// compatible)
+            // 1. Instant embedded hydration (100% zero-CORS file:// compatible)
             if (Array.isArray(window.WALLPAPERS_DATA) && window.WALLPAPERS_DATA.length > 0) {
                 allWallpapers = window.WALLPAPERS_DATA;
                 updateStats();
                 applyFilters();
+
+                // Over HTTP/HTTPS, refresh cleanly from wallpapers.json so JSON-only tag uploads appear immediately
+                if (window.location.protocol !== 'file:') {
+                    refreshFromJsonCatalog();
+                }
                 return;
             }
 
@@ -1097,7 +1102,7 @@
             try {
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 8000);
-                const response = await fetch('wallpapers.json', { signal: controller.signal });
+                const response = await fetch('wallpapers.json', { signal: controller.signal, cache: 'no-cache' });
                 clearTimeout(timeoutId);
 
                 if (!response.ok) {
@@ -1111,6 +1116,33 @@
             } catch (err) {
                 console.error('Failed to load wallpapers index:', err);
                 showGalleryErrorState(err.message || 'Network error loading index');
+            }
+        }
+
+        async function refreshFromJsonCatalog() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 6000);
+                const response = await fetch('wallpapers.json', { signal: controller.signal, cache: 'no-cache' });
+                clearTimeout(timeoutId);
+                if (!response.ok) return;
+                const data = await response.json();
+                if (!Array.isArray(data) || data.length === 0) return;
+
+                const customSet = new Set();
+                data.forEach(item => {
+                    if (Array.isArray(item.customTags)) {
+                        item.customTags.forEach(t => customSet.add(t));
+                    }
+                });
+                if (customSet.size > 0) {
+                    window.CUSTOM_HASHTAGS = Array.from(customSet).sort();
+                }
+                allWallpapers = data;
+                updateStats();
+                applyFilters();
+            } catch (e) {
+                // Keep hydrated embedded catalog on offline or CORS error
             }
         }
 
