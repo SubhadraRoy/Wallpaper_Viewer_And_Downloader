@@ -234,7 +234,7 @@ async function main() {
             if (report.scrollWidth > report.viewportWidth + 1) {
                 throw new Error(`${vp.name}: horizontal overflow (scroll=${report.scrollWidth} > inner=${report.viewportWidth})`);
             }
-            if (vp.width >= 540 && (report.viewportWidth > vp.width + 1 || report.scrollWidth > vp.width + 1)) {
+            if (report.viewportWidth > vp.width + 1 || report.scrollWidth > vp.width + 1) {
                 throw new Error(`${vp.name}: unexpected horizontal expansion (${report.scrollWidth} > ${vp.width})`);
             }
             if (report.cardWidths.some(w => w > vp.width)) {

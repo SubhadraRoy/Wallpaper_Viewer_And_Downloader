@@ -100,6 +100,10 @@
     <script src="wallpapers.js" defer></script>
 
     <style>
+        html {
+            scrollbar-gutter: stable;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #030508;
@@ -108,6 +112,12 @@
             min-height: 100vh;
             -webkit-tap-highlight-color: transparent;
         }
+
+        #gallerySection {
+            min-block-size: 110vh;
+        }
+
+        .hidden { display: none; }
 
         /* Ambient Glassmorphism Design System */
         .glass-panel {
@@ -125,9 +135,12 @@
             border-radius: 1rem;
             position: relative;
             overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        div.glass-card {
             display: flex;
             flex-direction: column;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .glass-card:hover {
@@ -224,8 +237,24 @@
         .masonry-item {
             break-inside: avoid;
             margin-bottom: 1.25rem;
-            content-visibility: auto;
-            contain-intrinsic-size: 0 420px;
+        }
+
+        .uniform-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem;
+            align-items: start;
+        }
+        @media (min-width: 640px) { .uniform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) { .uniform-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .uniform-grid .masonry-item {
+            margin-bottom: 0;
+        }
+
+        .combo-candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
+            gap: 1rem;
         }
 
         /* Resilient Tile Geometry — Guarantees image containment even if CDN is unreachable */
@@ -367,6 +396,20 @@
             }
         }
 
+        @media (max-width: 639px) {
+            #categoriesPopover {
+                position: fixed;
+                position-area: none;
+                inset: auto 0 0 0;
+                width: 100%;
+                max-width: 100%;
+                max-height: 78dvh;
+                margin: 0;
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+        }
+
         /* Matching Combos: Always Side-by-Side Across Orientations & Offline Fallback */
         .combos-showcase-grid {
             display: grid;
@@ -472,6 +515,130 @@
                 font-size: 9px;
             }
         }
+
+        /* Critical Baseline Shell Layout (Prevents CLS before async CDN Tailwind loads) */
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            min-block-size: 100vh;
+        }
+        .header-shell {
+            position: relative;
+            z-index: 40;
+            inline-size: 100%;
+            padding: 0.625rem 0.75rem;
+        }
+        .header-inner {
+            max-inline-size: 80rem;
+            margin-inline: auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+            min-inline-size: 0;
+        }
+        .header-tagline {
+            display: none;
+        }
+        .header-search {
+            order: 3;
+            flex: 1 0 100%;
+            min-inline-size: 0;
+            position: relative;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            flex-shrink: 0;
+        }
+        .main-shell {
+            flex: 1 1 0%;
+            max-inline-size: 80rem;
+            inline-size: 100%;
+            margin-inline: auto;
+            padding: 1rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            min-inline-size: 0;
+        }
+        .tabs-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.375rem;
+            padding-block: 0.125rem;
+        }
+        .tabs-row > button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            white-space: nowrap;
+        }
+        .header-shell svg, .tabs-row svg {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+        }
+        .app-footer {
+            margin-block-start: auto;
+        }
+        @media (min-width: 640px) {
+            .header-shell {
+                padding: 0.75rem 1.5rem;
+            }
+            .header-inner {
+                flex-wrap: nowrap;
+                gap: 1rem;
+            }
+            .header-brand {
+                gap: 0.75rem;
+            }
+            .header-tagline {
+                display: block;
+            }
+            .header-search {
+                order: 0;
+                flex: 1 1 0%;
+                max-inline-size: 28rem;
+                margin-inline: 0.5rem;
+            }
+            .header-actions {
+                gap: 0.5rem;
+            }
+            .main-shell {
+                padding: 1.5rem 1rem;
+                gap: 1.5rem;
+            }
+            .tabs-row {
+                gap: 0.5rem;
+            }
+            .tabs-row > button {
+                gap: 0.5rem;
+                padding-inline: 1rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .header-shell {
+                padding-inline: 2rem;
+            }
+            .main-shell {
+                padding-inline: 2rem;
+            }
+        }
     </style>
 </head>
 <body class="relative min-h-screen text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
@@ -484,27 +651,27 @@
     <canvas id="cyberCanvas" aria-hidden="true"></canvas>
 
     <!-- Main Application Container -->
-    <div class="relative z-10 flex flex-col min-h-screen">
+    <div class="app-shell relative z-10 flex flex-col min-h-screen">
 
         <!-- Header Navbar -->
-        <header class="relative z-40 w-full glass-panel border-b border-slate-800/80 px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 transition-all">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+        <header class="header-shell relative z-40 w-full glass-panel border-b border-slate-800/80 px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 transition-all">
+            <div class="header-inner max-w-7xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4">
                 
                 <!-- Brand Logo & Reset -->
-                <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group shrink-0" onclick="resetFilters()">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-pink-500 p-0.5 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform duration-300">
+                <div class="header-brand flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0 min-w-0" onclick="resetFilters()">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-pink-500 p-0.5 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform duration-300 shrink-0">
                         <div class="w-full h-full bg-cyber-950 rounded-[10px] flex items-center justify-center">
                             <i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400"></i>
                         </div>
                     </div>
-                    <div>
-                        <span class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">LuminaWall</span>
-                        <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium leading-none sm:leading-normal">Phone & PC Wallpaper Studio</p>
+                    <div class="min-w-0">
+                        <span class="font-extrabold text-base sm:text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent whitespace-nowrap">LuminaWall</span>
+                        <p class="header-tagline hidden sm:block text-[11px] text-slate-400 font-medium leading-normal whitespace-nowrap">Phone &amp; PC Wallpaper Studio</p>
                     </div>
                 </div>
 
                 <!-- Global Search Bar -->
-                <div class="flex-1 max-w-xs sm:max-w-md mx-2 relative">
+                <div class="header-search order-3 sm:order-none basis-full sm:basis-auto sm:flex-1 sm:max-w-md sm:mx-2 min-w-0 relative">
                     <div class="relative flex items-center">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none"></i>
                         <input type="text" id="searchInput" placeholder="Search wallpapers... (/)" 
@@ -517,26 +684,26 @@
                 </div>
 
                 <!-- Header Actions Toolbar -->
-                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="header-actions flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <!-- Keyboard Shortcuts Legend Modal Trigger -->
-                    <button onclick="openShortcutsModal()" class="p-2 sm:p-2.5 rounded-xl glass-card text-slate-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all" title="Shortcuts (?)" aria-label="View shortcuts">
+                    <button onclick="openShortcutsModal()" class="p-2 sm:p-2.5 rounded-xl glass-card inline-flex items-center justify-center text-slate-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all" title="Shortcuts (?)" aria-label="View shortcuts">
                         <i data-lucide="help-circle" class="w-4 h-4 sm:w-4.5 sm:h-4.5"></i>
                     </button>
 
                     <!-- Random Shuffle Discovery -->
-                    <button onclick="shuffleGallery()" class="p-2 sm:p-2.5 rounded-xl glass-card text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-all" title="Shuffle Discovery (R)" aria-label="Shuffle discovery wallpapers">
+                    <button onclick="shuffleGallery()" class="p-2 sm:p-2.5 rounded-xl glass-card inline-flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-all" title="Shuffle Discovery (R)" aria-label="Shuffle discovery wallpapers">
                         <i data-lucide="shuffle" class="w-4 h-4 sm:w-4.5 sm:h-4.5"></i>
                     </button>
 
                     <!-- Favorites Counter Button -->
-                    <button onclick="switchCategory('favorites')" class="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl glass-card text-xs font-semibold text-pink-400 hover:bg-pink-500/10 hover:border-pink-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 transition-all" aria-label="View favorite wallpapers">
-                        <i data-lucide="heart" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-pink-500/20 text-pink-400"></i>
+                    <button onclick="switchCategory('favorites')" class="relative inline-flex flex-row items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-xl glass-card text-xs font-semibold text-pink-400 hover:bg-pink-500/10 hover:border-pink-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 transition-all whitespace-nowrap" aria-label="View favorite wallpapers">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-pink-500/20 text-pink-400 shrink-0"></i>
                         <span class="hidden sm:inline">Favorites</span>
-                        <span id="favoriteBadgeCount" class="px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold rounded-full bg-pink-500/20 text-pink-300">0</span>
+                        <span id="favoriteBadgeCount" class="px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold rounded-full bg-pink-500/20 text-pink-300 leading-none">0</span>
                     </button>
 
                     <!-- Grid Layout Toggle -->
-                    <button onclick="toggleGridStyle()" class="p-2 sm:p-2.5 rounded-xl glass-card text-slate-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all" title="Toggle Grid Layout" aria-label="Toggle grid layout view">
+                    <button onclick="toggleGridStyle()" id="gridStyleToggleBtn" class="p-2 sm:p-2.5 rounded-xl glass-card inline-flex items-center justify-center text-slate-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all" title="Toggle Grid Layout" aria-label="Toggle grid layout view">
                         <i data-lucide="grid" class="w-4 h-4 sm:w-4.5 sm:h-4.5"></i>
                     </button>
                 </div>
@@ -544,24 +711,24 @@
         </header>
 
         <!-- Main Workspace Section -->
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 flex flex-col gap-6">
+        <main class="main-shell flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 lg:px-8 py-4 sm:py-6 flex flex-col gap-5 sm:gap-6 min-w-0">
 
-            <!-- Target Device Tabs & Categories Tile (Single Compact Bar) -->
-            <section class="glass-panel p-3 sm:p-4 rounded-3xl border border-slate-800/80 shadow-xl">
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-                    <button type="button" onclick="switchCategory('all')" id="tab-all" class="category-tab active px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 transition-all whitespace-nowrap">
+            <!-- Target Device Tabs & Categories Tile (Single Compact Wrapping Bar) -->
+            <section class="glass-panel p-2.5 sm:p-4 rounded-3xl border border-slate-800/80 shadow-xl">
+                <div class="tabs-row flex flex-wrap items-center gap-1.5 sm:gap-2 py-0.5">
+                    <button type="button" onclick="switchCategory('all')" id="tab-all" class="category-tab active px-3 sm:px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 sm:gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 transition-all whitespace-nowrap">
                         <i data-lucide="layers" class="w-4 h-4"></i> All Wallpapers <span id="count-all" class="px-2 py-0.5 text-[10px] rounded-full bg-white/20 font-mono">0</span>
                     </button>
-                    <button type="button" onclick="switchCategory('phone')" id="tab-phone" class="category-tab px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
-                        <i data-lucide="smartphone" class="w-4 h-4 text-cyan-400"></i> 📱 Mobile <span id="count-phone" class="px-2 py-0.5 text-[10px] rounded-full bg-slate-800 font-mono">0</span>
+                    <button type="button" onclick="switchCategory('phone')" id="tab-phone" class="category-tab px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 sm:gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
+                        <i data-lucide="smartphone" class="w-4 h-4 text-cyan-400"></i> Mobile <span id="count-phone" class="px-2 py-0.5 text-[10px] rounded-full bg-slate-800 font-mono">0</span>
                     </button>
-                    <button type="button" onclick="switchCategory('desktop')" id="tab-desktop" class="category-tab px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
-                        <i data-lucide="monitor" class="w-4 h-4 text-indigo-400"></i> 💻 Desktop <span id="count-desktop" class="px-2 py-0.5 text-[10px] rounded-full bg-slate-800 font-mono">0</span>
+                    <button type="button" onclick="switchCategory('desktop')" id="tab-desktop" class="category-tab px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 sm:gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
+                        <i data-lucide="monitor" class="w-4 h-4 text-indigo-400"></i> Desktop <span id="count-desktop" class="px-2 py-0.5 text-[10px] rounded-full bg-slate-800 font-mono">0</span>
                     </button>
-                    <button type="button" onclick="switchCategory('combos')" id="tab-combos" class="category-tab px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i> 📱💻 Matching Combos <span id="count-combos" class="px-2 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">0</span>
+                    <button type="button" onclick="switchCategory('combos')" id="tab-combos" class="category-tab px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 sm:gap-2 text-slate-300 hover:bg-cyber-800 transition-all whitespace-nowrap">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i> Matching Combos <span id="count-combos" class="px-2 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">0</span>
                     </button>
-                    <button type="button" id="tab-categories" popovertarget="categoriesPopover" aria-expanded="false" class="px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 text-slate-300 hover:bg-cyber-800 border border-slate-700/60 transition-all whitespace-nowrap">
+                    <button type="button" id="tab-categories" popovertarget="categoriesPopover" aria-expanded="false" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 sm:gap-2 text-slate-300 hover:bg-cyber-800 border border-slate-700/60 transition-all whitespace-nowrap">
                         <i data-lucide="tags" class="w-4 h-4 text-emerald-400"></i> Categories <span id="activeCategoryPill" class="px-2 py-0.5 text-[10px] rounded-full bg-slate-800 text-slate-300 font-mono">All</span>
                     </button>
                     <div id="categoriesPopover" popover="auto" aria-labelledby="categoriesPopoverTitle">
@@ -615,15 +782,15 @@
         </main>
 
         <!-- Batch Selection Toolbar (Mobile Safe Area Inset) -->
-        <div id="batchToolbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden max-w-md w-[92%] glass-panel rounded-2xl p-4 border border-indigo-500/50 shadow-2xl flex items-center justify-between gap-4 transition-all pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-md" id="batchCountBadge">0</div>
-                <div>
-                    <h4 class="text-xs font-bold text-white">Wallpapers Selected</h4>
-                    <p class="text-[11px] text-slate-400">Ready for batch ZIP export</p>
+        <div id="batchToolbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden max-w-md w-[92%] glass-panel rounded-2xl p-3 sm:p-4 border border-indigo-500/50 shadow-2xl flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 transition-all pb-[calc(0.85rem+env(safe-area-inset-bottom,0px))]">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-md shrink-0" id="batchCountBadge">0</div>
+                <div class="min-w-0">
+                    <h4 class="text-xs font-bold text-white truncate">Wallpapers Selected</h4>
+                    <p class="text-[11px] text-slate-400 truncate">Ready for batch ZIP export</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 ml-auto shrink-0">
                 <button onclick="clearBatchSelection()" class="px-3 py-1.5 rounded-lg bg-cyber-800 text-xs font-semibold text-slate-300 hover:text-white transition-all">Deselect</button>
                 <button onclick="downloadBatchZip()" id="batchZipBtn" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-xs font-bold flex items-center gap-2 hover:brightness-110 shadow-lg transition-all">
                     <i data-lucide="archive" class="w-3.5 h-3.5"></i> Download ZIP
@@ -632,31 +799,31 @@
         </div>
 
         <!-- Manual Combo Linker Studio Modal -->
-        <div id="linkComboModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-2xl">
-            <div class="relative w-full max-w-3xl glass-panel rounded-3xl border border-slate-700/80 overflow-hidden flex flex-col max-h-[85vh] shadow-2xl">
-                <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-cyber-900/80">
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/40">
+        <div id="linkComboModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-6 bg-black/85 backdrop-blur-2xl">
+            <div class="relative w-full max-w-3xl glass-panel rounded-3xl border border-slate-700/80 overflow-hidden flex flex-col max-h-[85vh] shadow-2xl min-w-0">
+                <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-800 flex items-center justify-between gap-2 bg-cyber-900/80 min-w-0">
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/40 shrink-0">
                             <i data-lucide="link" class="w-4 h-4"></i>
                         </div>
-                        <div>
-                            <h3 class="text-base font-bold text-white" id="linkComboModalTitle">Link Matching Combo Pair</h3>
-                            <p class="text-xs text-slate-400" id="linkComboModalMeta">Select matching Phone or PC counterpart (Unpaired only)</p>
+                        <div class="min-w-0 flex-1">
+                            <h3 class="text-sm sm:text-base font-bold text-white truncate" id="linkComboModalTitle">Link Matching Combo Pair</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 truncate" id="linkComboModalMeta">Select matching Phone or PC counterpart (Unpaired only)</p>
                         </div>
                     </div>
-                    <button onclick="closeLinkComboModal()" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition-all" aria-label="Close combo modal">
+                    <button onclick="closeLinkComboModal()" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition-all shrink-0" aria-label="Close combo modal">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
 
-                <div class="p-4 bg-cyber-900/40 border-b border-slate-800/80">
+                <div class="p-3 sm:p-4 bg-cyber-900/40 border-b border-slate-800/80">
                     <input type="text" id="comboSearchInput" placeholder="Filter available unpaired wallpapers by name..." 
                         class="w-full px-4 py-2.5 rounded-xl bg-cyber-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-500"
                         oninput="renderComboCandidates(this.value)">
                 </div>
 
-                <div class="flex-1 overflow-y-auto p-6">
-                    <div id="comboCandidatesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+                    <div id="comboCandidatesGrid" class="combo-candidates-grid">
                         <!-- Unpaired candidate wallpapers -->
                     </div>
                 </div>
@@ -664,37 +831,39 @@
         </div>
 
         <!-- Live Device Preview & Real Filter Studio Modal -->
-        <div id="devicePreviewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-2xl">
-            <div class="relative w-full max-w-5xl glass-panel rounded-3xl border border-slate-700/80 overflow-hidden flex flex-col max-h-[92vh] shadow-2xl">
-                <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-cyber-900/80">
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 flex items-center justify-center border border-indigo-500/40">
+        <div id="devicePreviewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-6 bg-black/85 backdrop-blur-2xl">
+            <div class="relative w-full max-w-5xl glass-panel rounded-3xl border border-slate-700/80 overflow-hidden flex flex-col max-h-[92vh] shadow-2xl min-w-0">
+                <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-cyber-900/80 min-w-0">
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 flex items-center justify-center border border-indigo-500/40 shrink-0">
                             <i data-lucide="sliders" class="w-4 h-4"></i>
                         </div>
-                        <div>
-                            <h3 class="text-base font-bold text-white" id="modalWallpaperTitle">Wallpaper Studio</h3>
-                            <p class="text-xs text-slate-400" id="modalWallpaperMeta">Device Simulator & Real Image Filter Studio</p>
+                        <div class="min-w-0">
+                            <h3 class="text-sm sm:text-base font-bold text-white truncate" id="modalWallpaperTitle">Wallpaper Studio</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 truncate" id="modalWallpaperMeta">Device Simulator &amp; Real Image Filter Studio</p>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-1 bg-cyber-800 p-1 rounded-xl border border-slate-700/60">
-                        <button onclick="switchPreviewDevice('phone')" id="previewTabPhone" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-indigo-600 text-white transition-all">
-                            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Mobile
-                        </button>
-                        <button onclick="switchPreviewDevice('desktop')" id="previewTabDesktop" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-white transition-all">
-                            <i data-lucide="monitor" class="w-3.5 h-3.5"></i> Desktop
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex items-center gap-1 bg-cyber-800 p-1 rounded-xl border border-slate-700/60">
+                            <button onclick="switchPreviewDevice('phone')" id="previewTabPhone" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-indigo-600 text-white transition-all">
+                                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Mobile
+                            </button>
+                            <button onclick="switchPreviewDevice('desktop')" id="previewTabDesktop" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-white transition-all">
+                                <i data-lucide="monitor" class="w-3.5 h-3.5"></i> Desktop
+                            </button>
+                        </div>
+
+                        <button onclick="closeDevicePreview()" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition-all shrink-0" aria-label="Close studio modal">
+                            <i data-lucide="x" class="w-5 h-5"></i>
                         </button>
                     </div>
-
-                    <button onclick="closeDevicePreview()" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition-all" aria-label="Close studio modal">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
                 </div>
 
-                <div class="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-cyber-900/50">
-                    <div class="lg:col-span-7 flex items-center justify-center min-h-[360px] sm:min-h-[420px]">
+                <div class="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col lg:grid lg:grid-cols-12 gap-5 sm:gap-6 bg-cyber-900/50 min-w-0">
+                    <div class="shrink-0 lg:col-span-7 flex items-center justify-center py-1 min-w-0">
                         <!-- Responsive Simulator Phone Frame -->
-                        <div id="phoneDeviceFrame" class="phone-simulator-frame relative bg-slate-950 rounded-[44px] p-3 shadow-2xl border-[6px] border-slate-800 flex flex-col overflow-hidden transition-all">
+                        <div id="phoneDeviceFrame" class="phone-simulator-frame shrink-0 relative bg-slate-950 rounded-[44px] p-3 shadow-2xl border-[6px] border-slate-800 flex flex-col overflow-hidden transition-all">
                             <div class="phone-notch flex items-center justify-center gap-2">
                                 <div class="w-3 h-3 rounded-full bg-slate-900"></div>
                             </div>
@@ -730,7 +899,7 @@
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 flex flex-col justify-between glass-panel p-5 rounded-2xl border border-slate-800/80 gap-4">
+                    <div class="shrink-0 min-w-0 lg:col-span-5 flex flex-col justify-between glass-panel p-4 sm:p-5 rounded-2xl border border-slate-800/80 gap-4">
                         <div>
                             <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
                                 <h4 class="text-sm font-bold text-white flex items-center gap-2">
@@ -796,19 +965,19 @@
         </div>
 
         <!-- Full-Screen Lightbox Modal (With Phone Touch Swipe Support) -->
-        <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-8 transition-all">
-            <div class="flex items-center justify-between relative z-10">
-                <div class="flex items-center gap-3">
-                    <span id="lightboxCounter" class="px-3 py-1 rounded-full bg-slate-800 text-xs font-mono text-slate-300">1</span>
-                    <h3 id="lightboxTitle" class="text-sm font-bold text-white truncate max-w-xs sm:max-w-md">Wallpaper</h3>
+        <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-3 sm:p-8 transition-all">
+            <div class="flex items-center justify-between gap-2 relative z-10 min-w-0">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                    <span id="lightboxCounter" class="px-2.5 sm:px-3 py-1 rounded-full bg-slate-800 text-[11px] sm:text-xs font-mono text-slate-300 shrink-0">1</span>
+                    <h3 id="lightboxTitle" class="text-xs sm:text-sm font-bold text-white truncate min-w-0">Wallpaper</h3>
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <button onclick="downloadCurrentLightbox()" class="p-2.5 rounded-full bg-slate-800 text-slate-200 hover:text-white hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 transition-all" title="Download HD" aria-label="Download HD wallpaper">
-                        <i data-lucide="download" class="w-5 h-5"></i>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button onclick="downloadCurrentLightbox()" class="p-2 sm:p-2.5 rounded-full bg-slate-800 text-slate-200 hover:text-white hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 transition-all" title="Download HD" aria-label="Download HD wallpaper">
+                        <i data-lucide="download" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     </button>
-                    <button onclick="closeLightbox()" class="p-2.5 rounded-full bg-slate-800 text-slate-200 hover:text-white hover:bg-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 transition-all" title="Close (Esc)" aria-label="Close fullscreen lightbox">
-                        <i data-lucide="x" class="w-5 h-5"></i>
+                    <button onclick="closeLightbox()" class="p-2 sm:p-2.5 rounded-full bg-slate-800 text-slate-200 hover:text-white hover:bg-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 transition-all" title="Close (Esc)" aria-label="Close fullscreen lightbox">
+                        <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     </button>
                 </div>
             </div>
@@ -869,10 +1038,10 @@
         </div>
 
         <!-- Toast Notifications -->
-        <div id="toastContainer" class="fixed top-20 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+        <div id="toastContainer" class="fixed bottom-5 right-4 sm:right-6 z-50 flex flex-col gap-2 max-w-[calc(100vw-2rem)] pointer-events-none"></div>
 
         <!-- Footer -->
-        <footer class="mt-auto border-t border-slate-800/80 glass-panel py-6 px-4 text-center text-xs text-slate-400">
+        <footer class="app-footer mt-auto border-t border-slate-800/80 glass-panel py-6 px-4 text-center text-xs text-slate-400">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-2">
                     <i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i>
@@ -1061,6 +1230,7 @@
         let currentLightboxIndex = 0;
         let activePreviewWallpaper = null;
         let activeComboLinkSource = null;
+        let isUniformGrid = false;
 
         const GENRES_META = [
             { id: 'all', label: '✨ All Genres' },
@@ -1098,15 +1268,19 @@
             loadWallpapers();
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === '?' && document.activeElement.tagName !== 'INPUT') {
-                    openShortcutsModal();
-                }
-                if (e.key === 'r' && document.activeElement.tagName !== 'INPUT') {
-                    shuffleGallery();
-                }
-                if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
-                    e.preventDefault();
-                    document.getElementById('searchInput')?.focus();
+                const activeEl = document.activeElement;
+                const isEditable = activeEl && (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName) || activeEl.isContentEditable);
+                const hasModifier = e.ctrlKey || e.metaKey || e.altKey;
+
+                if (!isEditable && !hasModifier) {
+                    if (e.key === '?') {
+                        openShortcutsModal();
+                    } else if (e.key === 'r' || e.key === 'R') {
+                        shuffleGallery();
+                    } else if (e.key === '/') {
+                        e.preventDefault();
+                        document.getElementById('searchInput')?.focus();
+                    }
                 }
                 if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
                     if (e.key === 'ArrowRight') nextLightbox();
@@ -1559,7 +1733,7 @@
             const emptyState = document.getElementById('emptyState');
             const pairedSet = getPairedWallpaperIds();
 
-            grid.className = "masonry-grid";
+            grid.className = isUniformGrid ? "uniform-grid" : "masonry-grid";
             if (!isAppend) {
                 grid.innerHTML = '';
             }
@@ -1592,7 +1766,7 @@
                 const safePath = safeURI(w.encodedPath);
                 const safeTitle = escapeHTML(w.title);
                 const safeFilename = escapeHTML(w.filename);
-                const safeCategoryText = w.category === 'phone' ? '📱 Mobile' : '💻 Desktop';
+                const safeCategoryText = w.category === 'phone' ? 'Mobile' : 'Desktop';
                 const safeDimensions = `${escapeHTML(w.width)}x${escapeHTML(w.height)}`;
                 const safeSize = escapeHTML(w.size);
                 const safeId = Number(w.id);
@@ -1715,14 +1889,33 @@
             grid.innerHTML = '';
             grid.className = "combos-showcase-grid";
 
-            const validCombos = combos.filter(c => 
+            const q = (searchQuery || '').trim().replace(/^#/, '').toLowerCase();
+            const allValidCombos = combos.filter(c =>
                 allWallpapers.some(w => w.id === c.phoneId) &&
                 allWallpapers.some(w => w.id === c.desktopId)
             );
+            const validCombos = q
+                ? allValidCombos.filter(c => {
+                    const phoneW = allWallpapers.find(w => w.id === c.phoneId);
+                    const desktopW = allWallpapers.find(w => w.id === c.desktopId);
+                    return String(c.title || '').toLowerCase().includes(q) ||
+                        [phoneW, desktopW].some(w => w && (
+                            w.title.toLowerCase().includes(q) ||
+                            w.filename.toLowerCase().includes(q) ||
+                            (w.tags || []).some(t => t.toLowerCase().includes(q)) ||
+                            (w.customTags || []).some(t => t.toLowerCase().includes(q))
+                        ));
+                })
+                : allValidCombos;
 
             if (validCombos.length === 0) {
-                document.getElementById('emptyStateTitle').innerText = "No Matching Combos Linked";
-                document.getElementById('emptyStateSubtitle').innerText = "Click the 🔗 Link button on any unpaired wallpaper to manually create a matching Mobile + PC combo pair!";
+                if (q && allValidCombos.length > 0) {
+                    document.getElementById('emptyStateTitle').innerText = "No Combos Matched Your Search";
+                    document.getElementById('emptyStateSubtitle').innerText = "Clear or adjust the search box to view your linked combo pairs.";
+                } else {
+                    document.getElementById('emptyStateTitle').innerText = "No Matching Combos Linked";
+                    document.getElementById('emptyStateSubtitle').innerText = "Click the Link button on any unpaired wallpaper to create a matching Mobile + PC combo pair!";
+                }
                 emptyState.classList.remove('hidden');
                 emptyState.classList.add('flex');
                 return;
@@ -1779,7 +1972,7 @@
                             <div class="combo-slot-frame combo-slot-frame--phone cursor-pointer group border border-slate-700/60 shadow-md" onclick="openLightbox(${safePhoneId})">
                                 <img src="${safePhoneImg}" alt="Mobile Pair" width="${safePhoneWidth}" height="${safePhoneHeight}" loading="lazy" decoding="async" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 <span class="combo-slot-badge px-2 py-0.5 rounded text-[9px] font-bold uppercase backdrop-blur-md bg-cyan-950/80 text-cyan-300 border border-cyan-500/40">
-                                    📱 Mobile
+                                    Mobile
                                 </span>
                             </div>
                             <span class="combo-slot-res text-[10px] text-slate-400 font-mono">${safePhoneRes}</span>
@@ -1789,7 +1982,7 @@
                             <div class="combo-slot-frame combo-slot-frame--desktop cursor-pointer group border border-slate-700/60 shadow-md" onclick="openLightbox(${safeDesktopId})">
                                 <img src="${safeDesktopImg}" alt="Desktop Pair" width="${safeDesktopWidth}" height="${safeDesktopHeight}" loading="lazy" decoding="async" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 <span class="combo-slot-badge px-2 py-0.5 rounded text-[9px] font-bold uppercase backdrop-blur-md bg-indigo-950/80 text-indigo-300 border border-indigo-500/40">
-                                    💻 Desktop
+                                    Desktop
                                 </span>
                             </div>
                             <span class="combo-slot-res text-[10px] text-slate-400 font-mono">${safeDesktopRes}</span>
@@ -1825,6 +2018,9 @@
         function openLinkComboModal(id) {
             activeComboLinkSource = allWallpapers.find(w => w.id === id);
             if (!activeComboLinkSource) return;
+
+            const searchEl = document.getElementById('comboSearchInput');
+            if (searchEl) searchEl.value = '';
 
             const targetCategory = activeComboLinkSource.category === 'phone' ? 'desktop' : 'phone';
             document.getElementById('linkComboModalTitle').innerText = `Pairing: ${activeComboLinkSource.title}`;
@@ -1907,7 +2103,7 @@
             
             closeLinkComboModal();
             updateStats();
-            showToast('Matching Pair linked & saved! 📱💻', 'success');
+            showToast('Matching Pair linked & saved!', 'success');
             
             switchCategory('combos');
         }
@@ -1961,7 +2157,7 @@
             if (cat === 'combos') {
                 grid.className = "combos-showcase-grid";
             } else {
-                grid.className = "masonry-grid";
+                grid.className = isUniformGrid ? "uniform-grid" : "masonry-grid";
             }
 
             applyFilters();
@@ -2501,7 +2697,11 @@
                 showToast('Combos always stay side-by-side', 'info');
                 return;
             }
-            grid.className = (grid.classList.contains('masonry-grid')) ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" : "masonry-grid";
+            isUniformGrid = !isUniformGrid;
+            grid.className = isUniformGrid ? "uniform-grid" : "masonry-grid";
+            const btn = document.getElementById('gridStyleToggleBtn');
+            if (btn) btn.classList.toggle('border-indigo-500/60', isUniformGrid);
+            showToast(isUniformGrid ? 'Switched to Uniform Grid' : 'Switched to Masonry Grid', 'info');
         }
 
         function initCursorFollower() {

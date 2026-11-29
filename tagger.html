@@ -224,9 +224,11 @@
 
         .focus-progress-wrap {
             flex: 1 1 280px;
+            min-width: 0;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.55rem 0.75rem;
         }
 
         .focus-progress-label {
@@ -234,16 +236,18 @@
             font-size: 0.82rem;
             font-weight: 700;
             color: #a5f3fc;
-            white-space: nowrap;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         progress#focusProgressBar {
             appearance: none;
             border: 0 solid;
             overflow: clip;
-            flex: 1;
+            flex: 1 1 140px;
             height: 10px;
-            min-width: 120px;
+            min-width: 0;
+            max-width: 100%;
             --progress-bar-radius: 999px;
             border-radius: var(--progress-bar-radius);
             background: rgba(148, 163, 184, 0.2);
@@ -307,7 +311,7 @@
             background: #02040a;
             border: 1px solid var(--border);
             border-radius: 1rem;
-            height: 360px;
+            height: clamp(230px, 36vh, 320px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -376,7 +380,7 @@
             font: inherit;
             font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
             font-size: max(1rem, 1em);
-            min-height: 150px;
+            min-height: 118px;
             padding: 0.85rem 1rem;
             border-radius: 0.9rem;
             border: 1px solid var(--border);
@@ -448,6 +452,8 @@
             flex-wrap: wrap;
             gap: 0.5rem;
             align-content: flex-start;
+            max-height: 360px;
+            overflow-y: auto;
         }
 
         .saved-pill-wrap {
@@ -1024,7 +1030,7 @@
             const seen = new Set();
             const out = [];
             String(rawText).split(/[\s,;]+/).forEach((part) => {
-                const clean = part.trim().replace(/^#+/, '').toLowerCase().replace(/[^a-z0-9_]/g, '');
+                const clean = part.trim().replace(/^#+/, '').toLowerCase().replace(/[^a-z0-9_]/g, '').replace(/^_+|_+$/g, '');
                 if (clean && !seen.has(clean)) {
                     seen.add(clean);
                     out.push(clean);
@@ -1038,8 +1044,12 @@
             return tags.map(t => `#${t}`).join(' ');
         }
 
-        function setViewMode(mode, focusFilename = null) {
-            viewMode = mode === 'grid' ? 'grid' : 'focus';
+        async function setViewMode(mode, focusFilename = null) {
+            const nextMode = mode === 'grid' ? 'grid' : 'focus';
+            if (viewMode === 'focus' && nextMode === 'grid') {
+                await flushPendingFocusEditsIfDirty();
+            }
+            viewMode = nextMode;
             const isFocus = viewMode === 'focus';
             document.getElementById('focusWorkspace').hidden = !isFocus;
             document.getElementById('gridWorkspace').hidden = isFocus;
@@ -1059,7 +1069,12 @@
         function getFocusQueue() {
             if (!focusOnlyUnreviewed) return state.images;
             const remaining = state.images.filter(img => !img.reviewed);
-            return remaining.length > 0 ? remaining : state.images;
+            if (remaining.length === 0 && state.images.length > 0) {
+                focusOnlyUnreviewed = false;
+                setStatusBanner('All pictures inspected! Switched back to full catalog.');
+                return state.images;
+            }
+            return remaining;
         }
 
         function getCurrentFocusIndex(queue) {
@@ -1190,6 +1205,37 @@
             renderFocusView();
         }
 
+        function isFocusDirty() {
+            if (viewMode !== 'focus' || !currentFocusFilename) return null;
+            const item = state.images.find(i => i.filename === currentFocusFilename);
+            if (!item) return null;
+            const nameInput = document.getElementById('focusNameInput');
+            const tagsInput = document.getElementById('focusHashtagsInput');
+            if (!nameInput || !tagsInput) return null;
+            const curTitle = nameInput.value.trim();
+            const origTitle = (item.title || item.filename || '').trim();
+            const curTags = parseLocalHashtags(tagsInput.value).sort().join(' ');
+            const origTags = [...(item.customTags || [])].sort().join(' ');
+            if (curTitle === origTitle && curTags === origTags) return null;
+            return {
+                filename: item.filename,
+                title: nameInput.value,
+                rawTags: tagsInput.value
+            };
+        }
+
+        async function flushPendingFocusEditsIfDirty() {
+            const dirty = isFocusDirty();
+            if (!dirty) return;
+            await apiPost('/api/focus/save', {
+                filename: dirty.filename,
+                title: dirty.title,
+                rawTags: dirty.rawTags,
+                markReviewed: true
+            });
+            await loadState();
+        }
+
         async function saveFocusAndAdvance(advance = true) {
             const queue = getFocusQueue();
             if (queue.length === 0) return;
@@ -1223,10 +1269,18 @@
 
         async function addSavedPresetTag(rawTag) {
             if (!rawTag || !rawTag.trim()) return;
+            const parsed = parseLocalHashtags(rawTag);
+            if (parsed.length === 0) {
+                setStatusBanner('Enter valid letters/numbers for a preset hashtag.', true);
+                return;
+            }
+            const before = new Set(state.savedHashtags || []);
             try {
                 const res = await apiPost('/api/saved-tags', { action: 'add', tag: rawTag });
                 state.savedHashtags = res.savedHashtags || [];
                 renderSavedTagsSidebar();
+                const addedNew = parsed.some(t => !before.has(t));
+                setStatusBanner(addedNew ? `Added #${parsed.join(' #')} to Saved # presets.` : `Already in Saved # presets.`);
             } catch (err) {
                 setStatusBanner(`Failed to add preset tag: ${err.message}`, true);
             }
@@ -1480,8 +1534,9 @@
         async function triggerUploadJson(pushToGitHub) {
             const btn = pushToGitHub ? document.getElementById('uploadJsonBtn') : document.getElementById('syncLocalBtn');
             btn.disabled = true;
-            setStatusBanner(pushToGitHub ? 'Syncing wallpapers.json / wallpapers.js and pushing JSON to GitHub...' : 'Syncing local JSON files...');
+            setStatusBanner(pushToGitHub ? 'Saving & syncing wallpapers.json / wallpapers.js and pushing JSON to GitHub...' : 'Saving & syncing local JSON files...');
             try {
+                await flushPendingFocusEditsIfDirty();
                 const res = await apiPost('/api/upload-json', { pushToGitHub });
                 await loadState();
                 setStatusBanner(res.message);
@@ -1539,13 +1594,19 @@
 
             document.addEventListener('keydown', (e) => {
                 if (viewMode !== 'focus') return;
+                const activeEl = document.activeElement;
+                const inTextInput = activeEl && (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName) || activeEl.isContentEditable);
+
                 if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                     e.preventDefault();
                     saveFocusAndAdvance(true);
-                } else if (e.altKey && e.key === 'ArrowLeft') {
+                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                    e.preventDefault();
+                    saveFocusAndAdvance(false);
+                } else if ((e.altKey || !inTextInput) && e.key === 'ArrowLeft') {
                     e.preventDefault();
                     stepFocus(-1);
-                } else if (e.altKey && e.key === 'ArrowRight') {
+                } else if ((e.altKey || !inTextInput) && e.key === 'ArrowRight') {
                     e.preventDefault();
                     stepFocus(1);
                 }

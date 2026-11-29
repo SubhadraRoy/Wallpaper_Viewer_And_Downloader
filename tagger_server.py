@@ -250,6 +250,20 @@ class TaggerBackend:
                     seen_files = set(payload["by_filename"].keys()) | set(titles_map.keys())
                     for fn in seen_files:
                         apply_entry(fn, payload["by_filename"].get(fn, []), titles_map.get(fn))
+                    if isinstance(payload.get("saved_hashtags"), list):
+                        saved = session.store.setdefault("saved_hashtags", [])
+                        for raw_tag in payload["saved_hashtags"]:
+                            for t in sanitize_and_tag.parse_hashtag_input(raw_tag):
+                                if t not in saved:
+                                    saved.append(t)
+                    if isinstance(payload.get("reviewed_filenames"), list):
+                        rev = session.store.setdefault("reviewed_filenames", [])
+                        for fn in payload["reviewed_filenames"]:
+                            fp = name_to_fp.get(str(fn or "").strip().lower())
+                            if fp:
+                                real_name = os.path.basename(fp)
+                                if real_name not in rev:
+                                    rev.append(real_name)
                 else:
                     for fn, tags in payload.items():
                         if fn in meta_keys:
@@ -381,6 +395,12 @@ def make_handler(backend):
 
         def do_POST(self):
             if not self._is_valid_same_origin():
+                try:
+                    length = int(self.headers.get("Content-Length", "0"))
+                except ValueError:
+                    length = 0
+                if 0 < length <= MAX_JSON_BODY:
+                    self.rfile.read(length)
                 self._send_json(403, {"error": "Cross-origin POST rejected"})
                 return
 
