@@ -366,6 +366,112 @@
                 border-bottom-right-radius: 0;
             }
         }
+
+        /* Matching Combos: Always Side-by-Side Across Orientations & Offline Fallback */
+        .combos-showcase-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: stretch;
+            inline-size: 100%;
+        }
+
+        @media (min-width: 640px), (orientation: landscape) and (min-width: 540px) {
+            .combos-showcase-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .combo-card {
+            container: combo-card / inline-size;
+            min-inline-size: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+            padding: clamp(0.75rem, 3cqi, 1rem);
+            border-radius: 1rem;
+        }
+
+        .combo-pair-strip {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            align-items: center;
+            gap: clamp(0.5rem, 2.4cqi, 0.875rem);
+            padding: clamp(0.5rem, 2.4cqi, 0.75rem);
+            border-radius: 0.75rem;
+            background: rgba(10, 15, 29, 0.9);
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            min-inline-size: 0;
+        }
+
+        .combo-pair-slot {
+            min-inline-size: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .combo-slot-frame {
+            position: relative;
+            inline-size: 100%;
+            overflow: hidden;
+            background: #000000;
+            border-radius: 0.75rem;
+        }
+
+        .combo-slot-frame--phone {
+            aspect-ratio: 9 / 16;
+        }
+
+        .combo-slot-frame--desktop {
+            aspect-ratio: 16 / 9;
+        }
+
+        .combo-slot-frame img {
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+        }
+
+        .combo-slot-badge {
+            position: absolute;
+            top: 0.5rem;
+            inset-inline-start: 0.5rem;
+            max-inline-size: calc(100% - 1rem);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .combo-slot-res {
+            margin-block-start: 0.375rem;
+            max-inline-size: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .combo-card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-block-start: auto;
+        }
+
+        @container combo-card (inline-size < 360px) {
+            .combo-slot-badge {
+                top: 0.375rem;
+                inset-inline-start: 0.375rem;
+                padding: 0.125rem 0.375rem;
+                font-size: 8px;
+            }
+            .combo-slot-res {
+                font-size: 9px;
+            }
+        }
     </style>
 </head>
 <body class="relative min-h-screen text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
@@ -1607,7 +1713,7 @@
             const emptyState = document.getElementById('emptyState');
 
             grid.innerHTML = '';
-            grid.className = "grid grid-cols-1 md:grid-cols-2 gap-6";
+            grid.className = "combos-showcase-grid";
 
             const validCombos = combos.filter(c => 
                 allWallpapers.some(w => w.id === c.phoneId) &&
@@ -1644,16 +1750,20 @@
                 const safeDesktopImg = safeURI(desktopW.encodedThumbnail || desktopW.encodedPath);
                 const safePhoneId = Number(phoneW.id);
                 const safeDesktopId = Number(desktopW.id);
+                const safePhoneWidth = Number(phoneW.width) || 1080;
+                const safePhoneHeight = Number(phoneW.height) || 1920;
+                const safeDesktopWidth = Number(desktopW.width) || 1920;
+                const safeDesktopHeight = Number(desktopW.height) || 1080;
                 const safePhoneRes = `${escapeHTML(phoneW.width)}x${escapeHTML(phoneW.height)}`;
                 const safeDesktopRes = `${escapeHTML(desktopW.width)}x${escapeHTML(desktopW.height)}`;
                 const safePhoneSize = escapeHTML(phoneW.size);
                 const safeDesktopSize = escapeHTML(desktopW.size);
 
                 const card = document.createElement('div');
-                card.className = "glass-card rounded-2xl overflow-hidden p-4 flex flex-col gap-3.5 border border-amber-500/40 shadow-xl shadow-amber-500/10";
+                card.className = "combo-card glass-card rounded-2xl overflow-hidden border border-amber-500/40 shadow-xl shadow-amber-500/10";
                 card.innerHTML = `
-                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
-                        <div class="flex items-center gap-2 truncate">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5 min-w-0">
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
                             <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1 shrink-0">
                                 <i data-lucide="link" class="w-3 h-3"></i> Combo Pair #${idx + 1}
                             </span>
@@ -1664,29 +1774,29 @@
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-12 gap-3 bg-cyber-900/90 p-3 rounded-xl border border-slate-800/80 items-center">
-                        <div class="col-span-5 flex flex-col items-center">
-                            <div class="relative w-full aspect-[9/16] bg-black rounded-xl overflow-hidden cursor-pointer group border border-slate-700/60 shadow-md" onclick="openLightbox(${safePhoneId})">
-                                <img src="${safePhoneImg}" alt="Mobile Pair" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-bold uppercase backdrop-blur-md bg-cyan-950/80 text-cyan-300 border border-cyan-500/40">
+                    <div class="combo-pair-strip">
+                        <div class="combo-pair-slot" data-combo-role="phone">
+                            <div class="combo-slot-frame combo-slot-frame--phone cursor-pointer group border border-slate-700/60 shadow-md" onclick="openLightbox(${safePhoneId})">
+                                <img src="${safePhoneImg}" alt="Mobile Pair" width="${safePhoneWidth}" height="${safePhoneHeight}" loading="lazy" decoding="async" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <span class="combo-slot-badge px-2 py-0.5 rounded text-[9px] font-bold uppercase backdrop-blur-md bg-cyan-950/80 text-cyan-300 border border-cyan-500/40">
                                     📱 Mobile
                                 </span>
                             </div>
-                            <span class="text-[10px] text-slate-400 font-mono mt-1.5">${safePhoneRes}</span>
+                            <span class="combo-slot-res text-[10px] text-slate-400 font-mono">${safePhoneRes}</span>
                         </div>
 
-                        <div class="col-span-7 flex flex-col items-center">
-                            <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden cursor-pointer group border border-slate-700/60 shadow-md" onclick="openLightbox(${safeDesktopId})">
-                                <img src="${safeDesktopImg}" alt="Desktop Pair" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-bold uppercase backdrop-blur-md bg-indigo-950/80 text-indigo-300 border border-indigo-500/40">
+                        <div class="combo-pair-slot" data-combo-role="desktop">
+                            <div class="combo-slot-frame combo-slot-frame--desktop cursor-pointer group border border-slate-700/60 shadow-md" onclick="openLightbox(${safeDesktopId})">
+                                <img src="${safeDesktopImg}" alt="Desktop Pair" width="${safeDesktopWidth}" height="${safeDesktopHeight}" loading="lazy" decoding="async" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <span class="combo-slot-badge px-2 py-0.5 rounded text-[9px] font-bold uppercase backdrop-blur-md bg-indigo-950/80 text-indigo-300 border border-indigo-500/40">
                                     💻 Desktop
                                 </span>
                             </div>
-                            <span class="text-[10px] text-slate-400 font-mono mt-1.5">${safeDesktopRes}</span>
+                            <span class="combo-slot-res text-[10px] text-slate-400 font-mono">${safeDesktopRes}</span>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between pt-1">
+                    <div class="combo-card-footer pt-1">
                         <div class="text-[10px] text-slate-400 font-mono flex items-center gap-1">
                             <i data-lucide="hard-drive" class="w-3 h-3 text-slate-500"></i> ${safePhoneSize} + ${safeDesktopSize}
                         </div>
@@ -1849,7 +1959,7 @@
 
             const grid = document.getElementById('wallpaperGrid');
             if (cat === 'combos') {
-                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-6";
+                grid.className = "combos-showcase-grid";
             } else {
                 grid.className = "masonry-grid";
             }
@@ -2386,6 +2496,11 @@
         function toggleGridStyle() {
             const grid = document.getElementById('wallpaperGrid');
             if (!grid) return;
+            if (currentCategory === 'combos') {
+                grid.className = "combos-showcase-grid";
+                showToast('Combos always stay side-by-side', 'info');
+                return;
+            }
             grid.className = (grid.classList.contains('masonry-grid')) ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" : "masonry-grid";
         }
 
